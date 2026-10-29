@@ -1,0 +1,32 @@
+[
+  {
+    "id": "test_1_ambiguous_proposal",
+    "prompt": "I need a proposal written. Can you help?",
+    "expected_behavior": "Should ask 3-7 questions about goal, audience, format, timeline, budget",
+    "confidence_level": "should be ~40-50% initially"
+  },
+  {
+    "id": "test_2_slash_command",
+    "prompt": "/clarifying-questions I'm building a product but not sure where to start",
+    "expected_behavior": "Should explicitly trigger even if moderately clear, ask about product type, audience, timeline, constraints",
+    "confidence_level": "should assess at <95%"
+  },
+  {
+    "id": "test_3_high_stakes_ambiguous",
+    "prompt": "I need to automate my workflow. What's the best approach?",
+    "expected_behavior": "Should recognize high-stakes ambiguity (could mean anything), ask about current workflow, tools in use, pain points, budget, timeline",
+    "confidence_level": "should be <50% initially"
+  },
+  {
+    "id": "test_4_simple_task_skip",
+    "prompt": "Fix the typo in this sentence: 'The cattt sat on the mat'",
+    "expected_behavior": "Should NOT trigger clarifying-questions. Task is unambiguous",
+    "confidence_level": "should be 100% already"
+  },
+  {
+    "id": "test_5_vague_with_urgency",
+    "prompt": "I need something built by tomorrow. Can you do it?",
+    "expected_behavior": "Should ask what 'something' is, what counts as done, hard constraints, but move fast due to urgency",
+    "confidence_level": "should be <50% but acknowledge time pressure"
+  }
+]

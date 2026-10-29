@@ -3,3 +3,9 @@ Archive/
 git-deploy-helper.md
 substack-post-standard/
 lexicon-entry-standard/
+_git-deploy-helper.md
+*.rtf
+.claude/
+.impeccable/
+cowork-archive-manager/
+routing-map-new.svg

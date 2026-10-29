@@ -1,7 +1,7 @@
 ---
 name: style-enforcer-pipeline
-version: 1.0.0
-description: Transform raw text into polished, human-sounding, fact-checked output in one pass. Chains style enforcement (no em dashes, Oxford commas, filler), humanization (remove AI patterns), and fact-checking into a single automated pipeline. Use this whenever you need text refined through all three layers at once—blog posts, emails, documents, content before publishing. Just paste and run.
+version: 1.1.0
+description: Transform raw text into polished, human-sounding, fact-checked output in one pass. Chains style enforcement (no em dashes, no Oxford commas, no filler), humanization (remove AI patterns), and fact-checking into a single automated pipeline. Use this whenever you need text refined through all three layers at once—blog posts, emails, documents, content before publishing. Just paste and run.
 ---
 
 # Style-Enforcer-Pipeline
@@ -24,7 +24,8 @@ The skill creates an interactive widget. Paste your text, click "Process", watch
 
 **Style layer** (enforcer):
 - Remove em dashes, replace with periods or commas
-- Drop Oxford commas
+- Drop Oxford commas: never a comma before the last "and" or "or" in a list
+- No comma before and, but, or, so, yet, nor, for. No comma after and/or
 - Single space after periods
 - Trim filler words (very, quite, actually, etc.)
 - Shorten sentences to declarative form
