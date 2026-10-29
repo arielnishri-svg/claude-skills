@@ -1,4 +1,4 @@
-<svg width="680" height="2080" viewBox="0 0 680 2080" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif">
+<svg width="680" height="2350" viewBox="0 0 680 2350" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,sans-serif">
 
   <defs>
     <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
@@ -7,7 +7,7 @@
   </defs>
 
   <!-- Background -->
-  <rect width="680" height="2080" fill="#f7f7f5"/>
+  <rect width="680" height="2350" fill="#f7f7f5"/>
 
   <!-- HEADER -->
   <text x="30" y="50" font-size="28" font-weight="700" fill="#1e293b">Skill usage map</text>
@@ -71,14 +71,26 @@
     <text x="42" y="518" font-size="11" fill="#3b82f6">5 advisors + synthesis</text>
     <text x="42" y="543" font-size="10" fill="#94a3b8">council this</text>
   </a>
+  <a href="./office-hours/SKILL.md">
+    <rect x="240" y="475" width="200" height="80" rx="8" fill="white" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="252" y="498" font-size="13" font-weight="600" fill="#1e40af">office-hours</text>
+    <text x="252" y="518" font-size="11" fill="#3b82f6">interrogate a new idea</text>
+    <text x="252" y="543" font-size="10" fill="#94a3b8">office hours</text>
+  </a>
+  <a href="./plan-ceo-review/SKILL.md">
+    <rect x="450" y="475" width="200" height="80" rx="8" fill="white" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="462" y="498" font-size="13" font-weight="600" fill="#1e40af">plan-ceo-review</text>
+    <text x="462" y="518" font-size="11" fill="#3b82f6">expand, hold or cut scope</text>
+    <text x="462" y="543" font-size="10" fill="#94a3b8">ceo review</text>
+  </a>
 
   <text x="35" y="587" font-size="11" fill="#475569">Flow: clarifying-questions first → decision-toolkit (light) or llm-council (high stakes).</text>
-  <text x="35" y="603" font-size="11" fill="#475569">anti-sycophancy upstream on the question itself.</text>
+  <text x="35" y="603" font-size="11" fill="#475569">anti-sycophancy upstream on the question itself. New product idea: office-hours, then plan-ceo-review.</text>
 
   <!-- ═══════════════════════════════════════════════ -->
-  <!-- SECTION 2: REVIEWING / AUDITING  y=660  h=300  -->
+  <!-- SECTION 2: REVIEWING / AUDITING  y=660  h=390  -->
   <!-- ═══════════════════════════════════════════════ -->
-  <rect x="20" y="660" width="640" height="300" rx="12" fill="#f0fdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <rect x="20" y="660" width="640" height="390" rx="12" fill="#f0fdf5" stroke="#a7f3d0" stroke-width="1.5"/>
   <text x="35" y="689" font-size="16" font-weight="700" fill="#065f46">Reviewing / auditing</text>
 
   <a href="./request-validator/SKILL.md">
@@ -112,146 +124,182 @@
     <text x="252" y="833" font-size="11" fill="#10b981">test strategy &amp; quality gates</text>
     <text x="252" y="858" font-size="10" fill="#94a3b8">natural language</text>
   </a>
+  <a href="./handover-review/SKILL.md">
+    <rect x="450" y="790" width="200" height="80" rx="8" fill="white" stroke="#a7f3d0" stroke-width="1.5"/>
+    <text x="462" y="813" font-size="13" font-weight="600" fill="#065f46">handover-review</text>
+    <text x="462" y="833" font-size="11" fill="#10b981">self-audit before shipping</text>
+    <text x="462" y="858" font-size="10" fill="#94a3b8">/handover-review</text>
+  </a>
 
-  <text x="35" y="902" font-size="11" fill="#475569">Order: request-validator before work, blind-spot-audit + sparring-partner after.</text>
-  <text x="35" y="918" font-size="11" fill="#475569">task-audit = did I finish; blind-spot-audit = what was never in scope.</text>
+  <a href="./investigate/SKILL.md">
+    <rect x="30" y="880" width="200" height="80" rx="8" fill="white" stroke="#a7f3d0" stroke-width="1.5"/>
+    <text x="42" y="903" font-size="13" font-weight="600" fill="#065f46">investigate</text>
+    <text x="42" y="923" font-size="11" fill="#10b981">root cause before any fix</text>
+    <text x="42" y="948" font-size="10" fill="#94a3b8">investigate</text>
+  </a>
+
+  <text x="35" y="992" font-size="11" fill="#475569">Order: request-validator before work, blind-spot-audit + sparring-partner after.</text>
+  <text x="35" y="1008" font-size="11" fill="#475569">task-audit = did I finish; blind-spot-audit = what was never in scope.</text>
+  <text x="35" y="1024" font-size="11" fill="#475569">handover-review is the last pass before shipping · investigate is for failures, not drafts.</text>
 
   <!-- ══════════════════════════════════════════════ -->
-  <!-- SECTION 3: CREATING / WRITING  y=975  h=300   -->
+  <!-- SECTION 3: CREATING / WRITING  y=1065  h=300  -->
   <!-- ══════════════════════════════════════════════ -->
-  <rect x="20" y="975" width="640" height="300" rx="12" fill="#fff5f5" stroke="#fecaca" stroke-width="1.5"/>
-  <text x="35" y="1004" font-size="16" font-weight="700" fill="#991b1b">Creating / writing</text>
+  <rect x="20" y="1065" width="640" height="300" rx="12" fill="#fff5f5" stroke="#fecaca" stroke-width="1.5"/>
+  <text x="35" y="1094" font-size="16" font-weight="700" fill="#991b1b">Creating / writing</text>
 
   <a href="./style-enforcer-pipeline/SKILL.md">
-    <rect x="30" y="1015" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="42" y="1038" font-size="12" font-weight="600" fill="#991b1b">style-enforcer-pipeline</text>
-    <text x="42" y="1058" font-size="11" fill="#ef4444">style + humanize + facts</text>
-    <text x="42" y="1083" font-size="10" fill="#94a3b8">/style-enforcer-pipeline</text>
+    <rect x="30" y="1105" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="42" y="1128" font-size="12" font-weight="600" fill="#991b1b">style-enforcer-pipeline</text>
+    <text x="42" y="1148" font-size="11" fill="#ef4444">style + humanize + facts</text>
+    <text x="42" y="1173" font-size="10" fill="#94a3b8">/style-enforcer-pipeline</text>
   </a>
   <a href="./humanizer/SKILL.md">
-    <rect x="240" y="1015" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="252" y="1038" font-size="13" font-weight="600" fill="#991b1b">humanizer</text>
-    <text x="252" y="1058" font-size="11" fill="#ef4444">strip AI writing patterns</text>
-    <text x="252" y="1083" font-size="10" fill="#94a3b8">/humanizer</text>
+    <rect x="240" y="1105" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="252" y="1128" font-size="13" font-weight="600" fill="#991b1b">humanizer</text>
+    <text x="252" y="1148" font-size="11" fill="#ef4444">strip AI writing patterns</text>
+    <text x="252" y="1173" font-size="10" fill="#94a3b8">/humanizer</text>
   </a>
   <a href="./fact-checker/SKILL.md">
-    <rect x="450" y="1015" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="462" y="1038" font-size="13" font-weight="600" fill="#991b1b">fact-checker</text>
-    <text x="462" y="1058" font-size="11" fill="#ef4444">verify claims</text>
-    <text x="462" y="1083" font-size="10" fill="#94a3b8">/fact-checker</text>
+    <rect x="450" y="1105" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="462" y="1128" font-size="13" font-weight="600" fill="#991b1b">fact-checker</text>
+    <text x="462" y="1148" font-size="11" fill="#ef4444">verify claims</text>
+    <text x="462" y="1173" font-size="10" fill="#94a3b8">/fact-checker</text>
   </a>
 
   <a href="./summarize-doc/SKILL.md">
-    <rect x="30" y="1105" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="42" y="1128" font-size="13" font-weight="600" fill="#991b1b">summarize-doc</text>
-    <text x="42" y="1148" font-size="11" fill="#ef4444">compress to 20–30%</text>
-    <text x="42" y="1173" font-size="10" fill="#94a3b8">/summarize-doc</text>
+    <rect x="30" y="1195" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="42" y="1218" font-size="13" font-weight="600" fill="#991b1b">summarize-doc</text>
+    <text x="42" y="1238" font-size="11" fill="#ef4444">compress to 20–30%</text>
+    <text x="42" y="1263" font-size="10" fill="#94a3b8">/summarize-doc</text>
   </a>
   <a href="./earnings-analysis/SKILL.md">
-    <rect x="240" y="1105" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
-    <text x="252" y="1128" font-size="13" font-weight="600" fill="#991b1b">earnings-analysis</text>
-    <text x="252" y="1148" font-size="11" fill="#ef4444">equity research report</text>
-    <text x="252" y="1173" font-size="10" fill="#94a3b8">/earnings-analysis</text>
+    <rect x="240" y="1195" width="200" height="80" rx="8" fill="white" stroke="#fecaca" stroke-width="1.5"/>
+    <text x="252" y="1218" font-size="13" font-weight="600" fill="#991b1b">earnings-analysis</text>
+    <text x="252" y="1238" font-size="11" fill="#ef4444">equity research report</text>
+    <text x="252" y="1263" font-size="10" fill="#94a3b8">/earnings-analysis</text>
   </a>
 
-  <text x="35" y="1217" font-size="11" fill="#475569">style-enforcer-pipeline chains humanizer + fact-checker in one pass. Run before publishing.</text>
+  <text x="35" y="1307" font-size="11" fill="#475569">style-enforcer-pipeline chains humanizer + fact-checker in one pass. Run before publishing.</text>
 
   <!-- ══════════════════════════════════════════════ -->
-  <!-- SECTION 4: PROMPTING  y=1290  h=210           -->
+  <!-- SECTION 4: PROMPTING  y=1380  h=210           -->
   <!-- ══════════════════════════════════════════════ -->
-  <rect x="20" y="1290" width="640" height="210" rx="12" fill="#faf5ff" stroke="#ddd6fe" stroke-width="1.5"/>
-  <text x="35" y="1319" font-size="16" font-weight="700" fill="#5b21b6">Prompting</text>
+  <rect x="20" y="1380" width="640" height="210" rx="12" fill="#faf5ff" stroke="#ddd6fe" stroke-width="1.5"/>
+  <text x="35" y="1409" font-size="16" font-weight="700" fill="#5b21b6">Prompting</text>
 
   <a href="./prompt-master/SKILL.md">
-    <rect x="30" y="1330" width="200" height="80" rx="8" fill="white" stroke="#ddd6fe" stroke-width="1.5"/>
-    <text x="42" y="1353" font-size="13" font-weight="600" fill="#5b21b6">prompt-master</text>
-    <text x="42" y="1373" font-size="11" fill="#7c3aed">build a production prompt</text>
-    <text x="42" y="1398" font-size="10" fill="#94a3b8">/prompt-master</text>
+    <rect x="30" y="1420" width="200" height="80" rx="8" fill="white" stroke="#ddd6fe" stroke-width="1.5"/>
+    <text x="42" y="1443" font-size="13" font-weight="600" fill="#5b21b6">prompt-master</text>
+    <text x="42" y="1463" font-size="11" fill="#7c3aed">build a production prompt</text>
+    <text x="42" y="1488" font-size="10" fill="#94a3b8">/prompt-master</text>
   </a>
   <a href="./prompt-principles/SKILL.md">
-    <rect x="240" y="1330" width="200" height="80" rx="8" fill="white" stroke="#ddd6fe" stroke-width="1.5"/>
-    <text x="252" y="1353" font-size="13" font-weight="600" fill="#5b21b6">prompt-principles</text>
-    <text x="252" y="1373" font-size="11" fill="#7c3aed">learn why it underperforms</text>
-    <text x="252" y="1398" font-size="10" fill="#94a3b8">/prompt-principles</text>
+    <rect x="240" y="1420" width="200" height="80" rx="8" fill="white" stroke="#ddd6fe" stroke-width="1.5"/>
+    <text x="252" y="1443" font-size="13" font-weight="600" fill="#5b21b6">prompt-principles</text>
+    <text x="252" y="1463" font-size="11" fill="#7c3aed">learn why it underperforms</text>
+    <text x="252" y="1488" font-size="10" fill="#94a3b8">/prompt-principles</text>
   </a>
 
-  <text x="35" y="1445" font-size="11" fill="#475569">prompt-master builds · prompt-principles teaches</text>
+  <text x="35" y="1535" font-size="11" fill="#475569">prompt-master builds · prompt-principles teaches</text>
 
   <!-- ══════════════════════════════════════════════ -->
-  <!-- SECTION 5: FRONTEND / DESIGN  y=1515  h=210   -->
+  <!-- SECTION 5: FRONTEND / DESIGN  y=1605  h=300   -->
   <!-- ══════════════════════════════════════════════ -->
-  <rect x="20" y="1515" width="640" height="210" rx="12" fill="#fff8f5" stroke="#fed7aa" stroke-width="1.5"/>
-  <text x="35" y="1544" font-size="16" font-weight="700" fill="#9a3412">Frontend / design</text>
+  <rect x="20" y="1605" width="640" height="300" rx="12" fill="#fff8f5" stroke="#fed7aa" stroke-width="1.5"/>
+  <text x="35" y="1634" font-size="16" font-weight="700" fill="#9a3412">Frontend / design</text>
 
   <a href="./frontend-design/SKILL.md">
-    <rect x="30" y="1555" width="200" height="80" rx="8" fill="white" stroke="#fed7aa" stroke-width="1.5"/>
-    <text x="42" y="1578" font-size="13" font-weight="600" fill="#9a3412">frontend-design</text>
-    <text x="42" y="1598" font-size="11" fill="#c2410c">production-grade UI</text>
-    <text x="42" y="1623" font-size="10" fill="#94a3b8">natural language</text>
+    <rect x="30" y="1645" width="200" height="80" rx="8" fill="white" stroke="#fed7aa" stroke-width="1.5"/>
+    <text x="42" y="1668" font-size="13" font-weight="600" fill="#9a3412">frontend-design</text>
+    <text x="42" y="1688" font-size="11" fill="#c2410c">production-grade UI</text>
+    <text x="42" y="1713" font-size="10" fill="#94a3b8">natural language</text>
   </a>
   <a href="./frontend-slides/SKILL.md">
-    <rect x="240" y="1555" width="200" height="80" rx="8" fill="white" stroke="#fed7aa" stroke-width="1.5"/>
-    <text x="252" y="1578" font-size="13" font-weight="600" fill="#9a3412">frontend-slides</text>
-    <text x="252" y="1598" font-size="11" fill="#c2410c">HTML presentations / PPTX</text>
-    <text x="252" y="1623" font-size="10" fill="#94a3b8">/frontend-slides</text>
+    <rect x="240" y="1645" width="200" height="80" rx="8" fill="white" stroke="#fed7aa" stroke-width="1.5"/>
+    <text x="252" y="1668" font-size="13" font-weight="600" fill="#9a3412">frontend-slides</text>
+    <text x="252" y="1688" font-size="11" fill="#c2410c">HTML presentations / PPTX</text>
+    <text x="252" y="1713" font-size="10" fill="#94a3b8">/frontend-slides</text>
   </a>
   <a href="./graphify/SKILL.md">
-    <rect x="450" y="1555" width="200" height="80" rx="8" fill="white" stroke="#fed7aa" stroke-width="1.5"/>
-    <text x="462" y="1578" font-size="13" font-weight="600" fill="#9a3412">graphify</text>
-    <text x="462" y="1598" font-size="11" fill="#c2410c">input → knowledge graph</text>
-    <text x="462" y="1623" font-size="10" fill="#94a3b8">natural language</text>
+    <rect x="450" y="1645" width="200" height="80" rx="8" fill="white" stroke="#fed7aa" stroke-width="1.5"/>
+    <text x="462" y="1668" font-size="13" font-weight="600" fill="#9a3412">graphify</text>
+    <text x="462" y="1688" font-size="11" fill="#c2410c">input → knowledge graph</text>
+    <text x="462" y="1713" font-size="10" fill="#94a3b8">natural language</text>
   </a>
 
-  <text x="35" y="1661" font-size="11" fill="#475569">frontend-design for UI/components · frontend-slides for presentations · graphify for knowledge graphs</text>
+  <a href="./website-creative-direction/SKILL.md">
+    <rect x="30" y="1735" width="200" height="80" rx="8" fill="white" stroke="#fed7aa" stroke-width="1.5"/>
+    <text x="42" y="1758" font-size="12" font-weight="600" fill="#9a3412">website-creative-direction</text>
+    <text x="42" y="1778" font-size="11" fill="#c2410c">site concept to launch audit</text>
+    <text x="42" y="1803" font-size="10" fill="#94a3b8">natural language</text>
+  </a>
+
+  <text x="35" y="1841" font-size="11" fill="#475569">frontend-design for UI/components · frontend-slides for presentations · graphify for knowledge graphs</text>
+  <text x="35" y="1857" font-size="11" fill="#475569">website-creative-direction runs a whole site build in six staged passes.</text>
 
   <!-- ══════════════════════════════════════════════════════ -->
-  <!-- SECTION 6: WORKFLOW / CONTINUITY / DISCOVERY  y=1740  h=300 -->
+  <!-- SECTION 6: WORKFLOW / CONTINUITY / DISCOVERY  y=1920  h=390 -->
   <!-- ══════════════════════════════════════════════════════ -->
-  <rect x="20" y="1740" width="640" height="300" rx="12" fill="#f0feff" stroke="#a5f3fc" stroke-width="1.5"/>
-  <text x="35" y="1769" font-size="16" font-weight="700" fill="#164e63">Workflow / continuity / discovery</text>
+  <rect x="20" y="1920" width="640" height="390" rx="12" fill="#f0feff" stroke="#a5f3fc" stroke-width="1.5"/>
+  <text x="35" y="1949" font-size="16" font-weight="700" fill="#164e63">Workflow / continuity / discovery</text>
 
   <a href="./product-launch/SKILL.md">
-    <rect x="30" y="1780" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
-    <text x="42" y="1803" font-size="13" font-weight="600" fill="#164e63">product-launch</text>
-    <text x="42" y="1823" font-size="11" fill="#0e7490">full go-to-market plan</text>
-    <text x="42" y="1848" font-size="10" fill="#94a3b8">/product-launch</text>
+    <rect x="30" y="1960" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
+    <text x="42" y="1983" font-size="13" font-weight="600" fill="#164e63">product-launch</text>
+    <text x="42" y="2003" font-size="11" fill="#0e7490">full go-to-market plan</text>
+    <text x="42" y="2028" font-size="10" fill="#94a3b8">/product-launch</text>
   </a>
   <a href="./handoff/SKILL.md">
-    <rect x="240" y="1780" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
-    <text x="252" y="1803" font-size="13" font-weight="600" fill="#164e63">handoff</text>
-    <text x="252" y="1823" font-size="11" fill="#0e7490">resume with zero context loss</text>
-    <text x="252" y="1848" font-size="10" fill="#94a3b8">/handoff</text>
+    <rect x="240" y="1960" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
+    <text x="252" y="1983" font-size="13" font-weight="600" fill="#164e63">handoff</text>
+    <text x="252" y="2003" font-size="11" fill="#0e7490">resume with zero context loss</text>
+    <text x="252" y="2028" font-size="10" fill="#94a3b8">/handoff</text>
   </a>
   <a href="./context-audit/SKILL.md">
-    <rect x="450" y="1780" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
-    <text x="462" y="1803" font-size="13" font-weight="600" fill="#164e63">context-audit</text>
-    <text x="462" y="1823" font-size="11" fill="#0e7490">token waste &amp; bloat</text>
-    <text x="462" y="1848" font-size="10" fill="#94a3b8">/context-audit</text>
+    <rect x="450" y="1960" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
+    <text x="462" y="1983" font-size="13" font-weight="600" fill="#164e63">context-audit</text>
+    <text x="462" y="2003" font-size="11" fill="#0e7490">token waste &amp; bloat</text>
+    <text x="462" y="2028" font-size="10" fill="#94a3b8">/context-audit</text>
   </a>
 
   <a href="./usage-local-api/SKILL.md">
-    <rect x="30" y="1870" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
-    <text x="42" y="1893" font-size="13" font-weight="600" fill="#164e63">usage-local-api</text>
-    <text x="42" y="1913" font-size="11" fill="#0e7490">check Claude quota</text>
-    <text x="42" y="1938" font-size="10" fill="#94a3b8">natural language</text>
+    <rect x="30" y="2050" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
+    <text x="42" y="2073" font-size="13" font-weight="600" fill="#164e63">usage-local-api</text>
+    <text x="42" y="2093" font-size="11" fill="#0e7490">check Claude quota</text>
+    <text x="42" y="2118" font-size="10" fill="#94a3b8">natural language</text>
   </a>
   <a href="./find-skills/SKILL.md">
-    <rect x="240" y="1870" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
-    <text x="252" y="1893" font-size="13" font-weight="600" fill="#164e63">find-skills</text>
-    <text x="252" y="1913" font-size="11" fill="#0e7490">discover new skills</text>
-    <text x="252" y="1938" font-size="10" fill="#94a3b8">/find-skills</text>
+    <rect x="240" y="2050" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
+    <text x="252" y="2073" font-size="13" font-weight="600" fill="#164e63">find-skills</text>
+    <text x="252" y="2093" font-size="11" fill="#0e7490">discover new skills</text>
+    <text x="252" y="2118" font-size="10" fill="#94a3b8">/find-skills</text>
   </a>
   <a href="./dispatcher/SKILL.md">
-    <rect x="450" y="1870" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
-    <text x="462" y="1893" font-size="13" font-weight="600" fill="#164e63">dispatcher</text>
-    <text x="462" y="1913" font-size="11" fill="#0e7490">routes everything</text>
-    <text x="462" y="1938" font-size="10" fill="#94a3b8">/dispatch</text>
+    <rect x="450" y="2050" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
+    <text x="462" y="2073" font-size="13" font-weight="600" fill="#164e63">dispatcher</text>
+    <text x="462" y="2093" font-size="11" fill="#0e7490">routes everything</text>
+    <text x="462" y="2118" font-size="10" fill="#94a3b8">/dispatch</text>
   </a>
 
-  <text x="35" y="1982" font-size="11" fill="#475569">handoff + context-audit keep continuity across sessions.</text>
-  <text x="35" y="1998" font-size="11" fill="#475569">usage-local-api checks your quota · dispatcher routes any request.</text>
+  <a href="./retro/SKILL.md">
+    <rect x="30" y="2140" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
+    <text x="42" y="2163" font-size="13" font-weight="600" fill="#164e63">retro</text>
+    <text x="42" y="2183" font-size="11" fill="#0e7490">weekly or sprint review</text>
+    <text x="42" y="2208" font-size="10" fill="#94a3b8">retro</text>
+  </a>
+  <a href="./caveman-cowork/SKILL.md">
+    <rect x="240" y="2140" width="200" height="80" rx="8" fill="white" stroke="#a5f3fc" stroke-width="1.5"/>
+    <text x="252" y="2163" font-size="13" font-weight="600" fill="#164e63">caveman-cowork</text>
+    <text x="252" y="2183" font-size="11" fill="#0e7490">compressed output mode</text>
+    <text x="252" y="2208" font-size="10" fill="#94a3b8">/caveman-cowork</text>
+  </a>
+
+  <text x="35" y="2252" font-size="11" fill="#475569">handoff + context-audit keep continuity across sessions.</text>
+  <text x="35" y="2268" font-size="11" fill="#475569">usage-local-api checks your quota · dispatcher routes any request.</text>
+  <text x="35" y="2284" font-size="11" fill="#475569">retro closes the week · caveman-cowork cuts token use.</text>
 
   <!-- Footer -->
-  <text x="340" y="2060" text-anchor="middle" font-size="11" fill="#94a3b8">25 skills · github.com/arielnishri-svg/claude-skills</text>
+  <text x="340" y="2330" text-anchor="middle" font-size="11" fill="#94a3b8">32 skills · github.com/arielnishri-svg/claude-skills</text>
 
 </svg>

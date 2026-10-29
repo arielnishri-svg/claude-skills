@@ -1,6 +1,6 @@
 # claude-skills
 
-A collection of modular Claude skills for critical thinking, content creation, document work, and workflow automation. 25 skills, each self-contained with YAML frontmatter and a slash-command trigger.
+A collection of modular Claude skills for critical thinking, content creation, document work, and workflow automation. 32 skills, each self-contained with YAML frontmatter and a slash-command trigger.
 
 **New here? See [ROUTING.md](./ROUTING.md) for a visual map of which skill to run when.**
 
@@ -13,7 +13,10 @@ A collection of modular Claude skills for critical thinking, content creation, d
 git clone https://github.com/arielnishri-svg/claude-skills.git
 cd claude-skills
 
-# Copy a single skill into your Claude skills directory
+# Claude Code: copy a single skill into your user skills folder
+cp -r dispatcher ~/.claude/skills/dispatcher
+
+# claude.ai sandbox: copy into the user skills mount instead
 cp -r dispatcher /mnt/skills/user/dispatcher
 ```
 
@@ -24,6 +27,11 @@ Restart your Claude session. The skill appears in your available skills list.
 ```bash
 git clone https://github.com/arielnishri-svg/claude-skills.git
 cd claude-skills
+
+# Claude Code
+cp -r */ ~/.claude/skills/
+
+# claude.ai sandbox
 cp -r */ /mnt/skills/user/
 ```
 
@@ -50,6 +58,8 @@ npx skills add arielnishri-svg/claude-skills@sparring-partner
 | [task-audit](./task-audit/SKILL.md) | `/task-audit` | Appends a completion audit: exact item count, every skip named, "complete" only if truly done |
 | [blind-spot-audit](./blind-spot-audit/SKILL.md) | `/blind-spot` | Surfaces checks that were never in scope — lateral gaps Claude didn't run because no one assigned them |
 | [qa-expert](./qa-expert/SKILL.md) | natural language | QA strategy, risk-based test prioritisation, quality gates, test plan templates, and defect metrics |
+| [handover-review](./handover-review/SKILL.md) | `/handover-review` | Adversarial self-audit before shipping: reconstructs the request, hunts unverified specifics, checks confidence calibration |
+| [investigate](./investigate/SKILL.md) | `investigate` | Root-cause debugging for code, product or process issues. No fixes before investigation, escalates after 3 failed fixes |
 
 ### Writing & Content
 
@@ -75,12 +85,16 @@ npx skills add arielnishri-svg/claude-skills@sparring-partner
 | [frontend-design](./frontend-design/SKILL.md) | natural language | Distinctive, production-grade UI that avoids generic AI aesthetics |
 | [frontend-slides](./frontend-slides/SKILL.md) | `/frontend-slides` | Animation-rich HTML presentations from scratch or converted from PPTX |
 | [graphify](./graphify/SKILL.md) | natural language | Any input → knowledge graph → clustered communities → HTML + JSON + audit report |
+| [website-creative-direction](./website-creative-direction/SKILL.md) | natural language | Six-stage website workflow from creative direction to launch audit, delegating to specialist design skills |
 
 ### Workflow & Launch
 
 | Skill | Invoke | What it does |
 |-------|--------|-------------|
 | [product-launch](./product-launch/SKILL.md) | `/product-launch` | Full go-to-market plan: validation, pricing, platform, sales page, 30-day content calendar |
+| [office-hours](./office-hours/SKILL.md) | `office hours` | YC-style product interrogation before any code or plan. Six forcing questions, outputs a design doc |
+| [plan-ceo-review](./plan-ceo-review/SKILL.md) | `ceo review` | CEO-level review of a plan or feature in four scope modes: expansion, selective expansion, hold scope, reduction |
+| [retro](./retro/SKILL.md) | `retro` | Weekly or sprint retrospective covering what shipped, broke, was learned and should change |
 
 ### Context & Continuity
 
@@ -89,6 +103,7 @@ npx skills add arielnishri-svg/claude-skills@sparring-partner
 | [handoff](./handoff/SKILL.md) | `/handoff` | Full work-resumption document: decisions, traps, failed approaches, confidence flags |
 | [context-audit](./context-audit/SKILL.md) | `/context-audit` | Audits Claude Code setup for token waste and context bloat |
 | [usage-local-api](./usage-local-api/SKILL.md) | natural language | Reads current Claude usage (session, weekly, Opus) from the ClaudeUsage macOS app via local HTTP API |
+| [caveman-cowork](./caveman-cowork/SKILL.md) | `/caveman-cowork` | Compressed output mode (lite or ultra) to save tokens, stays on until turned off |
 
 ### Discovery
 
@@ -98,7 +113,7 @@ npx skills add arielnishri-svg/claude-skills@sparring-partner
 
 ## Requirements
 
-- Claude Code or any Claude interface that loads skills from `/mnt/skills/user/`
+- Claude Code (loads from `~/.claude/skills/`) or any Claude interface that loads skills from `/mnt/skills/user/`
 - Skills activate on the next session start after installation
 
 ## Usage
@@ -116,7 +131,7 @@ Most skills also activate from natural language — e.g. pasting a document and 
 ## Conventions
 
 - Every `SKILL.md` carries `name`, `version`, and `description` frontmatter
-- Paths are POSIX (`/mnt/skills/user/...`); no Windows-style backslashes
+- Paths are POSIX (`~/.claude/skills/...`, `/mnt/skills/user/...`); no Windows-style backslashes
 - Each skill is self-contained
 
 ## License

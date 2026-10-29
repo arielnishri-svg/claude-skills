@@ -1,5 +1,6 @@
 ---
 name: graphify
+version: 1.0.0
 description: any input (code, docs, papers, images) → knowledge graph → clustered communities → HTML + JSON + audit report
 trigger: /graphify
 ---

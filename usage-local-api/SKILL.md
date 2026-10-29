@@ -1,5 +1,6 @@
 ---
 name: usage-local-api
+version: 1.0.0
 description: Read the user's current Claude usage (session, weekly, Opus) from the ClaudeUsage macOS app via a local HTTP API
 ---
 
