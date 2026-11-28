@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ffmpeg skill manual</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b3fa0'/%3E%3Crect x='7' y='10' width='13' height='12' rx='2' fill='none' stroke='white' stroke-width='2.4'/%3E%3Cpath d='M20 14l5-3v10l-5-3z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:#f7f6f3;--fg:#1f1f1f;--mute:#6d6a64;--line:#e2dfd8;--card:#fff;--acc:#6b3fa0;--accbg:#f1ebf8;--warn:#a5562f}
+@media(prefers-color-scheme:dark){:root{--bg:#18171a;--fg:#ebe8e3;--mute:#9b978f;--line:#33313a;--card:#221f26;--acc:#b997e6;--accbg:#2c2436;--warn:#e39a74}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.6 -apple-system,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:980px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:18px;margin:40px 0 12px}
+h3{font-size:15px;margin:0 0 8px}
+.lede{color:var(--mute);margin:0 0 24px;max-width:64ch}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+nav a{font-size:13px;color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px}
+nav a:hover{border-color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;counter-increment:s}
+.step::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--bg);font-weight:600;font-size:13px;margin-bottom:8px}
+.step p{margin:0;color:var(--mute);font-size:14px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ask{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid var(--line)}
+.ask:first-of-type{border-top:0}
+.ask span{flex:1;font-size:14px}
+button.cp{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:2px 9px;cursor:pointer;flex:none}
+button.cp:hover{border-color:var(--acc)}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--accbg);border-radius:5px;padding:1px 5px}
+.cmd{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+.cmd code{flex:1;background:none;padding:0;overflow-x:auto;white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin:4px 0}
+.note{border-left:3px solid var(--acc);background:var(--accbg);padding:10px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:14px}
+.warn{border-left-color:var(--warn)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace}
+footer{margin-top:48px;color:var(--mute);font-size:13px}
+@media(max-width:520px){.groups{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>ffmpeg skill manual</h1>
+<p class="lede">Edit video and audio on this Mac by asking Claude in plain words. Claude picks the right script, runs FFmpeg locally, checks the result and reports back. Nothing goes to the cloud and your original file is never overwritten.</p>
+<nav>
+<a href="#how">How to use it</a><a href="#asks">What to ask</a><a href="#tips">Get better results</a><a href="#report">Read the report</a><a href="#limits">What it will not decide</a><a href="#traps">Common traps</a><a href="#direct">Run it yourself</a><a href="#health">Health check</a>
+</nav>
+
+<h2 id="how">How to use it</h2>
+<div class="steps">
+<div class="step"><h3>Have the file on your Mac</h3><p>Any folder works, such as Movies or Downloads. Note its full path. Drag the file into the chat box to paste the path.</p></div>
+<div class="step"><h3>Ask Claude in Claude Code</h3><p>Name the file and say what you want. You do not need to say "use the ffmpeg skill" because mentioning a video or audio file is enough.</p></div>
+<div class="step"><h3>Get a new file and a report</h3><p>The result sits next to the original with a new name. Claude tells you its length, size, sound level and whether the checks passed.</p></div>
+</div>
+<div class="note">Example: <code>Cut ~/Movies/talk.mp4 from 1:20 to 2:05 and make it vertical for Reels.</code></div>
+
+<h2 id="asks">What to ask</h2>
+<p class="lede">Copy a line, swap in your own file name and times, then paste it into Claude.</p>
+<div class="groups">
+<div class="group"><h3>Cut and timing</h3>
+<div class="ask"><span>Cut ~/Movies/clip.mp4 from 1:20 to 2:05.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Remove 1:00 to 1:30 from ~/Movies/clip.mp4 and keep the rest.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Cut out the long pauses in ~/Movies/talk.mp4 but not inside sentences.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Remove the ums and uhs from ~/Movies/talk.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Make a 60 second highlight from ~/Movies/long.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Speed up ~/Movies/clip.mp4 to fit 30 seconds.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Join a.mp4 and b.mp4 with a half-second crossfade.</span><button class="cp">Copy</button></div>
+</div>
+<div class="group"><h3>Shape and picture</h3>
+<div class="ask"><span>Make ~/Movies/clip.mp4 vertical 9:16 with a blurred background.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Stabilise the shaky footage in ~/Movies/walk.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>My iPhone HDR video ~/Movies/beach.mov looks washed out. Fix it.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Brighten ~/Movies/clip.mp4 a little and warm up the colour.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>The horizon in ~/Movies/sea.mp4 is tilted. Straighten it.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Clean up the grain in ~/Movies/night.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Blur the number plate in ~/Movies/car.mp4 (show me a frame first).</span><button class="cp">Copy</button></div>
+</div>
+<div class="group"><h3>Captions and graphics</h3>
+<div class="ask"><span>Burn the captions from ~/Movies/subs.srt into ~/Movies/talk.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Transcribe ~/Movies/talk.mp4 and add word-by-word captions. It is in English.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Put ~/Pictures/logo.png in the top-right corner of ~/Movies/clip.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Add the title "Nisyros 2026" for the first 4 seconds of ~/Movies/trip.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Add a lower third with my name to ~/Movies/interview.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Turn ~/Pictures/photo.jpg into a 5 second clip with a slow zoom.</span><button class="cp">Copy</button></div>
+</div>
+<div class="group"><h3>Sound</h3>
+<div class="ask"><span>Clean up the voice and remove the hiss in ~/Movies/talk.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Add ~/Music/bed.mp3 under the talking and lower it when I speak.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Normalise ~/Movies/clip.mp4 to streaming loudness.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Sync ~/Movies/cam.mp4 with the mic recording ~/Movies/mic.wav.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Give me just the sound of ~/Movies/clip.mp4 as a WAV.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Mute ~/Movies/clip.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Turn ~/Music/episode.m4a into a podcast video with ~/Pictures/cover.png.</span><button class="cp">Copy</button></div>
+</div>
+<div class="group"><h3>Export for a platform</h3>
+<div class="ask"><span>Make ~/Movies/clip.mp4 a Reel.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Export ~/Movies/clip.mp4 for YouTube under 25 MB.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Make versions of ~/Movies/clip.mp4 for every platform.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Make a GIF preview of the first 5 seconds of ~/Movies/clip.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Make a small proxy copy of ~/Movies/big.mov for quick editing.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>~/Movies/broken.mp4 will not play. Try to repair it.</span><button class="cp">Copy</button></div>
+</div>
+<div class="group"><h3>Check and inspect</h3>
+<div class="ask"><span>What is in ~/Movies/clip.mp4? Size, length, frame rate and sound.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Is ~/Movies/final.mp4 OK to upload as a Reel?</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Show me a contact sheet of frames from ~/Movies/final.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>How much quality did final.mp4 lose compared with master.mp4?</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Write me a before and after report for raw.mov and final.mp4.</span><button class="cp">Copy</button></div>
+<div class="ask"><span>Do the same edit to every file in ~/Movies/batch.</span><button class="cp">Copy</button></div>
+</div>
+</div>
+
+<h2 id="tips">Get better results</h2>
+<ul class="plain">
+<li>Say where it is going (Reels, TikTok, Shorts, YouTube, X). The destination sets the shape, length, loudness and file type. Claude asks only when you leave it out.</li>
+<li>For a target length, say how to get there: cut parts, trim the end or speed it up. Otherwise Claude asks.</li>
+<li>For captions, give the text (an SRT or a text file) or say the spoken language. Claude never makes up dialogue.</li>
+<li>Several changes at once are fine. Claude chains them in the right order (colour, cut, join, pauses, shape, captions, sync, sound, loudness, export).</li>
+<li>Ask for a "dry run" to see the plan before anything is written.</li>
+<li>Name the output if you care, such as "save it as ~/Movies/final-reel.mp4".</li>
+</ul>
+
+<h2 id="report">Read the report</h2>
+<p class="lede">Every finished job ends with a short block like this.</p>
+<pre>Done: final.mp4 (59.98 s, 1080x1920, 30 fps, H.264, AAC stereo, -14.1 LUFS)
+Steps: cut 0:12-1:12 (lossless) -> fit 9:16 crop -> captions -> loudness -14 -> export reels
+Check: reels, all 12 checks pass (verified: true)
+Look: final_sheet.png (captions inside the safe area)
+Notes: source was variable frame rate, conformed to 30 fps</pre>
+<table>
+<tr><th>Line</th><th>What it tells you</th></tr>
+<tr><td><code>Done</code> / <code>Failed</code></td><td>The new file and its real measured numbers or the error in plain words.</td></tr>
+<tr><td><code>Steps</code></td><td>What was done, in order. "Lossless" means no quality was lost.</td></tr>
+<tr><td><code>Check</code></td><td>Platform checks such as size, length and loudness. Read any WARN lines.</td></tr>
+<tr><td><code>Look</code></td><td>A sheet of frames Claude looked at after a picture change. Open it to see for yourself.</td></tr>
+<tr><td><code>Notes</code></td><td>Anything it changed that you did not ask for or anything it could not fully do.</td></tr>
+</table>
+
+<h2 id="limits">What it will not decide for you</h2>
+<ul class="plain">
+<li>Which cut is best or whether the video is good enough. It measures, you judge.</li>
+<li>What is interesting. Highlights are ranked by loudness and movement, not meaning.</li>
+<li>Thumbnails, covers or a "cinematic" look. A LUT you supply is applied exactly.</li>
+<li>Caption wording. Text is burned in exactly as written.</li>
+<li>Where a face or object is. Tell it or let Claude show you a frame first.</li>
+</ul>
+
+<h2 id="traps">Common traps</h2>
+<table>
+<tr><th>Situation</th><th>What to know</th></tr>
+<tr><td>iPhone HDR clips</td><td>Can look flat after editing. Ask for "convert to SDR" when posting.</td></tr>
+<tr><td>Wide to vertical</td><td>A 9:16 crop of a 16:9 clip loses about 70% of the width. Use blur or pad to keep everything.</td></tr>
+<tr><td>TikTok and Reels</td><td>The app's buttons cover the bottom and right. Keep text away from there.</td></tr>
+<tr><td>Phone and screen recordings</td><td>Variable frame rate becomes fixed when re-encoded. This is normal and noted in the report.</td></tr>
+<tr><td>Transparent videos</td><td>Say "keep the transparency" or it is lost.</td></tr>
+<tr><td>Non-Latin text</td><td>Hebrew or Greek captions need a font with those letters installed.</td></tr>
+<tr><td>Long jobs</td><td>Re-encoding an hour of 4K takes minutes. Ask for a dry run to see what will be re-encoded.</td></tr>
+</table>
+
+<h2 id="direct">Run it yourself (optional)</h2>
+<p class="lede">You never need this because Claude runs them, though every script also works in Terminal. There are 42 tools. Add <code>--help</code> to any of them to list its options and <code>--dry-run</code> to see the plan without writing.</p>
+<div class="cmd"><code>python3 ~/.claude/skills/ffmpeg-skill/scripts/cut.py ~/Movies/clip.mp4 --start 1:20 --end 2:05</code><button class="cp">Copy</button></div>
+<div class="cmd"><code>python3 ~/.claude/skills/ffmpeg-skill/scripts/probe.py ~/Movies/clip.mp4</code><button class="cp">Copy</button></div>
+<div class="cmd"><code>python3 ~/.claude/skills/ffmpeg-skill/scripts/fit.py ~/Movies/clip.mp4 --aspect 9:16 --width 1080 --fit blur</code><button class="cp">Copy</button></div>
+<div class="cmd"><code>open ~/.claude/skills/ffmpeg-skill/references</code><button class="cp">Copy</button></div>
+
+<h2 id="health">Health check</h2>
+<p class="lede">If a job fails with "missing tool", run this in Terminal. It should end with ok and the number of capabilities (91 at install).</p>
+<div class="cmd"><code>python3 ~/.claude/skills/ffmpeg-skill/scripts/_contract.py doctor</code><button class="cp">Copy</button></div>
+<table>
+<tr><th>Part</th><th>Where</th></tr>
+<tr><td>Skill</td><td><code>~/.claude/skills/ffmpeg-skill</code> (from github.com/kajisho5/ffmpeg-skill)</td></tr>
+<tr><td>FFmpeg</td><td>Homebrew <code>ffmpeg-full</code>, on PATH through <code>~/.zprofile</code></td></tr>
+<tr><td>Python</td><td>Homebrew <code>python@3.14</code>, default <code>python3</code></td></tr>
+</table>
+
+<footer>Manual written 28 Nov 2026 from the skill's own instructions. Lives in ~/Documents/claude-skills/manuals. Listed in Project hub under Under the hood, Skills.</footer>
+</main>
+<script>
+document.querySelectorAll('button.cp').forEach((b) => {
+  b.addEventListener('click', () => {
+    const src = b.previousElementSibling;
+    const text = src.textContent.trim();
+    const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
+  });
+});
+</script>
+</body>
+</html>

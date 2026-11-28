@@ -9,6 +9,9 @@ Work only on this project. Leave other projects and vault-wide strategy to sessi
 - Vault note: ~/Documents/Second Brain/Projects/Claude skills collection.md. Read its Status, Notes and Open items before working. The current next step lives there, not here.
 - Notebook: NOTEBOOK.md in this folder. Read it if it exists. Never undo its "Decisions made" without asking.
 
+## Folder rule
+Everything about skills Ariel manages and curates lives here. Skill manuals (how-to pages) go in manuals/, one HTML page per skill, and are linked from the Project hub Skills section. Installed skills stay in ~/.claude/skills.
+
 ## Skills
 Central skills in ~/.claude/skills and plugins load everywhere, so nothing is copied here. Most useful for this project: find-skills, prompt-master (see ROUTING.md here)
 A new skill only this project needs goes in .claude/skills/ inside this folder.

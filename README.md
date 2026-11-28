@@ -49,10 +49,10 @@ npx skills add arielnishri-svg/claude-skills@sparring-partner
 | Skill | Invoke | What it does |
 |-------|--------|-------------|
 | [dispatcher](./dispatcher/SKILL.md) | `/dispatch` | Auto-detects task mode (ANALYZE/REVIEW/CREATE) and routes to the right skill chain |
-| [anti-sycophancy](./anti-sycophancy/SKILL.md) | `/anti-syc` | Rewrites validation-seeking prompts into adversarial ones before answering — catches sycophancy at the question level |
+| [anti-sycophancy](./not-installed/anti-sycophancy/SKILL.md) | `/anti-syc` | Rewrites validation-seeking prompts into adversarial ones before answering — catches sycophancy at the question level |
 | [sparring-partner](./sparring-partner/SKILL.md) | `/sparring-partner` | Adversarial review — surfaces blind spots, credibility gaps, structural risks. Includes `/stress-test` mode (two-pass adversarial + reverse interview) |
 | [llm-council](./llm-council/SKILL.md) | `council this` | Runs a decision through 5 independent advisors (Contrarian, First Principles, Expansionist, Outsider, Executor), peer review round, then chairman synthesis — for high-stakes calls where one perspective isn't enough |
-| [decision-toolkit](./decision-toolkit/SKILL.md) | `/decision-toolkit` | Structured decision frameworks, tradeoff matrices, scenario explorers |
+| [decision-toolkit](./not-installed/decision-toolkit/SKILL.md) | `/decision-toolkit` | Structured decision frameworks, tradeoff matrices, scenario explorers |
 | [clarifying-questions](./clarifying-questions/SKILL.md) | `/clarifying-questions` | Asks questions until 95% confidence before executing complex tasks |
 | [request-validator](./request-validator/SKILL.md) | `/validate` | Validates output format and scope before execution to prevent rework |
 | [task-audit](./task-audit/SKILL.md) | `/task-audit` | Appends a completion audit: exact item count, every skip named, "complete" only if truly done |
@@ -69,20 +69,20 @@ npx skills add arielnishri-svg/claude-skills@sparring-partner
 | [fact-checker](./fact-checker/SKILL.md) | `/fact-checker` | Systematic fact verification and misinformation identification |
 | [style-enforcer-pipeline](./style-enforcer-pipeline/SKILL.md) | `/style-enforcer-pipeline` | Style + humanization + fact-check in one pass |
 | [summarize-doc](./summarize-doc/SKILL.md) | `/summarize-doc` | Compresses heavy documents to 20–30% original length |
-| [earnings-analysis](./earnings-analysis/SKILL.md) | `/earnings-analysis` | Professional equity research earnings update reports |
+| [earnings-analysis](./not-installed/earnings-analysis/SKILL.md) | `/earnings-analysis` | Professional equity research earnings update reports |
 
 ### Prompting
 
 | Skill | Invoke | What it does |
 |-------|--------|-------------|
 | [prompt-master](./prompt-master/SKILL.md) | `/prompt-master` | Generates optimized, paste-ready prompts for any AI tool |
-| [prompt-principles](./prompt-principles/SKILL.md) | `/prompt-principles` | Teaches prompting principles and diagnoses why a prompt underperforms |
+| [prompt-principles](./not-installed/prompt-principles/SKILL.md) | `/prompt-principles` | Teaches prompting principles and diagnoses why a prompt underperforms |
 
 ### Frontend & Design
 
 | Skill | Invoke | What it does |
 |-------|--------|-------------|
-| [frontend-design](./frontend-design/SKILL.md) | natural language | Distinctive, production-grade UI that avoids generic AI aesthetics |
+| [frontend-design](./not-installed/frontend-design/SKILL.md) | natural language | Distinctive, production-grade UI that avoids generic AI aesthetics |
 | [frontend-slides](./frontend-slides/SKILL.md) | `/frontend-slides` | Animation-rich HTML presentations from scratch or converted from PPTX |
 | [graphify](./graphify/SKILL.md) | natural language | Any input → knowledge graph → clustered communities → HTML + JSON + audit report |
 | [website-creative-direction](./website-creative-direction/SKILL.md) | natural language | Six-stage website workflow from creative direction to launch audit, delegating to specialist design skills |
