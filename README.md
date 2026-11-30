@@ -1,10 +1,10 @@
 # claude-skills
 
-A collection of modular Claude skills for critical thinking, content creation, document work, and workflow automation. 28 skills, each self-contained with YAML frontmatter and a slash-command trigger.
+A collection of modular Claude skills for critical thinking, content creation, document work, and workflow automation. 28 skills, each self-contained with YAML frontmatter and a trigger.
 
 New here? See [ROUTING.md](./ROUTING.md) for a map of which skill to run when, or open the [live interactive map](https://arielnishri-svg.github.io/claude-skills/).
 
-<p align="center"><a href="./ROUTING.md"><img src="./routing-map.svg" alt="Skill usage map" width="760"></a></p>
+<p align="center"><a href="https://arielnishri-svg.github.io/claude-skills/"><img src="./routing-map.svg" alt="Skill usage map. Click for the interactive version" width="760"></a><br><sub>Click the map to open the interactive version with skill cards.</sub></p>
 
 ## Installation
 
