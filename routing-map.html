@@ -70,7 +70,7 @@ body{display:flex;flex-direction:column;overflow:hidden;transition:background .4
 
 .box,.root{transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),opacity .45s var(--ease),background .4s var(--ease)}
 .box{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:16px 16px 12px}
-.grid:has(.box:hover) .box:not(:hover):not(:has(.pair)){opacity:.55}
+.grid:has(.box:hover) .box:not(:hover):not(:has(.pair)):not(.pairbox){opacity:.55}
 .box:hover{transform:translateY(-3px);border-color:rgb(var(--glow)/.45);box-shadow:0 10px 40px -12px rgb(var(--glow)/.35)}
 .box:hover .pill,.box.focus .pill{box-shadow:0 0 28px rgb(var(--glow)/.45),inset 0 0 0 1px rgb(var(--glow)/.2);border-color:var(--violet)}
 .touring .box:not(.focus),.touring .root:not(.focus){opacity:.22}
@@ -102,6 +102,21 @@ li button:focus-visible{outline:1.5px solid var(--cyan);outline-offset:1px}
 ul:has(button:hover) button:not(:hover):not(.on):not(.pair){opacity:.6}
 li.hide{display:none}
 .box.empty{display:none}
+.box .pill{cursor:pointer;user-select:none;-webkit-user-select:none}
+.box .pill:focus-visible{outline:1.5px solid var(--cyan);outline-offset:2px}
+.pill em{font-style:normal;color:var(--ink-3)}
+.chev{position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--ink-3);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);transition:transform .35s var(--ease),margin .35s var(--ease),border-color .2s}
+.box.shut .chev{transform:rotate(-45deg);margin-top:-4px}
+.box .pill:hover .chev{border-color:var(--cyan)}
+.body{display:grid;grid-template-rows:1fr;overflow:hidden;transition:grid-template-rows .35s var(--ease)}
+.body>ul{min-height:0}
+.box.shut .body{grid-template-rows:0fr}
+.searching .box.shut .body,.tour-open .box.shut .body{grid-template-rows:1fr}
+.box{transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),opacity .45s var(--ease),background .4s var(--ease),padding .35s var(--ease)}
+.box.shut{padding-bottom:16px}
+.searching .box.shut,.tour-open .box.shut{padding-bottom:12px}
+.box.pairbox .pill{border-color:var(--cyan);box-shadow:0 0 24px rgb(var(--glow)/.45),inset 0 0 0 1px rgb(var(--glow)/.2)}
+@media (prefers-reduced-motion:reduce){.body,.chev,.box{transition:none}}
 
 /* dock */
 .dock{position:absolute;right:18px;bottom:18px;z-index:6;display:flex;align-items:center;gap:2px;padding:5px;background:var(--panel);border:1px solid var(--card-line);border-radius:12px;box-shadow:0 10px 30px -10px rgba(0,0,0,.45)}
@@ -187,7 +202,7 @@ li.hide{display:none}
 <div class="bar">
   <div>
     <h1>Skill usage map</h1>
-    <p>Pick the box that matches what you are doing. Click a skill for details.</p>
+    <p>Pick the box that matches what you are doing. Click it to open, then click a skill for details.</p>
   </div>
   <input class="search" id="q" type="search" placeholder="Filter skills  ( / )" aria-label="Filter skills">
 </div>
@@ -207,6 +222,7 @@ li.hide{display:none}
     <button id="theme" title="Light or dark (T)" aria-label="Toggle light and dark">☾</button>
     <button id="png" title="Download PNG">PNG</button>
     <button id="svg" title="Download SVG">SVG</button>
+    <button id="all" title="Open or close all boxes (E)" aria-label="Open or close all boxes">⇕</button>
     <span class="sep"></span>
     <button id="tour-btn" class="go" title="Guided tour">▶ Tour</button>
   </div>
@@ -298,8 +314,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let total = 0;
 for (const b of BOXES) {
   const el = document.createElement("section");
-  el.className = "box";
-  el.innerHTML = `<div class="pill"><b>${esc(b.t)}</b><span>${esc(b.s)}</span></div><ul></ul>`;
+  el.className = "box shut";
+  el.innerHTML = `<div class="pill" role="button" tabindex="0" aria-expanded="false"><b>${esc(b.t)}</b><span>${esc(b.s)} <em>· ${b.k.length} skills</em></span><i class="chev"></i></div><div class="body"><ul></ul></div>`;
   const ul = el.querySelector("ul");
   for (const [n, inv, when, what, repo, pairs] of b.k) {
     ALL[n] = {n, inv, when, what, repo, pairs, box: b.t};
@@ -314,6 +330,22 @@ for (const b of BOXES) {
 }
 $("count").textContent = `Unsure: /dispatch picks for you · ${total} skills`;
 const btnOf = n => document.querySelector(`li button[data-n="${n}"]`);
+
+/* ---------- open and close boxes ---------- */
+const SETTLE = reduce ? 0 : 380;
+const shut = box => box.classList.contains("shut") && !document.getElementById("stage").matches(".searching,.tour-open");
+function setOpen(box, on){ box.classList.toggle("shut", !on); box.querySelector(".pill").setAttribute("aria-expanded", on); }
+let settleT;
+function settle(){
+  clearTimeout(settleT);
+  settleT = setTimeout(() => { const n = current || hoverN; n ? showLinks(n) : clearLinks(); if (current) place(btnOf(current)); }, SETTLE);
+}
+function toggleBox(box){ setOpen(box, box.classList.contains("shut")); clearLinks(); settle(); }
+function toggleAll(){
+  const boxes = [...document.querySelectorAll(".box")], any = boxes.some(b => b.classList.contains("shut"));
+  boxes.forEach(b => setOpen(b, any)); clearLinks(); settle();
+  toast(any ? "All boxes open" : "All boxes closed");
+}
 
 /* ---------- zoom and pan ---------- */
 const vp = $("vp"), stage = $("stage");
@@ -409,16 +441,18 @@ const NS = "http://www.w3.org/2000/svg", links = $("links");
 let hoverN = null;
 function nodePt(n){
   const b = btnOf(n); if (!b || b.closest("li.hide")) return null;
+  const box = b.closest(".box");
+  if (shut(box)) { const r = local(box.querySelector(".pill")); return {x:r.x, rx:r.x + r.w, y:r.y + r.h / 2, b, box}; }
   const r = local(b);
   return {x:r.x + 16.5, rx:r.x + r.w - 4, y:r.y + r.h / 2, b};
 }
-function clearLinks(){ links.innerHTML = ""; document.querySelectorAll("li button.pair").forEach(b => b.classList.remove("pair")); }
+function clearLinks(){ links.innerHTML = ""; document.querySelectorAll("li button.pair").forEach(b => b.classList.remove("pair")); document.querySelectorAll(".pairbox").forEach(b => b.classList.remove("pairbox")); }
 function showLinks(n){
   clearLinks();
   const s = ALL[n], a = nodePt(n); if (!s || !a) return;
   s.pairs.forEach((p, i) => {
     const b = nodePt(p); if (!b) return;
-    b.b.classList.add("pair");
+    if (b.box) b.box.classList.add("pairbox"); else b.b.classList.add("pair");
     let x1 = a.x, x2 = b.x, d;
     const dx = b.x - a.x;
     if (dx > 40) x1 = a.rx; else if (dx < -40) x2 = b.rx;
@@ -479,9 +513,10 @@ function open(n, push = true){
   const a = $("pp-link");
   if (s.repo) { a.href = REPO + s.n + "/SKILL.md"; a.style.display = ""; $("pp-ext").textContent = ""; }
   else { a.style.display = "none"; $("pp-ext").textContent = "Installed separately, not in this repo"; }
-  showLinks(n);
-  ensureVisible(btn);
-  requestAnimationFrame(() => { place(btn); pp.classList.add("open"); scrim.classList.add("open"); });
+  const box = btn.closest(".box"), wait = shut(box) ? SETTLE : 0;
+  setOpen(box, true);
+  const go = () => { showLinks(n); ensureVisible(btn); requestAnimationFrame(() => { place(btn); pp.classList.add("open"); scrim.classList.add("open"); }); };
+  wait ? setTimeout(() => current === n && go(), wait) : go();
   if (push) history.replaceState(null, "", "#" + n);
 }
 function close(){
@@ -492,10 +527,16 @@ function close(){
   current = null; history.replaceState(null, "", location.pathname + location.search);
 }
 document.addEventListener("click", e => {
+  const hd = e.target.closest(".box .pill"); if (hd) return toggleBox(hd.closest(".box"));
   const b = e.target.closest("li button"); if (b) return open(b.dataset.n);
   const c = e.target.closest("[data-go]"); if (c) return open(c.dataset.go);
 });
 scrim.addEventListener("click", close);
+stage.addEventListener("keydown", e => {
+  const hd = e.target.closest(".box .pill");
+  if (hd && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleBox(hd.closest(".box")); }
+});
+$("all").onclick = toggleAll;
 $("pp-x").addEventListener("click", close);
 $("pp-copy").addEventListener("click", () => navigator.clipboard.writeText($("pp-inv").textContent).then(() => toast("Copied")));
 $("pp-share").addEventListener("click", () => navigator.clipboard.writeText(location.href).then(() => toast("Link copied")));
@@ -505,7 +546,8 @@ function filter(){
   const q = $("q").value.trim().toLowerCase();
   document.querySelectorAll("li").forEach(li => li.classList.toggle("hide", !!q && !li.dataset.s.includes(q)));
   document.querySelectorAll(".box").forEach(b => b.classList.toggle("empty", !b.querySelector("li:not(.hide)")));
-  if (current) showLinks(current); else clearLinks();
+  stage.classList.toggle("searching", !!q);
+  clearLinks(); settle();
 }
 $("q").addEventListener("input", filter);
 
@@ -529,6 +571,7 @@ function buildSVG(){
     const r = local(box);
     o.push(`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="14" fill="${v("--card")}" stroke="${v("--card-line")}"/>`);
     pill(box.querySelector(".pill"));
+    if (shut(box)) return;
     const ul = local(box.querySelector("ul")), btns = [...box.querySelectorAll("li:not(.hide) button")];
     const sx = ul.x + 15.8, lastY = (() => { const l = local(btns[btns.length - 1]); return l.y + l.h / 2; })();
     o.push(`<line x1="${sx}" y1="${ul.y}" x2="${sx}" y2="${lastY}" stroke="${v("--cyan")}" stroke-width="1.6" opacity=".8"/>`);
@@ -567,7 +610,7 @@ $("png").onclick = () => {
 
 /* ---------- guided tour ---------- */
 const TOUR = [
-  ["root", "Start here", "Pick the box that matches what you are doing. Inside each box the skills run top to bottom in the usual order."],
+  ["root", "Start here", "Pick the box that matches what you are doing and click it to open. Inside each box the skills run top to bottom in the usual order."],
   ["Deciding or exploring", "No draft yet", "Start with clarifying-questions and move to llm-council when a wrong call is costly. For a new product idea run office-hours, then plan-ceo-review."],
   ["Reviewing or auditing", "A draft exists", "Run request-validator before work, then blind-spot-audit and sparring-partner after. Use investigate when something is broken."],
   ["Writing and prompts", "Producing text", "style-enforcer-pipeline runs style rules, humanising and fact-checking in one pass. prompt-master writes prompts for other AI tools."],
@@ -575,7 +618,7 @@ const TOUR = [
   ["Context and setup", "Keep the setup lean", "handoff moves work to a fresh chat while context-audit and detox cut token waste."],
   ["Shipping", "Launch and look back", "Plan the launch with product-launch and review the week with retro."],
   ["Not sure", "Still unsure?", "Run /dispatch and it routes you to the right chain. find-skills installs what is missing."],
-  [null, "That is the map", "Click any skill for its passport card. Hover a skill to see what it pairs with and press / to filter."],
+  [null, "That is the map", "Click a box to open or close it and press E for all. Click any skill for its passport card. Hover a skill to see what it pairs with and press / to filter."],
 ];
 let touring = false, step = 0;
 $("t-dots").innerHTML = TOUR.map(() => "<i></i>").join("");
@@ -598,23 +641,24 @@ function showStep(i){
 function startTour(){
   if (current) close();
   $("q").value = ""; filter();
-  touring = true; $("tour").classList.add("open"); showStep(0);
+  touring = true; stage.classList.add("tour-open"); $("tour").classList.add("open"); showStep(0);
 }
-function endTour(){
+function endTour(refit){
   touring = false; $("tour").classList.remove("open");
-  stage.classList.remove("touring");
+  stage.classList.remove("touring", "tour-open");
+  if (refit) setTimeout(fit, SETTLE);
   document.querySelectorAll(".focus").forEach(e => e.classList.remove("focus"));
 }
 $("tour-btn").onclick = startTour;
-$("t-x").onclick = () => { endTour(); fit(); };
+$("t-x").onclick = () => endTour(true);
 $("t-prev").onclick = () => showStep(step - 1);
-$("t-next").onclick = () => step === TOUR.length - 1 ? endTour() : showStep(step + 1);
+$("t-next").onclick = () => step === TOUR.length - 1 ? endTour(true) : showStep(step + 1);
 
 /* ---------- keys ---------- */
 addEventListener("keydown", e => {
   const typing = document.activeElement === $("q");
   if (e.key === "Escape") {
-    if (touring) { endTour(); fit(); }
+    if (touring) endTour(true);
     else if (current) close();
     else if (typing) { $("q").value = ""; filter(); $("q").blur(); }
     return;
@@ -625,6 +669,7 @@ addEventListener("keydown", e => {
   else if (e.key === "-") zoomCentre(1 / 1.25);
   else if (e.key === "0") fit();
   else if (e.key === "t" || e.key === "T") $("theme").click();
+  else if ((e.key === "e" || e.key === "E") && !touring) toggleAll();
   else if (touring && e.key === "ArrowRight") $("t-next").click();
   else if (touring && e.key === "ArrowLeft") showStep(step - 1);
 });
