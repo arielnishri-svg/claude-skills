@@ -1,12 +1,14 @@
 # claude-skills
 
-A collection of modular Claude skills for critical thinking, content creation, document work, and workflow automation. 32 skills, each self-contained with YAML frontmatter and a slash-command trigger.
+A collection of modular Claude skills for critical thinking, content creation, document work, and workflow automation. 28 skills, each self-contained with YAML frontmatter and a slash-command trigger.
 
-**New here? See [ROUTING.md](./ROUTING.md) for a visual map of which skill to run when.**
+New here? See [ROUTING.md](./ROUTING.md) for a map of which skill to run when, or open [routing-map.html](./routing-map.html) for the interactive version.
+
+<p align="center"><a href="./ROUTING.md"><img src="./routing-map.svg" alt="Skill usage map" width="760"></a></p>
 
 ## Installation
 
-### Option A — Manual (recommended)
+### Option A: manual (recommended)
 
 ```bash
 # Clone the repo
@@ -22,7 +24,7 @@ cp -r dispatcher /mnt/skills/user/dispatcher
 
 Restart your Claude session. The skill appears in your available skills list.
 
-### Option B — Install all skills at once
+### Option B: install all skills at once
 
 ```bash
 git clone https://github.com/arielnishri-svg/claude-skills.git
@@ -35,7 +37,7 @@ cp -r */ ~/.claude/skills/
 cp -r */ /mnt/skills/user/
 ```
 
-### Option C — npx (if registered on skills.sh)
+### Option C: npx (if registered on skills.sh)
 
 ```bash
 npx skills add arielnishri-svg/claude-skills@dispatcher
@@ -44,71 +46,69 @@ npx skills add arielnishri-svg/claude-skills@sparring-partner
 
 ## Skills
 
-### Thinking & Review
+The routing map in [ROUTING.md](./ROUTING.md) also lists a few external skills that fit the same flow. Uninstalled skills are kept in [not-installed/](./not-installed/).
+
+### Deciding and exploring
 
 | Skill | Invoke | What it does |
 |-------|--------|-------------|
-| [dispatcher](./dispatcher/SKILL.md) | `/dispatch` | Auto-detects task mode (ANALYZE/REVIEW/CREATE) and routes to the right skill chain |
-| [anti-sycophancy](./not-installed/anti-sycophancy/SKILL.md) | `/anti-syc` | Rewrites validation-seeking prompts into adversarial ones before answering — catches sycophancy at the question level |
-| [sparring-partner](./sparring-partner/SKILL.md) | `/sparring-partner` | Adversarial review — surfaces blind spots, credibility gaps, structural risks. Includes `/stress-test` mode (two-pass adversarial + reverse interview) |
-| [llm-council](./llm-council/SKILL.md) | `council this` | Runs a decision through 5 independent advisors (Contrarian, First Principles, Expansionist, Outsider, Executor), peer review round, then chairman synthesis — for high-stakes calls where one perspective isn't enough |
-| [decision-toolkit](./not-installed/decision-toolkit/SKILL.md) | `/decision-toolkit` | Structured decision frameworks, tradeoff matrices, scenario explorers |
-| [clarifying-questions](./clarifying-questions/SKILL.md) | `/clarifying-questions` | Asks questions until 95% confidence before executing complex tasks |
+| [clarifying-questions](./clarifying-questions/SKILL.md) | `/clarifying-questions` | Asks questions until 95% confident before executing complex tasks |
+| [llm-council](./llm-council/SKILL.md) | `council this` | Runs a decision through 5 independent advisors, a peer review round and a chairman verdict |
+| [office-hours](./office-hours/SKILL.md) | `office hours` | YC-style product interrogation before any code or plan, outputs a design doc |
+| [plan-ceo-review](./plan-ceo-review/SKILL.md) | `ceo review` | CEO-level review of a plan in four scope modes: expansion, selective expansion, hold scope, reduction |
+
+### Reviewing and auditing
+
+| Skill | Invoke | What it does |
+|-------|--------|-------------|
 | [request-validator](./request-validator/SKILL.md) | `/validate` | Validates output format and scope before execution to prevent rework |
-| [task-audit](./task-audit/SKILL.md) | `/task-audit` | Appends a completion audit: exact item count, every skip named, "complete" only if truly done |
-| [blind-spot-audit](./blind-spot-audit/SKILL.md) | `/blind-spot` | Surfaces checks that were never in scope — lateral gaps Claude didn't run because no one assigned them |
-| [qa-expert](./qa-expert/SKILL.md) | natural language | QA strategy, risk-based test prioritisation, quality gates, test plan templates, and defect metrics |
-| [handover-review](./handover-review/SKILL.md) | `/handover-review` | Adversarial self-audit before shipping: reconstructs the request, hunts unverified specifics, checks confidence calibration |
-| [investigate](./investigate/SKILL.md) | `investigate` | Root-cause debugging for code, product or process issues. No fixes before investigation, escalates after 3 failed fixes |
+| [blind-spot-audit](./blind-spot-audit/SKILL.md) | `/blind-spot` | Surfaces checks that were never in scope |
+| [task-audit](./task-audit/SKILL.md) | `/task-audit` | Completion audit: exact item count, every skip named, "complete" only if truly done |
+| [sparring-partner](./sparring-partner/SKILL.md) | `/sparring-partner` | Adversarial review of blind spots, credibility gaps and structural risks, with a `/stress-test` mode |
+| [qa-expert](./qa-expert/SKILL.md) | ask in words | QA strategy, risk-based test prioritisation, quality gates and test plan templates |
+| [handover-review](./handover-review/SKILL.md) | `/handover-review` | Adversarial self-audit before shipping: rebuilds the request, hunts unverified specifics |
+| [investigate](./investigate/SKILL.md) | `investigate` | Root-cause debugging for code, product or process issues, escalates after 3 failed fixes |
 
-### Writing & Content
+### Writing and prompts
 
 | Skill | Invoke | What it does |
 |-------|--------|-------------|
-| [humanizer](./humanizer/SKILL.md) | `/humanizer` | Removes AI writing patterns, makes text sound human |
+| [style-enforcer-pipeline](./style-enforcer-pipeline/SKILL.md) | `/style-enforcer-pipeline` | Style, humanising and fact-checking in one pass |
+| [humanizer](./humanizer/SKILL.md) | `/humanizer` | Removes AI writing patterns so text sounds human |
 | [fact-checker](./fact-checker/SKILL.md) | `/fact-checker` | Systematic fact verification and misinformation identification |
-| [style-enforcer-pipeline](./style-enforcer-pipeline/SKILL.md) | `/style-enforcer-pipeline` | Style + humanization + fact-check in one pass |
-| [summarize-doc](./summarize-doc/SKILL.md) | `/summarize-doc` | Compresses heavy documents to 20–30% original length |
-| [earnings-analysis](./not-installed/earnings-analysis/SKILL.md) | `/earnings-analysis` | Professional equity research earnings update reports |
+| [summarize-doc](./summarize-doc/SKILL.md) | `/summarize-doc` | Compresses heavy documents to 20 to 30% of their length |
+| [prompt-master](./prompt-master/SKILL.md) | `/prompt-master` | Generates optimised, paste-ready prompts for any AI tool |
 
-### Prompting
-
-| Skill | Invoke | What it does |
-|-------|--------|-------------|
-| [prompt-master](./prompt-master/SKILL.md) | `/prompt-master` | Generates optimized, paste-ready prompts for any AI tool |
-| [prompt-principles](./not-installed/prompt-principles/SKILL.md) | `/prompt-principles` | Teaches prompting principles and diagnoses why a prompt underperforms |
-
-### Frontend & Design
+### Design and build
 
 | Skill | Invoke | What it does |
 |-------|--------|-------------|
-| [frontend-design](./not-installed/frontend-design/SKILL.md) | natural language | Distinctive, production-grade UI that avoids generic AI aesthetics |
+| [website-creative-direction](./website-creative-direction/SKILL.md) | ask in words | Six-stage website workflow from creative direction to launch audit |
 | [frontend-slides](./frontend-slides/SKILL.md) | `/frontend-slides` | Animation-rich HTML presentations from scratch or converted from PPTX |
-| [graphify](./graphify/SKILL.md) | natural language | Any input → knowledge graph → clustered communities → HTML + JSON + audit report |
-| [website-creative-direction](./website-creative-direction/SKILL.md) | natural language | Six-stage website workflow from creative direction to launch audit, delegating to specialist design skills |
+| [graphify](./graphify/SKILL.md) | ask in words | Any input to a knowledge graph with clustered communities, HTML, JSON and an audit report |
 
-### Workflow & Launch
+### Context and setup
+
+| Skill | Invoke | What it does |
+|-------|--------|-------------|
+| [handoff](./handoff/SKILL.md) | `/handoff` | Work-resumption document: decisions, traps, failed approaches, confidence flags |
+| [context-audit](./context-audit/SKILL.md) | `/context-audit` | Audits a Claude Code setup for token waste and context bloat |
+| [usage-local-api](./usage-local-api/SKILL.md) | ask in words | Reads current Claude usage (session, weekly, Opus) from the ClaudeUsage macOS app |
+| [caveman-cowork](./caveman-cowork/SKILL.md) | `/caveman-cowork` | Compressed output mode to save tokens, stays on until turned off |
+| [detox](./detox/SKILL.md) | `/detox` | Audits a Claude setup in five parts and shows one checklist of what to change |
+
+### Shipping
 
 | Skill | Invoke | What it does |
 |-------|--------|-------------|
 | [product-launch](./product-launch/SKILL.md) | `/product-launch` | Full go-to-market plan: validation, pricing, platform, sales page, 30-day content calendar |
-| [office-hours](./office-hours/SKILL.md) | `office hours` | YC-style product interrogation before any code or plan. Six forcing questions, outputs a design doc |
-| [plan-ceo-review](./plan-ceo-review/SKILL.md) | `ceo review` | CEO-level review of a plan or feature in four scope modes: expansion, selective expansion, hold scope, reduction |
-| [retro](./retro/SKILL.md) | `retro` | Weekly or sprint retrospective covering what shipped, broke, was learned and should change |
+| [retro](./retro/SKILL.md) | `retro` | Weekly or sprint retrospective: what shipped, broke, was learned and should change |
 
-### Context & Continuity
+### Routing and discovery
 
 | Skill | Invoke | What it does |
 |-------|--------|-------------|
-| [handoff](./handoff/SKILL.md) | `/handoff` | Full work-resumption document: decisions, traps, failed approaches, confidence flags |
-| [context-audit](./context-audit/SKILL.md) | `/context-audit` | Audits Claude Code setup for token waste and context bloat |
-| [usage-local-api](./usage-local-api/SKILL.md) | natural language | Reads current Claude usage (session, weekly, Opus) from the ClaudeUsage macOS app via local HTTP API |
-| [caveman-cowork](./caveman-cowork/SKILL.md) | `/caveman-cowork` | Compressed output mode (lite or ultra) to save tokens, stays on until turned off |
-
-### Discovery
-
-| Skill | Invoke | What it does |
-|-------|--------|-------------|
+| [dispatcher](./dispatcher/SKILL.md) | `/dispatch` | Detects the task mode (analyse, review, create) and routes to the right skill chain |
 | [find-skills](./find-skills/SKILL.md) | `/find-skills` | Discovers and installs skills from the open agent skills ecosystem |
 
 ## Requirements
@@ -126,7 +126,7 @@ Invoke by slash command or natural-language trigger:
 /handoff
 ```
 
-Most skills also activate from natural language — e.g. pasting a document and saying "find the flaws" triggers sparring-partner without the slash command.
+Most skills also activate from natural language. For example, pasting a document and saying "find the flaws" triggers sparring-partner without the slash command.
 
 ## Conventions
 
@@ -136,4 +136,4 @@ Most skills also activate from natural language — e.g. pasting a document and 
 
 ## License
 
-Per-skill. `fact-checker` and `humanizer` are MIT; `frontend-design` ships its own LICENSE.txt. Others default to repository license.
+Per-skill. `fact-checker` and `humanizer` are MIT. Others default to the repository licence.

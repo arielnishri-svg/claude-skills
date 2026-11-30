@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill usage map</title>
+<style>
+:root{
+  --bg:#0a0c1b; --dot:#20253f; --card:#10132a; --card-line:#2b2f58;
+  --pill:#25194d; --pill-line:#8b7cf6; --cyan:#5ee7f9; --violet:#a78bfa;
+  --ink:#f2f2ff; --ink-2:#c3c6e0; --ink-3:#8d92b6;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--mono)}
+body{
+  min-height:100vh;
+  background-image:radial-gradient(circle,var(--dot) 1.1px,transparent 1.3px);
+  background-size:24px 24px;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:40px 28px 64px}
+header h1{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;color:var(--ink-3);font-size:13px}
+.top{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.search{
+  font:13px var(--mono);color:var(--ink);background:var(--card);
+  border:1px solid var(--card-line);border-radius:10px;padding:10px 14px;width:260px;outline:none;
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease);
+}
+.search::placeholder{color:var(--ink-3)}
+.search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(94,231,249,.15)}
+
+.pill{
+  position:relative;background:var(--pill);border:1px solid var(--pill-line);border-radius:12px;
+  text-align:center;padding:14px 16px;
+  box-shadow:0 0 18px rgba(94,231,249,.22),inset 0 0 0 1px rgba(94,231,249,.08);
+  transition:box-shadow .35s var(--ease),border-color .35s var(--ease);
+}
+.pill b{display:block;font-size:15px}
+.pill span{display:block;margin-top:5px;font-size:12px;color:var(--ink-2)}
+.root{margin:26px 0 26px}
+.root b{font-size:17px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.col{display:flex;flex-direction:column;gap:24px}
+
+.box{
+  background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:16px 16px 12px;
+  transition:transform .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),opacity .35s var(--ease);
+}
+.grid:has(.box:hover) .box:not(:hover){opacity:.55}
+.box:hover{transform:translateY(-3px);border-color:rgba(94,231,249,.45);box-shadow:0 10px 40px -12px rgba(94,231,249,.35)}
+.box:hover .pill{box-shadow:0 0 28px rgba(94,231,249,.45),inset 0 0 0 1px rgba(94,231,249,.2);border-color:#a99cff}
+
+ul{list-style:none;margin:0;padding:10px 0 0 15px;position:relative}
+ul::before{ /* spine */
+  content:"";position:absolute;left:15px;top:0;bottom:19px;width:1.6px;
+  background:var(--cyan);opacity:.75;box-shadow:0 0 6px rgba(94,231,249,.5);
+}
+li{position:relative}
+li button{
+  all:unset;box-sizing:border-box;cursor:pointer;width:100%;
+  display:flex;align-items:center;gap:10px;padding:6px 8px 6px 30px;border-radius:8px;
+  font-size:13px;position:relative;
+  transition:background .2s var(--ease),transform .2s var(--ease);
+}
+li button::before{ /* stub */
+  content:"";position:absolute;left:0;top:50%;width:13px;height:1.6px;background:var(--cyan);opacity:.75;
+  transition:width .25s var(--ease),opacity .25s var(--ease),box-shadow .25s var(--ease);
+}
+li button::after{ /* node */
+  content:"";position:absolute;left:13px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+  border:1.5px solid var(--violet);background:var(--card);
+  transition:background .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease);
+}
+.name{font-weight:700;color:#eef0ff;transition:color .2s}
+.inv{margin-left:auto;color:var(--ink-3);font-size:12px;white-space:nowrap;transition:color .2s}
+li button:hover,li button:focus-visible,li button.on{background:rgba(94,231,249,.07)}
+li button:hover::before,li button:focus-visible::before,li button.on::before{opacity:1;box-shadow:0 0 8px var(--cyan)}
+li button:hover::after,li button:focus-visible::after,li button.on::after{background:var(--cyan);box-shadow:0 0 10px var(--cyan);transform:scale(1.25)}
+li button:hover .name,li button.on .name{color:#fff}
+li button:hover .inv,li button.on .inv{color:var(--cyan)}
+li button:focus-visible{outline:1.5px solid var(--cyan);outline-offset:1px}
+ul:has(button:hover) button:not(:hover):not(.on){opacity:.6}
+li.hide{display:none}
+.box.empty{display:none}
+
+/* passport */
+.scrim{position:fixed;inset:0;background:rgba(5,6,14,.45);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+.scrim.open{opacity:1;pointer-events:auto}
+.passport{
+  position:fixed;z-index:10;width:min(420px,calc(100vw - 32px));
+  background:#121630;border:1.5px solid var(--cyan);border-radius:16px;
+  box-shadow:0 0 0 1px rgba(94,231,249,.15),0 24px 70px -10px rgba(0,0,0,.7),0 0 40px -6px rgba(94,231,249,.35);
+  font-family:var(--sans);color:var(--ink);padding:20px 22px 18px;
+  opacity:0;transform:translateY(10px) scale(.97);pointer-events:none;
+  transition:opacity .28s var(--ease),transform .32s var(--ease);
+}
+.passport.open{opacity:1;transform:none;pointer-events:auto}
+.kicker{font:700 11px var(--sans);letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+.p-head{display:flex;align-items:flex-start;gap:12px}
+.p-head h2{margin:6px 0 4px;font-size:21px;font-family:var(--mono)}
+.x{all:unset;cursor:pointer;margin-left:auto;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--ink-2);font-size:20px;transition:background .2s,color .2s}
+.x:hover{background:rgba(255,255,255,.06);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.tag{font:12px var(--mono);border:1px solid #3a3f6c;border-radius:999px;padding:3px 10px;color:var(--ink-2)}
+.tag.hot{border-color:var(--cyan);color:var(--cyan);font-weight:700;letter-spacing:.08em}
+.sec{border-top:1px solid #2a2e55;padding-top:12px;margin-top:12px}
+.sec h3{margin:0 0 6px;font:700 11px var(--sans);letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase}
+.sec p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.inv-row{display:flex;gap:8px;align-items:center}
+.inv-row code{flex:1;font:13px var(--mono);background:#0b0e22;border:1px solid #2a2e55;border-radius:8px;padding:8px 10px;color:#fff}
+.btn{all:unset;cursor:pointer;font:600 13px var(--sans);color:var(--cyan);padding:8px 10px;border-radius:8px;transition:background .2s}
+.btn:hover{background:rgba(94,231,249,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font:12px var(--mono);color:#e7e4ff;background:#1b1a45;border:1px solid #4b3fa8;border-radius:8px;padding:5px 9px;transition:border-color .2s,box-shadow .2s}
+.chip:hover{border-color:var(--cyan);box-shadow:0 0 10px rgba(94,231,249,.3)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.foot a{color:var(--cyan);font:600 13px var(--sans);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot small{color:var(--ink-3);font-size:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#1b1a45;border:1px solid var(--cyan);color:#fff;font:13px var(--sans);padding:8px 14px;border-radius:10px;transition:all .3s var(--ease);pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .passport{left:16px!important;right:16px;top:auto!important;bottom:16px;width:auto}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <header>
+      <h1>Skill usage map</h1>
+      <p>Pick the box that matches what you are doing. Click a skill for details.</p>
+    </header>
+    <input class="search" id="q" type="search" placeholder="Filter skills  ( / )" aria-label="Filter skills">
+  </div>
+  <div class="pill root"><b>What are you doing?</b><span id="count">Unsure: /dispatch picks for you</span></div>
+  <div class="grid"><div class="col" id="c0"></div><div class="col" id="c1"></div></div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="passport" id="pp" role="dialog" aria-modal="false" aria-labelledby="pp-name">
+  <div class="p-head">
+    <div>
+      <div class="kicker">Skill passport</div>
+      <h2 id="pp-name"></h2>
+    </div>
+    <button class="x" id="pp-x" aria-label="Close">×</button>
+  </div>
+  <div class="tags" id="pp-tags"></div>
+  <div class="sec"><h3>How to start</h3><div class="inv-row"><code id="pp-inv"></code><button class="btn" id="pp-copy">Copy</button></div></div>
+  <div class="sec"><h3>Use it when</h3><p id="pp-when"></p></div>
+  <div class="sec"><h3>What it does</h3><p id="pp-what"></p></div>
+  <div class="sec" id="pp-pairs-sec"><h3>Pairs with</h3><div class="chips" id="pp-pairs"></div></div>
+  <div class="foot"><a id="pp-link" target="_blank" rel="noopener">Open SKILL.md ↗</a><small id="pp-ext"></small><button class="btn" id="pp-share">Copy link</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+const REPO = "https://github.com/arielnishri-svg/claude-skills/blob/main/";
+// [name, how to start, use when, what it does, in repo?, pairs]
+const BOXES = [
+ {t:"Deciding or exploring", s:"No draft yet", col:0, k:[
+  ["clarifying-questions","/clarifying-questions","The ask is vague and success is not defined.","Asks grouped questions until it is 95% sure what you want, then proceeds.",1,["llm-council","request-validator"]],
+  ["llm-council","council this","A high-stakes call with no obvious answer.","Five advisors analyse the question, review each other anonymously and a chairman writes the verdict.",1,["clarifying-questions","plan-ceo-review"]],
+  ["office-hours","office hours","You have a new product or feature idea.","Six forcing questions that test and reframe the idea before any plan or code.",1,["plan-ceo-review","product-launch"]],
+  ["plan-ceo-review","ceo review","A plan exists and you need to set its scope.","Strategic review that expands, holds or cuts scope to find the strongest version.",1,["office-hours","sparring-partner"]],
+ ]},
+ {t:"Reviewing or auditing", s:"A draft or output exists", col:1, k:[
+  ["request-validator","/validate","Before work starts on anything complex.","Maps the planned output against the request and blocks work if they do not match.",1,["clarifying-questions","task-audit"]],
+  ["blind-spot-audit","/blind-spot","After a multi-item edit, before shipping.","Lists the checks nobody assigned and flags every unverified \"looks fine\".",1,["task-audit","sparring-partner"]],
+  ["task-audit","/task-audit","A task is done and you want proof.","Counts items processed, names every skipped item and says why.",1,["blind-spot-audit","request-validator"]],
+  ["sparring-partner","/sparring-partner","You want the argument attacked, not praised.","Finds weak assumptions, credibility gaps and structural risks in plans and documents.",1,["blind-spot-audit","handover-review"]],
+  ["qa-expert","ask in words","Planning tests or quality gates.","Test strategy, coverage planning and quality standards.",1,["investigate"]],
+  ["handover-review","/handover-review","The last pass before work ships.","Adversarial self-review: rebuilds the real request, hunts unverified specifics and overconfidence.",1,["sparring-partner","task-audit"]],
+  ["investigate","investigate","Something is broken and the cause is unknown.","Root-cause first: traces cause chains, tests hypotheses, stops after three failed fixes.",1,["qa-expert"]],
+ ]},
+ {t:"Writing and prompts", s:"Producing text", col:0, k:[
+  ["style-enforcer-pipeline","/style-enforcer-pipeline","Text needs to be publish-ready in one pass.","Chains style rules, humanising and fact-checking into one run.",1,["humanizer","fact-checker"]],
+  ["humanizer","/humanizer","A draft reads like AI wrote it.","Removes common AI writing patterns so the text sounds natural.",1,["style-enforcer-pipeline"]],
+  ["fact-checker","/fact-checker","Claims need checking before you publish.","Verifies claims against evidence and flags misinformation.",1,["style-enforcer-pipeline"]],
+  ["summarize-doc","/summarize-doc","A long document needs a quick read.","Compresses a document to 20 to 30% while keeping every fact, name and date.",1,["fact-checker"]],
+  ["prompt-master","/prompt-master","You need a prompt for another AI tool.","Builds a paste-ready, optimised prompt for any LLM, image, video or coding tool.",1,[]],
+ ]},
+ {t:"Design, build and media", s:"Interfaces, pages, video, SEO", col:1, k:[
+  ["website-creative-direction","ask in words","Designing or overhauling a whole website.","Staged sequence from visual identity to launch audit, with a go-ahead at each stage.",1,["impeccable","emil-design-eng"]],
+  ["frontend-slides","/frontend-slides","You need a presentation or a PPTX converted.","Builds animated HTML slide decks and converts PowerPoint to web.",1,["design"]],
+  ["impeccable","ask in words","Any UI needs design, critique or polish.","Designs, audits and polishes web and app interfaces, including hierarchy, type, colour and motion.",0,["ui-ux-pro-max","emil-design-eng"]],
+  ["ui-ux-pro-max","ask in words","You need a UI pattern, palette or font pairing.","Searchable library of styles, palettes, font pairings and UX guidelines.",0,["impeccable"]],
+  ["design","ask in words","Brand work: logo, banners, icons, identity.","Brand identity, logos, banners, icons, social images and HTML slides.",0,["frontend-slides"]],
+  ["emil-design-eng","ask in words","A component needs interaction polish.","Press and hover states, transitions and animation details that make UI feel right.",0,["impeccable"]],
+  ["seo-audit","ask in words","A page will not rank or traffic dropped.","Technical, on-page and local SEO diagnosis.",0,[]],
+  ["ffmpeg-skill","ask in words","Editing a video or audio file.","Cut, join, reframe, caption and export video and audio locally with FFmpeg.",0,[]],
+  ["graphify","ask in words","You want to see how a body of material connects.","Turns code, docs or papers into an interactive knowledge graph.",1,["archify"]],
+  ["archify","/archify","You need an architecture, flow or data diagram.","Builds explorable diagrams as standalone HTML with export to image and SVG.",0,["graphify"]],
+ ]},
+ {t:"Context and setup", s:"Continuity, cost, clean-up", col:0, k:[
+  ["handoff","/handoff","A chat is getting long and you want a fresh one.","Writes a clipboard-ready brief so a new chat continues with no context lost.",1,
+  ["context-audit","/context-audit","Claude feels slow or token use is high.","Audits the setup for token waste and context bloat.",1,["detox","caveman-cowork"]],
+  ["usage-local-api","ask in words","You want to know how much quota is left.","Reads current session, weekly and Opus usage.",1,[]],
+  ["caveman-cowork","/caveman-cowork","You want shorter replies to save tokens.","Compresses Claude's output at three levels.",1,["context-audit"]],
+  ["detox","/detox","The setup feels bloated.","Audits interface, memory, skills, connectors and scheduled tasks, then shows one checklist.",1,["context-audit"]],
+ ]},
+ {t:"Shipping", s:"Launch and look back", col:0, k:[
+  ["product-launch","/product-launch","Something is ready to go to market.","A full go-to-market plan from validation to a 30-day content plan.",1,["office-hours"]],
+  ["retro","retro","End of a week or sprint.","Reviews what shipped, what broke, what was learned and what to change.",1,["task-audit"]],
+ ]},
+ {t:"Not sure", s:"Let a skill route you", col:1, k:[
+  ["dispatcher","/dispatch","You do not know which skill fits.","Detects whether you are analysing, reviewing or creating and runs the right chain.",1,["find-skills"]],
+  ["find-skills","/find-skills","No installed skill does what you need.","Finds and installs a skill for the job.",1,["dispatcher"]],
+ ]},
+];
+const ALL = {};
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let total = 0;
+for (const b of BOXES) {
+  const el = document.createElement("section");
+  el.className = "box";
+  el.innerHTML = `<div class="pill"><b>${esc(b.t)}</b><span>${esc(b.s)}</span></div><ul></ul>`;
+  const ul = el.querySelector("ul");
+  for (const [n, inv, when, what, repo, pairs] of b.k) {
+    ALL[n] = {n, inv, when, what, repo, pairs, box: b.t};
+    const li = document.createElement("li");
+    li.dataset.n = n;
+    li.dataset.s = (n + " " + inv + " " + when + " " + what).toLowerCase();
+    li.innerHTML = `<button type="button" data-n="${n}"><span class="name">${esc(n)}</span><span class="inv">${esc(inv)}</span></button>`;
+    ul.appendChild(li);
+    total++;
+  }
+  document.getElementById("c" + b.col).appendChild(el);
+}
+document.getElementById("count").textContent = `Unsure: /dispatch picks for you · ${total} skills`;
+
+const pp = document.getElementById("pp"), scrim = document.getElementById("scrim");
+const $ = id => document.getElementById(id);
+let current = null;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1400)}
+function place(btn){
+  if (innerWidth <= 860) return;
+  const r = btn.getBoundingClientRect(), w = pp.offsetWidth, h = pp.offsetHeight;
+  let left = r.left > innerWidth / 2 ? r.left - w - 20 : r.right + 20;
+  left = Math.max(16, Math.min(left, innerWidth - w - 16));
+  let top = Math.max(16, Math.min(r.top + r.height / 2 - 60, innerHeight - h - 16));
+  pp.style.left = left + "px"; pp.style.top = top + "px";
+}
+function open(n, push = true){
+  const s = ALL[n]; if (!s) return;
+  document.querySelectorAll("li button.on").forEach(b => b.classList.remove("on"));
+  const btn = document.querySelector(`li button[data-n="${n}"]`);
+  btn.classList.add("on");
+  current = n;
+  $("pp-name").textContent = s.n;
+  $("pp-tags").innerHTML = `<span class="tag hot">${s.repo ? "IN THIS REPO" : "EXTERNAL"}</span><span class="tag">${esc(s.box)}</span>`;
+  $("pp-inv").textContent = s.inv;
+  $("pp-when").textContent = s.when;
+  $("pp-what").textContent = s.what;
+  $("pp-pairs").innerHTML = s.pairs.map(p => `<button class="chip" data-go="${p}">${esc(p)}</button>`).join("");
+  $("pp-pairs-sec").style.display = s.pairs.length ? "" : "none";
+  const a = $("pp-link");
+  if (s.repo) { a.href = REPO + s.n + "/SKILL.md"; a.style.display = ""; $("pp-ext").textContent = ""; }
+  else { a.style.display = "none"; $("pp-ext").textContent = "Installed separately, not in this repo"; }
+  btn.scrollIntoView({block: "nearest", behavior: "smooth"});
+  requestAnimationFrame(() => { place(btn); pp.classList.add("open"); scrim.classList.add("open"); });
+  if (push) history.replaceState(null, "", "#" + n);
+}
+function close(){
+  pp.classList.remove("open"); scrim.classList.remove("open");
+  document.querySelectorAll("li button.on").forEach(b => b.classList.remove("on"));
+  if (current) { const b = document.querySelector(`li button[data-n="${current}"]`); b && b.focus({preventScroll:true}); }
+  current = null; history.replaceState(null, "", location.pathname + location.search);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("li button"); if (b) return open(b.dataset.n);
+  const c = e.target.closest("[data-go]"); if (c) return open(c.dataset.go);
+});
+scrim.addEventListener("click", close);
+$("pp-x").addEventListener("click", close);
+$("pp-copy").addEventListener("click", () => navigator.clipboard.writeText($("pp-inv").textContent).then(() => toast("Copied")));
+$("pp-share").addEventListener("click", () => navigator.clipboard.writeText(location.href).then(() => toast("Link copied")));
+addEventListener("keydown", e => {
+  if (e.key === "Escape") { if (current) close(); else if (document.activeElement === $("q")) { $("q").value = ""; filter(); $("q").blur(); } }
+  if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
+});
+addEventListener("resize", () => { if (current) place(document.querySelector(`li button[data-n="${current}"]`)); });
+function filter(){
+  const q = $("q").value.trim().toLowerCase();
+  document.querySelectorAll("li").forEach(li => li.classList.toggle("hide", q && !li.dataset.s.includes(q)));
+  document.querySelectorAll(".box").forEach(b => b.classList.toggle("empty", !b.querySelector("li:not(.hide)")));
+}
+$("q").addEventListener("input", filter);
+const fromHash = () => { const n = decodeURIComponent(location.hash.slice(1)); if (ALL[n]) open(n, false); };
+addEventListener("hashchange", fromHash);
+fromHash();
+</script>
+</body>
+</html>
