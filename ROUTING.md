@@ -84,4 +84,4 @@ style-enforcer-pipeline = humanizer + fact-checker chained with style enforcemen
 
 ---
 
-32 skills. Private skills excluded.
+32 skills.
