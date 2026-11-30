@@ -6,7 +6,7 @@ Which skill to run, by intent. Pick the box that matches what you are doing, the
 <img src="./routing-map.svg" alt="Skill usage map: 35 skills grouped by intent" width="760">
 </p>
 
-For the interactive version, open [routing-map.html](./routing-map.html) in a browser (download it or clone the repo). Hover a box to focus it, click a skill for its passport card (how to start it, when to use it, what it does and what it pairs with). Press `/` to filter.
+For the interactive version, open the [live map](https://arielnishri-svg.github.io/claude-skills/). Hover a box to focus it, click a skill for its passport card (how to start it, when to use it, what it does and what it pairs with). Press `/` to filter.
 
 ## How to use
 
