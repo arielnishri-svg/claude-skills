@@ -532,8 +532,11 @@ function open(n, push = true){
   const a = $("pp-link");
   if (s.repo) { a.href = REPO + s.n + "/SKILL.md"; a.style.display = ""; $("pp-ext").textContent = ""; }
   else { a.style.display = "none"; $("pp-ext").textContent = "Installed separately, not in this repo"; }
-  const box = btn.closest(".box"), wait = shut(box) ? SETTLE : 0;
-  setOpen(box, true);
+  /* open this skill's box and every box holding a paired skill, so lines land on the exact item */
+  const boxes = [btn, ...s.pairs.map(btnOf)].filter(Boolean).map(b => b.closest(".box"));
+  const wait = boxes.some(shut) ? SETTLE : 0;
+  boxes.forEach(b => setOpen(b, true));
+  if (wait) followTree();
   const go = () => { showLinks(n); ensureVisible(btn); requestAnimationFrame(() => { place(btn); pp.classList.add("open"); scrim.classList.add("open"); }); };
   wait ? setTimeout(() => current === n && go(), wait) : go();
   if (push) history.replaceState(null, "", "#" + n);
