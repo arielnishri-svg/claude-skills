@@ -258,6 +258,7 @@ li.hide{display:none}
 <div class="toast" id="toast"></div>
 
 <script>
+const MANUALS = ["ai-seo", "animate", "animate-expo", "animation-performance", "animation-vocabulary", "apple-design", "archify", "ask-sonner", "banner-design", "blind-spot-audit", "brand", "brandkit", "break-ui", "caveman-cowork", "clarifying-questions", "context-audit", "design", "design-system", "design-taste-frontend", "design-taste-frontend-v1", "detox", "dispatcher", "emil-design-eng", "fact-checker", "ffmpeg-skill", "figma", "find-animation-opportunities", "find-skills", "frontend-slides", "full-output-enforcement", "gpt-taste", "graphify", "handoff", "handover-review", "high-end-visual-design", "humanizer", "hyperframes", "hyperframes-cli", "hyperframes-registry", "image-to-code", "imagegen-frontend-mobile", "imagegen-frontend-web", "impeccable", "improve-animations", "industrial-brutalist-ui", "investigate", "llm-council", "media-use", "minimalist-ui", "mobile-native", "office-hours", "pick-ui-library", "plan-ceo-review", "product-launch", "prompt-master", "prototype", "qa-expert", "redesign-existing-projects", "remotion-to-hyperframes", "request-validator", "retro", "reverse-any-video", "review-animations", "seo-audit", "skin-designer", "slides", "slideshow", "sparring-partner", "stitch-design-taste", "style-enforcer-pipeline", "style-sampling", "summarize-doc", "task-audit", "ui-styling", "ui-ux-pro-max", "usage-local-api", "website-creative-direction", "write-swift"];
 const REPO = "https://github.com/arielnishri-svg/claude-skills/blob/main/";
 // [name, how to start, use when, what it does, in repo?, pairs]
 const BOXES = [
@@ -530,7 +531,10 @@ function open(n, push = true){
   $("pp-pairs").innerHTML = s.pairs.map(p => `<button class="chip" data-go="${p}">${esc(p)}</button>`).join("");
   $("pp-pairs-sec").style.display = s.pairs.length ? "" : "none";
   const a = $("pp-link");
-  if (s.repo) { a.href = REPO + s.n + "/SKILL.md"; a.style.display = ""; $("pp-ext").textContent = ""; }
+  const man = MANUALS.includes(s.n);
+  a.target = "_blank";
+  if (man) { a.href = "manuals/" + s.n + ".html"; a.textContent = "Open manual →"; a.target = "_self"; a.style.display = ""; $("pp-ext").textContent = s.repo ? "" : "Installed separately"; }
+  else if (s.repo) { a.href = REPO + s.n + "/SKILL.md"; a.textContent = "Open SKILL.md ↗"; a.style.display = ""; $("pp-ext").textContent = ""; }
   else { a.style.display = "none"; $("pp-ext").textContent = "Installed separately, not in this repo"; }
   /* open this skill's box and every box holding a paired skill, so lines land on the exact item */
   const boxes = [btn, ...s.pairs.map(btnOf)].filter(Boolean).map(b => b.closest(".box"));
