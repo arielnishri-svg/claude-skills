@@ -62,7 +62,10 @@ body{display:flex;flex-direction:column;overflow:hidden;transition:background .4
 }
 .pill b{display:block;font-size:15px}
 .pill span{display:block;margin-top:5px;font-size:12px;color:var(--ink-2)}
-.root{margin:0 0 26px}
+.root{margin:0 auto 30px;width:max-content;max-width:100%;padding:14px 34px}
+.tree{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:1}
+.tree path{fill:none;stroke:var(--cyan);stroke-width:1.6;stroke-linecap:round;opacity:.5}
+.tree circle{fill:var(--card);stroke:var(--violet);stroke-width:1.5}
 .root b{font-size:17px}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
@@ -210,6 +213,7 @@ li.hide{display:none}
   <div class="stage" id="stage">
     <div class="pill root" id="root"><b>What are you doing?</b><span id="count">Unsure: /dispatch picks for you</span></div>
     <div class="grid"><div class="col" id="c0"></div><div class="col" id="c1"></div></div>
+    <svg class="tree" id="tree" aria-hidden="true"></svg>
     <svg class="links" id="links" aria-hidden="true"></svg>
   </div>
   <div class="hint">Drag to pan · pinch or ⌘ scroll to zoom</div>
@@ -340,10 +344,10 @@ function settle(){
   clearTimeout(settleT);
   settleT = setTimeout(() => { const n = current || hoverN; n ? showLinks(n) : clearLinks(); if (current) place(btnOf(current)); }, SETTLE);
 }
-function toggleBox(box){ setOpen(box, box.classList.contains("shut")); clearLinks(); settle(); }
+function toggleBox(box){ setOpen(box, box.classList.contains("shut")); clearLinks(); settle(); followTree(); }
 function toggleAll(){
   const boxes = [...document.querySelectorAll(".box")], any = boxes.some(b => b.classList.contains("shut"));
-  boxes.forEach(b => setOpen(b, any)); clearLinks(); settle();
+  boxes.forEach(b => setOpen(b, any)); clearLinks(); settle(); followTree();
   toast(any ? "All boxes open" : "All boxes closed");
 }
 
@@ -375,6 +379,21 @@ function local(el){
   const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
   return {x:(r.left - s.left) / k, y:(r.top - s.top) / k, w:r.width / k, h:r.height / k};
 }
+/* ---------- trunk from the root to every box ---------- */
+function drawTree(){
+  const t = $("tree"); t.innerHTML = "";
+  const boxes = [...document.querySelectorAll(".box:not(.empty)")];
+  const lefts = boxes.map(b => local(b));
+  if (!boxes.length || new Set(lefts.map(r => Math.round(r.x))).size < 2) return; /* single column: no trunk */
+  const root = local($("root")), cx = root.x + root.w / 2;
+  const mid = (Math.max(...lefts.map(r => r.x)) + Math.min(...lefts.map(r => r.x + r.w))) / 2 - 0;
+  const ticks = boxes.map((b, i) => { const r = lefts[i], p = local(b.querySelector(".pill")); return {x: r.x + r.w / 2 < mid ? r.x + r.w : r.x, y: p.y + p.h / 2}; });
+  const bottom = Math.max(...ticks.map(p => p.y)), top = root.y + root.h;
+  const mk = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); t.append(e); };
+  mk("path", {d: `M${cx} ${top} L${cx} ${bottom}`});
+  ticks.forEach(p => { mk("path", {d: `M${cx} ${p.y} L${p.x} ${p.y}`}); mk("circle", {cx: p.x, cy: p.y, r: 3.5}); });
+}
+function followTree(){ const t0 = performance.now(); (function f(){ drawTree(); if (performance.now() - t0 < SETTLE + 80) requestAnimationFrame(f); })(); }
 function focusEl(el, maxK, bottomRoom = 0){
   const r = local(el), vw = vp.clientWidth, vh = vp.clientHeight - bottomRoom;
   k = clampK(Math.min(maxK, (vw - 80) / r.w, (vh - 60) / r.h));
@@ -566,6 +585,8 @@ function buildSVG(){
     text(r.x + r.w / 2, b.y + b.h * .76, el.querySelector("b").textContent, el.classList.contains("root") ? 17 : 15, v("--ink"), 'text-anchor="middle" font-weight="700"');
     text(r.x + r.w / 2, s.y + s.h * .76, el.querySelector("span").textContent, 12, v("--ink-2"), 'text-anchor="middle"');
   };
+  $("tree").querySelectorAll("path").forEach(p => o.push(`<path d="${p.getAttribute("d")}" fill="none" stroke="${v("--cyan")}" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>`));
+  $("tree").querySelectorAll("circle").forEach(c => o.push(`<circle cx="${c.getAttribute("cx")}" cy="${c.getAttribute("cy")}" r="3.5" fill="${v("--card")}" stroke="${v("--violet")}" stroke-width="1.5"/>`));
   pill($("root"));
   document.querySelectorAll(".box:not(.empty)").forEach(box => {
     const r = local(box);
@@ -673,11 +694,11 @@ addEventListener("keydown", e => {
   else if (touring && e.key === "ArrowRight") $("t-next").click();
   else if (touring && e.key === "ArrowLeft") showStep(step - 1);
 });
-addEventListener("resize", () => { if (current) place(btnOf(current)); });
+addEventListener("resize", () => { drawTree(); if (current) place(btnOf(current)); });
 
 const fromHash = () => { const n = decodeURIComponent(location.hash.slice(1)); if (ALL[n]) open(n, false); };
 addEventListener("hashchange", fromHash);
-fitWidth();
+fitWidth(); drawTree(); followTree();
 fromHash();
 </script>
 </body>
