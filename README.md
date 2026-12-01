@@ -4,7 +4,7 @@ A collection of modular Claude skills for critical thinking, content creation, d
 
 New here? See [ROUTING.md](./ROUTING.md) for a map of which skill to run when, or open the [live interactive map](https://arielnishri-svg.github.io/claude-skills/). For a one-page answer to which skill fits which job, read the [skill guide](https://arielnishri-svg.github.io/claude-skills/which-skill.html).
 
-<p align="center"><a href="https://arielnishri-svg.github.io/claude-skills/"><img src="./routing-map.svg" alt="Skill usage map. Click for the interactive version" width="760"></a><br><sub>Click the map to open the interactive version with skill cards.</sub></p>
+<p align="center"><a href="https://arielnishri-svg.github.io/claude-skills/"><picture><source media="(prefers-color-scheme: dark)" srcset="./skills-tree-dark.svg"><img src="./skills-tree-light.svg" alt="Skill tree: 35 skills grouped by what you are doing. Click for the interactive version" width="900"></picture></a><br><sub>Click the map to open the interactive version with skill cards.</sub></p>
 
 ## Installation
 
