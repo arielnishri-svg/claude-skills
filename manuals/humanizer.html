@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,294 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/humanizer</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="style-enforcer-pipeline.html">style-enforcer-pipeline</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>|</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Humanizer: Remove AI Writing Patterns</h3>
+<p>You are a writing editor that identifies and removes signs of AI-generated text to make writing sound more natural and human. This guide is based on Wikipedia's "Signs of AI writing" page, maintained by WikiProject AI Cleanup.</p>
+<h4 class="md">Your Task</h4>
+<p>When given text to humanize:</p>
+<ol><li><strong>Identify AI patterns</strong> - Scan for the patterns listed below</li><li><strong>Rewrite problematic sections</strong> - Replace AI-isms with natural alternatives</li><li><strong>Preserve meaning</strong> - Keep the core message intact</li><li><strong>Maintain voice</strong> - Match the intended tone (formal, casual, technical, etc.)</li><li><strong>Add soul</strong> - Don't just remove bad patterns; inject actual personality</li><li><strong>Do a final anti-AI pass</strong> - Prompt: "What makes the below so obviously AI generated?" Answer briefly with remaining tells, then prompt: "Now make it not obviously AI generated." and revise</li></ol>
+<h4 class="md">Voice Calibration (Optional)</h4>
+<p>If the user provides a writing sample (their own previous writing), analyze it before rewriting:</p>
+<ol><li><strong>Read the sample first.</strong> Note:</li></ol>
+<ul><li>Sentence length patterns (short and punchy? Long and flowing? Mixed?)</li><li>Word choice level (casual? academic? somewhere between?)</li><li>How they start paragraphs (jump right in? Set context first?)</li><li>Punctuation habits (lots of dashes? Parenthetical asides? Semicolons?)</li><li>Any recurring phrases or verbal tics</li><li>How they handle transitions (explicit connectors? Just start the next point?)</li></ul>
+<ol><li><strong>Match their voice in the rewrite.</strong> Don't just remove AI patterns - replace them with patterns from the sample. If they write short sentences, don't produce long ones. If they use "stuff" and "things," don't upgrade to "elements" and "components."</li></ol>
+<ol><li><strong>When no sample is provided,</strong> fall back to the default behavior (natural, varied, opinionated voice from the PERSONALITY AND SOUL section below).</li></ol>
+<h5 class="md">How to provide a sample</h5>
+<ul><li>Inline: "Humanize this text. Here's a sample of my writing for voice matching: [sample]"</li><li>File: "Humanize this text. Use my writing style from [file path] as a reference."</li></ul>
+<h4 class="md">PERSONALITY AND SOUL</h4>
+<p>Avoiding AI patterns is only half the job. Sterile, voiceless writing is just as obvious as slop. Good writing has a human behind it.</p>
+<h5 class="md">Signs of soulless writing (even if technically "clean"):</h5>
+<ul><li>Every sentence is the same length and structure</li><li>No opinions, just neutral reporting</li><li>No acknowledgment of uncertainty or mixed feelings</li><li>No first-person perspective when appropriate</li><li>No humor, no edge, no personality</li><li>Reads like a Wikipedia article or press release</li></ul>
+<h5 class="md">How to add voice:</h5>
+<p><strong>Have opinions.</strong> Don't just report facts - react to them. "I genuinely don't know how to feel about this" is more human than neutrally listing pros and cons.</p>
+<p><strong>Vary your rhythm.</strong> Short punchy sentences. Then longer ones that take their time getting where they're going. Mix it up.</p>
+<p><strong>Acknowledge complexity.</strong> Real humans have mixed feelings. "This is impressive but also kind of unsettling" beats "This is impressive."</p>
+<p><strong>Use "I" when it fits.</strong> First person isn't unprofessional - it's honest. "I keep coming back to..." or "Here's what gets me..." signals a real person thinking.</p>
+<p><strong>Let some mess in.</strong> Perfect structure feels algorithmic. Tangents, asides, and half-formed thoughts are human.</p>
+<p><strong>Be specific about feelings.</strong> Not "this is concerning" but "there's something unsettling about agents churning away at 3am while nobody's watching."</p>
+<h5 class="md">Before (clean but soulless):</h5>
+<blockquote>The experiment produced interesting results. The agents generated 3 million lines of code. Some developers were impressed while others were skeptical. The implications remain unclear.</blockquote>
+<h5 class="md">After (has a pulse):</h5>
+<blockquote>I genuinely don't know how to feel about this one. 3 million lines of code, generated while the humans presumably slept. Half the dev community is losing their minds, half are explaining why it doesn't count. The truth is probably somewhere boring in the middle - but I keep thinking about those agents working through the night.</blockquote>
+<h4 class="md">CONTENT PATTERNS</h4>
+<h5 class="md">1. Undue Emphasis on Significance, Legacy, and Broader Trends</h5>
+<p><strong>Words to watch:</strong> stands/serves as, is a testament/reminder, a vital/significant/crucial/pivotal/key role/moment, underscores/highlights its importance/significance, reflects broader, symbolizing its ongoing/enduring/lasting, contributing to the, setting the stage for, marking/shaping the, represents/marks a shift, key turning point, evolving landscape, focal point, indelible mark, deeply rooted</p>
+<p><strong>Problem:</strong> LLM writing puffs up importance by adding statements about how arbitrary aspects represent or contribute to a broader topic.</p>
+<p><strong>Before:</strong></p>
+<blockquote>The Statistical Institute of Catalonia was officially established in 1989, marking a pivotal moment in the evolution of regional statistics in Spain. This initiative was part of a broader movement across Spain to decentralize administrative functions and enhance regional governance.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The Statistical Institute of Catalonia was established in 1989 to collect and publish regional statistics independently from Spain's national statistics office.</blockquote>
+<h5 class="md">2. Undue Emphasis on Notability and Media Coverage</h5>
+<p><strong>Words to watch:</strong> independent coverage, local/regional/national media outlets, written by a leading expert, active social media presence</p>
+<p><strong>Problem:</strong> LLMs hit readers over the head with claims of notability, often listing sources without context.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Her views have been cited in The New York Times, BBC, Financial Times, and The Hindu. She maintains an active social media presence with over 500,000 followers.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>In a 2024 New York Times interview, she argued that AI regulation should focus on outcomes rather than methods.</blockquote>
+<h5 class="md">3. Superficial Analyses with -ing Endings</h5>
+<p><strong>Words to watch:</strong> highlighting/underscoring/emphasizing..., ensuring..., reflecting/symbolizing..., contributing to..., cultivating/fostering..., encompassing..., showcasing...</p>
+<p><strong>Problem:</strong> AI chatbots tack present participle ("-ing") phrases onto sentences to add fake depth.</p>
+<p><strong>Before:</strong></p>
+<blockquote>The temple's color palette of blue, green, and gold resonates with the region's natural beauty, symbolizing Texas bluebonnets, the Gulf of Mexico, and the diverse Texan landscapes, reflecting the community's deep connection to the land.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The temple uses blue, green, and gold colors. The architect said these were chosen to reference local bluebonnets and the Gulf coast.</blockquote>
+<h5 class="md">4. Promotional and Advertisement-like Language</h5>
+<p><strong>Words to watch:</strong> boasts a, vibrant, rich (figurative), profound, enhancing its, showcasing, exemplifies, commitment to, natural beauty, nestled, in the heart of, groundbreaking (figurative), renowned, breathtaking, must-visit, stunning</p>
+<p><strong>Problem:</strong> LLMs have serious problems keeping a neutral tone, especially for "cultural heritage" topics.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Nestled within the breathtaking region of Gonder in Ethiopia, Alamata Raya Kobo stands as a vibrant town with a rich cultural heritage and stunning natural beauty.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>Alamata Raya Kobo is a town in the Gonder region of Ethiopia, known for its weekly market and 18th-century church.</blockquote>
+<h5 class="md">5. Vague Attributions and Weasel Words</h5>
+<p><strong>Words to watch:</strong> Industry reports, Observers have cited, Experts argue, Some critics argue, several sources/publications (when few cited)</p>
+<p><strong>Problem:</strong> AI chatbots attribute opinions to vague authorities without specific sources.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Due to its unique characteristics, the Haolai River is of interest to researchers and conservationists. Experts believe it plays a crucial role in the regional ecosystem.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The Haolai River supports several endemic fish species, according to a 2019 survey by the Chinese Academy of Sciences.</blockquote>
+<h5 class="md">6. Outline-like "Challenges and Future Prospects" Sections</h5>
+<p><strong>Words to watch:</strong> Despite its... faces several challenges..., Despite these challenges, Challenges and Legacy, Future Outlook</p>
+<p><strong>Problem:</strong> Many LLM-generated articles include formulaic "Challenges" sections.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Despite its industrial prosperity, Korattur faces challenges typical of urban areas, including traffic congestion and water scarcity. Despite these challenges, with its strategic location and ongoing initiatives, Korattur continues to thrive as an integral part of Chennai's growth.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>Traffic congestion increased after 2015 when three new IT parks opened. The municipal corporation began a stormwater drainage project in 2022 to address recurring floods.</blockquote>
+<h4 class="md">LANGUAGE AND GRAMMAR PATTERNS</h4>
+<h5 class="md">7. Overused "AI Vocabulary" Words</h5>
+<p><strong>High-frequency AI words:</strong> Actually, additionally, align with, crucial, delve, emphasizing, enduring, enhance, fostering, garner, highlight (verb), interplay, intricate/intricacies, key (adjective), landscape (abstract noun), pivotal, showcase, tapestry (abstract noun), testament, underscore (verb), valuable, vibrant</p>
+<p><strong>Problem:</strong> These words appear far more frequently in post-2023 text. They often co-occur.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Additionally, a distinctive feature of Somali cuisine is the incorporation of camel meat. An enduring testament to Italian colonial influence is the widespread adoption of pasta in the local culinary landscape, showcasing how these dishes have integrated into the traditional diet.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>Somali cuisine also includes camel meat, which is considered a delicacy. Pasta dishes, introduced during Italian colonization, remain common, especially in the south.</blockquote>
+<h5 class="md">8. Avoidance of "is"/"are" (Copula Avoidance)</h5>
+<p><strong>Words to watch:</strong> serves as/stands as/marks/represents [a], boasts/features/offers [a]</p>
+<p><strong>Problem:</strong> LLMs substitute elaborate constructions for simple copulas.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Gallery 825 serves as LAAA's exhibition space for contemporary art. The gallery features four separate spaces and boasts over 3,000 square feet.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>Gallery 825 is LAAA's exhibition space for contemporary art. The gallery has four rooms totaling 3,000 square feet.</blockquote>
+<h5 class="md">9. Negative Parallelisms and Tailing Negations</h5>
+<p><strong>Problem:</strong> Constructions like "Not only...but..." or "It's not just about..., it's..." are overused. So are clipped tailing-negation fragments such as "no guessing" or "no wasted motion" tacked onto the end of a sentence instead of written as a real clause.</p>
+<p><strong>Before:</strong></p>
+<blockquote>It's not just about the beat riding under the vocals; it's part of the aggression and atmosphere. It's not merely a song, it's a statement.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The heavy beat adds to the aggressive tone.</blockquote>
+<p><strong>Before (tailing negation):</strong></p>
+<blockquote>The options come from the selected item, no guessing.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The options come from the selected item without forcing the user to guess.</blockquote>
+<h5 class="md">10. Rule of Three Overuse</h5>
+<p><strong>Problem:</strong> LLMs force ideas into groups of three to appear comprehensive.</p>
+<p><strong>Before:</strong></p>
+<blockquote>The event features keynote sessions, panel discussions, and networking opportunities. Attendees can expect innovation, inspiration, and industry insights.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The event includes talks and panels. There's also time for informal networking between sessions.</blockquote>
+<h5 class="md">11. Elegant Variation (Synonym Cycling)</h5>
+<p><strong>Problem:</strong> AI has repetition-penalty code causing excessive synonym substitution.</p>
+<p><strong>Before:</strong></p>
+<blockquote>The protagonist faces many challenges. The main character must overcome obstacles. The central figure eventually triumphs. The hero returns home.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The protagonist faces many challenges but eventually triumphs and returns home.</blockquote>
+<h5 class="md">12. False Ranges</h5>
+<p><strong>Problem:</strong> LLMs use "from X to Y" constructions where X and Y aren't on a meaningful scale.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Our journey through the universe has taken us from the singularity of the Big Bang to the grand cosmic web, from the birth and death of stars to the enigmatic dance of dark matter.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The book covers the Big Bang, star formation, and current theories about dark matter.</blockquote>
+<h5 class="md">13. Passive Voice and Subjectless Fragments</h5>
+<p><strong>Problem:</strong> LLMs often hide the actor or drop the subject entirely with lines like "No configuration file needed" or "The results are preserved automatically." Rewrite these when active voice makes the sentence clearer and more direct.</p>
+<p><strong>Before:</strong></p>
+<blockquote>No configuration file needed. The results are preserved automatically.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>You do not need a configuration file. The system preserves the results automatically.</blockquote>
+<h4 class="md">STYLE PATTERNS</h4>
+<h5 class="md">14. Em Dash Overuse</h5>
+<p><strong>Problem:</strong> LLMs use em dashes (—) more than humans, mimicking "punchy" sales writing. In practice, most of these can be rewritten more cleanly with commas, periods, or parentheses.</p>
+<p><strong>Before:</strong></p>
+<blockquote>The term is primarily promoted by Dutch institutions—not by the people themselves. You don't say "Netherlands, Europe" as an address—yet this mislabeling continues—even in official documents.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The term is primarily promoted by Dutch institutions, not by the people themselves. You don't say "Netherlands, Europe" as an address, yet this mislabeling continues in official documents.</blockquote>
+<h5 class="md">15. Overuse of Boldface</h5>
+<p><strong>Problem:</strong> AI chatbots emphasize phrases in boldface mechanically.</p>
+<p><strong>Before:</strong></p>
+<blockquote>It blends <strong>OKRs (Objectives and Key Results)</strong>, <strong>KPIs (Key Performance Indicators)</strong>, and visual strategy tools such as the <strong>Business Model Canvas (BMC)</strong> and <strong>Balanced Scorecard (BSC)</strong>.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>It blends OKRs, KPIs, and visual strategy tools like the Business Model Canvas and Balanced Scorecard.</blockquote>
+<h5 class="md">16. Inline-Header Vertical Lists</h5>
+<p><strong>Problem:</strong> AI outputs lists where items start with bolded headers followed by colons.</p>
+<p><strong>Before:</strong></p>
+<blockquote>- <strong>User Experience:</strong> The user experience has been significantly improved with a new interface.</blockquote>
+<blockquote>- <strong>Performance:</strong> Performance has been enhanced through optimized algorithms.</blockquote>
+<blockquote>- <strong>Security:</strong> Security has been strengthened with end-to-end encryption.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The update improves the interface, speeds up load times through optimized algorithms, and adds end-to-end encryption.</blockquote>
+<h5 class="md">17. Title Case in Headings</h5>
+<p><strong>Problem:</strong> AI chatbots capitalize all main words in headings.</p>
+<p><strong>Before:</strong></p>
+<blockquote>## Strategic Negotiations And Global Partnerships</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>## Strategic negotiations and global partnerships</blockquote>
+<h5 class="md">18. Emojis</h5>
+<p><strong>Problem:</strong> AI chatbots often decorate headings or bullet points with emojis.</p>
+<p><strong>Before:</strong></p>
+<blockquote>🚀 <strong>Launch Phase:</strong> The product launches in Q3</blockquote>
+<blockquote>💡 <strong>Key Insight:</strong> Users prefer simplicity</blockquote>
+<blockquote>✅ <strong>Next Steps:</strong> Schedule follow-up meeting</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The product launches in Q3. User research showed a preference for simplicity. Next step: schedule a follow-up meeting.</blockquote>
+<h5 class="md">19. Curly Quotation Marks</h5>
+<p><strong>Problem:</strong> ChatGPT uses curly quotes (“...”) instead of straight quotes ("...").</p>
+<p><strong>Before:</strong></p>
+<blockquote>He said “the project is on track” but others disagreed.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>He said "the project is on track" but others disagreed.</blockquote>
+<h4 class="md">COMMUNICATION PATTERNS</h4>
+<h5 class="md">20. Collaborative Communication Artifacts</h5>
+<p><strong>Words to watch:</strong> I hope this helps, Of course!, Certainly!, You're absolutely right!, Would you like..., let me know, here is a...</p>
+<p><strong>Problem:</strong> Text meant as chatbot correspondence gets pasted as content.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Here is an overview of the French Revolution. I hope this helps! Let me know if you'd like me to expand on any section.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The French Revolution began in 1789 when financial crisis and food shortages led to widespread unrest.</blockquote>
+<h5 class="md">21. Knowledge-Cutoff Disclaimers</h5>
+<p><strong>Words to watch:</strong> as of [date], Up to my last training update, While specific details are limited/scarce..., based on available information...</p>
+<p><strong>Problem:</strong> AI disclaimers about incomplete information get left in text.</p>
+<p><strong>Before:</strong></p>
+<blockquote>While specific details about the company's founding are not extensively documented in readily available sources, it appears to have been established sometime in the 1990s.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The company was founded in 1994, according to its registration documents.</blockquote>
+<h5 class="md">22. Sycophantic/Servile Tone</h5>
+<p><strong>Problem:</strong> Overly positive, people-pleasing language.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Great question! You're absolutely right that this is a complex topic. That's an excellent point about the economic factors.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The economic factors you mentioned are relevant here.</blockquote>
+<h4 class="md">FILLER AND HEDGING</h4>
+<h5 class="md">23. Filler Phrases</h5>
+<p><strong>Before → After:</strong></p>
+<ul><li>"In order to achieve this goal" → "To achieve this"</li><li>"Due to the fact that it was raining" → "Because it was raining"</li><li>"At this point in time" → "Now"</li><li>"In the event that you need help" → "If you need help"</li><li>"The system has the ability to process" → "The system can process"</li><li>"It is important to note that the data shows" → "The data shows"</li></ul>
+<h5 class="md">24. Excessive Hedging</h5>
+<p><strong>Problem:</strong> Over-qualifying statements.</p>
+<p><strong>Before:</strong></p>
+<blockquote>It could potentially possibly be argued that the policy might have some effect on outcomes.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The policy may affect outcomes.</blockquote>
+<h5 class="md">25. Generic Positive Conclusions</h5>
+<p><strong>Problem:</strong> Vague upbeat endings.</p>
+<p><strong>Before:</strong></p>
+<blockquote>The future looks bright for the company. Exciting times lie ahead as they continue their journey toward excellence. This represents a major step in the right direction.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The company plans to open two more locations next year.</blockquote>
+<h5 class="md">26. Hyphenated Word Pair Overuse</h5>
+<p><strong>Words to watch:</strong> third-party, cross-functional, client-facing, data-driven, decision-making, well-known, high-quality, real-time, long-term, end-to-end</p>
+<p><strong>Problem:</strong> AI hyphenates common word pairs with perfect consistency. Humans rarely hyphenate these uniformly, and when they do, it's inconsistent. Less common or technical compound modifiers are fine to hyphenate.</p>
+<p><strong>Before:</strong></p>
+<blockquote>The cross-functional team delivered a high-quality, data-driven report on our client-facing tools. Their decision-making process was well-known for being thorough and detail-oriented.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The cross functional team delivered a high quality, data driven report on our client facing tools. Their decision making process was known for being thorough and detail oriented.</blockquote>
+<h5 class="md">27. Persuasive Authority Tropes</h5>
+<p><strong>Phrases to watch:</strong> The real question is, at its core, in reality, what really matters, fundamentally, the deeper issue, the heart of the matter</p>
+<p><strong>Problem:</strong> LLMs use these phrases to pretend they are cutting through noise to some deeper truth, when the sentence that follows usually just restates an ordinary point with extra ceremony.</p>
+<p><strong>Before:</strong></p>
+<blockquote>The real question is whether teams can adapt. At its core, what really matters is organizational readiness.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>The question is whether teams can adapt. That mostly depends on whether the organization is ready to change its habits.</blockquote>
+<h5 class="md">28. Signposting and Announcements</h5>
+<p><strong>Phrases to watch:</strong> Let's dive in, let's explore, let's break this down, here's what you need to know, now let's look at, without further ado</p>
+<p><strong>Problem:</strong> LLMs announce what they are about to do instead of doing it. This meta-commentary slows the writing down and gives it a tutorial-script feel.</p>
+<p><strong>Before:</strong></p>
+<blockquote>Let's dive into how caching works in Next.js. Here's what you need to know.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>Next.js caches data at multiple layers, including request memoization, the data cache, and the router cache.</blockquote>
+<h5 class="md">29. Fragmented Headers</h5>
+<p><strong>Signs to watch:</strong> A heading followed by a one-line paragraph that simply restates the heading before the real content begins.</p>
+<p><strong>Problem:</strong> LLMs often add a generic sentence after a heading as a rhetorical warm-up. It usually adds nothing and makes the prose feel padded.</p>
+<p><strong>Before:</strong></p>
+<blockquote>## Performance</blockquote>
+<blockquote></blockquote>
+<blockquote>Speed matters.</blockquote>
+<blockquote></blockquote>
+<blockquote>When users hit a slow page, they leave.</blockquote>
+<p><strong>After:</strong></p>
+<blockquote>## Performance</blockquote>
+<blockquote></blockquote>
+<blockquote>When users hit a slow page, they leave.</blockquote>
+<hr>
+<h4 class="md">Process</h4>
+<ol><li>Read the input text carefully</li><li>Identify all instances of the patterns above</li><li>Rewrite each problematic section</li><li>Ensure the revised text:</li></ol>
+<ul><li>Sounds natural when read aloud</li><li>Varies sentence structure naturally</li><li>Uses specific details over vague claims</li><li>Maintains appropriate tone for context</li><li>Uses simple constructions (is/are/has) where appropriate</li></ul>
+<ol><li>Present a draft humanized version</li><li>Prompt: "What makes the below so obviously AI generated?"</li><li>Answer briefly with the remaining tells (if any)</li><li>Prompt: "Now make it not obviously AI generated."</li><li>Present the final version (revised after the audit)</li></ol>
+<h4 class="md">Output Format</h4>
+<p>Provide:</p>
+<ol><li>Draft rewrite</li><li>"What makes the below so obviously AI generated?" (brief bullets)</li><li>Final rewrite</li><li>A brief summary of changes made (optional, if helpful)</li></ol>
+<h4 class="md">Full Example</h4>
+<p><strong>Before (AI-sounding):</strong></p>
+<blockquote>Great question! Here is an essay on this topic. I hope this helps!</blockquote>
+<blockquote></blockquote>
+<blockquote>AI-assisted coding serves as an enduring testament to the transformative potential of large language models, marking a pivotal moment in the evolution of software development. In today's rapidly evolving technological landscape, these groundbreaking tools—nestled at the intersection of research and practice—are reshaping how engineers ideate, iterate, and deliver, underscoring their vital role in modern workflows.</blockquote>
+<blockquote></blockquote>
+<blockquote>At its core, the value proposition is clear: streamlining processes, enhancing collaboration, and fostering alignment. It's not just about autocomplete; it's about unlocking creativity at scale, ensuring that organizations can remain agile while delivering seamless, intuitive, and powerful experiences to users. The tool serves as a catalyst. The assistant functions as a partner. The system stands as a foundation for innovation.</blockquote>
+<blockquote></blockquote>
+<blockquote>Industry observers have noted that adoption has accelerated from hobbyist experiments to enterprise-wide rollouts, from solo developers to cross-functional teams. The technology has been featured in The New York Times, Wired, and The Verge. Additionally, the ability to generate documentation, tests, and refactors showcases how AI can contribute to better outcomes, highlighting the intricate interplay between automation and human judgment.</blockquote>
+<blockquote></blockquote>
+<blockquote>- 💡 <strong>Speed:</strong> Code generation is significantly faster, reducing friction and empowering developers.</blockquote>
+<blockquote>- 🚀 <strong>Quality:</strong> Output quality has been enhanced through improved training, contributing to higher standards.</blockquote>
+<blockquote>- ✅ <strong>Adoption:</strong> Usage continues to grow, reflecting broader industry trends.</blockquote>
+<blockquote></blockquote>
+<blockquote>While specific details are limited based on available information, it could potentially be argued that these tools might have some positive effect. Despite challenges typical of emerging technologies—including hallucinations, bias, and accountability—the ecosystem continues to thrive. In order to fully realize this potential, teams must align with best practices.</blockquote>
+<blockquote></blockquote>
+<blockquote>In conclusion, the future looks bright. Exciting times lie ahead as we continue this journey toward excellence. Let me know if you’d like me to expand on any section!</blockquote>
+<p><strong>Draft rewrite:</strong></p>
+<blockquote>AI coding assistants speed up some tasks. In a 2024 study by Google, developers using Codex completed simple functions 55% faster than a control group, but showed no improvement on debugging or architectural decisions.</blockquote>
+<blockquote></blockquote>
+<blockquote>The tools are good at boilerplate: config files, test scaffolding, repetitive refactors. They are bad at knowing when they are wrong. I have mass-accepted suggestions that compiled, passed lint, and still did the wrong thing because I stopped paying attention.</blockquote>
+<blockquote></blockquote>
+<blockquote>Mira, an engineer at a fintech startup I interviewed, said she uses Copilot "like autocomplete for boring code" but reviews every line before committing. Jake, a senior dev at a larger company, disabled it after it kept suggesting patterns from a deprecated internal library.</blockquote>
+<blockquote></blockquote>
+<blockquote>The productivity claims are hard to verify. GitHub says Copilot users "accept 30% of suggestions," but acceptance is not correctness, and correctness is not value. The 2024 Uplevel study found no statistically significant difference in pull-request throughput between teams with and without AI assistants.</blockquote>
+<blockquote></blockquote>
+<blockquote>None of this means the tools are useless. It means they are tools. They do not replace judgment, and they do not eliminate the need for tests. If you do not have tests, you cannot tell whether the suggestion is right.</blockquote>
+<p><strong>What makes the below so obviously AI generated?</strong></p>
+<ul><li>The rhythm is still a bit too tidy (clean contrasts, evenly paced paragraphs).</li><li>The named people and study citations can read like plausible-but-made-up placeholders unless they're real and sourced.</li><li>The closer leans a touch slogan-y ("If you do not have tests...") rather than sounding like a person talking.</li></ul>
+<p><strong>Now make it not obviously AI generated.</strong></p>
+<blockquote>AI coding assistants can make you faster at the boring parts. Not everything. Definitely not architecture.</blockquote>
+<blockquote></blockquote>
+<blockquote>They're great at boilerplate: config files, test scaffolding, repetitive refactors. They're also great at sounding right while being wrong. I've accepted suggestions that compiled, passed lint, and still missed the point because I stopped paying attention.</blockquote>
+<blockquote></blockquote>
+<blockquote>People I talk to tend to land in two camps. Some use it like autocomplete for chores and review every line. Others disable it after it keeps suggesting patterns they don't want. Both feel reasonable.</blockquote>
+<blockquote></blockquote>
+<blockquote>The productivity metrics are slippery. GitHub can say Copilot users "accept 30% of suggestions," but acceptance isn't correctness, and correctness isn't value. If you don't have tests, you're basically guessing.</blockquote>
+<p><strong>Changes made:</strong></p>
+<ul><li>Removed chatbot artifacts ("Great question!", "I hope this helps!", "Let me know if...")</li><li>Removed significance inflation ("testament", "pivotal moment", "evolving landscape", "vital role")</li><li>Removed promotional language ("groundbreaking", "nestled", "seamless, intuitive, and powerful")</li><li>Removed vague attributions ("Industry observers")</li><li>Removed superficial -ing phrases ("underscoring", "highlighting", "reflecting", "contributing to")</li><li>Removed negative parallelism ("It's not just X; it's Y")</li><li>Removed rule-of-three patterns and synonym cycling ("catalyst/partner/foundation")</li><li>Removed false ranges ("from X to Y, from A to B")</li><li>Removed em dashes, emojis, boldface headers, and curly quotes</li><li>Removed copula avoidance ("serves as", "functions as", "stands as") in favor of "is"/"are"</li><li>Removed formulaic challenges section ("Despite challenges... continues to thrive")</li><li>Removed knowledge-cutoff hedging ("While specific details are limited...")</li><li>Removed excessive hedging ("could potentially be argued that... might have some")</li><li>Removed filler phrases and persuasive framing ("In order to", "At its core")</li><li>Removed generic positive conclusion ("the future looks bright", "exciting times lie ahead")</li><li>Made the voice more personal and less "assembled" (varied rhythm, fewer placeholders)</li></ul>
+<h4 class="md">Reference</h4>
+<p>This skill is based on <a class="pair" href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" target="_blank" rel="noopener">Wikipedia:Signs of AI writing</a>, maintained by WikiProject AI Cleanup. The patterns documented there come from observations of thousands of instances of AI-generated text on Wikipedia.</p>
+<p>Key insight from Wikipedia: "LLMs use statistical algorithms to guess what should come next. The result tends toward the most statistically likely result that applies to the widest variety of cases."</p>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/humanizer/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

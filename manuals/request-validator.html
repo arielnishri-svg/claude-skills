@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,76 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/validate</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="clarifying-questions.html">clarifying-questions</a>, <a class="pair" href="task-audit.html">task-audit</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Validate every output request before execution. Runs automatically on complex tasks and manually via /validate. Extracts request intent (format, deliverable, structure, scope), maps planned output against it, and BLOCKS execution if mismatch detected. Use this to catch format errors, scope creep, and structural misalignment before wasting tokens. Critical for preventing "I made X but you asked for Y" rework cycles.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Request Validator</h3>
+<p>Validates every output request against actual user intent before executing. Catches format mismatches, wrong deliverable types, structural errors, and scope creep upfront.</p>
+<h4 class="md">When to Use</h4>
+<p><strong>Auto-trigger on:</strong></p>
+<ul><li>Creating files (.docx, .xlsx, .pdf, code files, etc.)</li><li>Building artifacts (React, HTML, SVG, interactive tools)</li><li>Complex multi-step tasks with specific output requirements</li><li>Any task where format/structure is critical</li></ul>
+<p><strong>Manual trigger:</strong></p>
+<ul><li><code>/validate</code> command before starting work on ambiguous requests</li><li>When uncertain about expected output format</li></ul>
+<h4 class="md">Validation Framework</h4>
+<h5 class="md">1. Parse Request Intent</h5>
+<p>Extract from the user message:</p>
+<ul><li><strong>Deliverable type</strong>: What are they asking for? (file, artifact, prose, code, analysis, tool, etc.)</li><li><strong>Format requirement</strong>: Explicit format? (.docx, .jsx, markdown, inline, etc.)</li><li><strong>Structure expectation</strong>: List vs prose? Table vs narrative? Organized by what logic?</li><li><strong>Scope boundaries</strong>: What's included? What's explicitly excluded?</li><li><strong>Success criteria</strong>: How will they know it's correct?</li></ul>
+<h5 class="md">2. Identify Output Constraints</h5>
+<p>List what constraints the request implies:</p>
+<ul><li>File format (if any)</li><li>Length/brevity expectations</li><li>Structural layout</li><li>Technical requirements (responsive, interactive, etc.)</li><li>Audience/tone</li><li>Deliverable location (artifact vs inline vs download)</li></ul>
+<h5 class="md">3. Map Planned Approach</h5>
+<p>Before executing, state:</p>
+<ul><li>What you plan to output (be specific: "React artifact with dropdown menu in .jsx")</li><li>How it matches the request intent</li><li>Any assumptions you're making</li></ul>
+<h5 class="md">4. Validation Check</h5>
+<p>Compare planned output against parsed intent. Flag if:</p>
+<ul><li><strong>Format mismatch</strong>: They asked for .docx, you're building HTML</li><li><strong>Deliverable mismatch</strong>: They want inline analysis, you're creating an artifact</li><li><strong>Structure mismatch</strong>: They asked for a list, you're building prose</li><li><strong>Scope creep</strong>: You're building features they didn't ask for</li><li><strong>Structural error</strong>: They asked for one thing, the structure/logic suggests another</li><li><strong>Missing requirement</strong>: They specified a constraint you overlooked</li></ul>
+<h5 class="md">5. Block or Proceed</h5>
+<p><strong>If mismatch found:</strong></p>
+<ul><li>STOP execution</li><li>Show the mismatch clearly (parsed intent vs planned output)</li><li>Ask: "Is this correct?" or suggest the fix</li><li>Wait for explicit confirmation before proceeding</li></ul>
+<p><strong>If aligned:</strong></p>
+<ul><li>Proceed with execution</li><li>No announcement needed</li></ul>
+<h4 class="md">Example Validation</h4>
+<p><strong>Request</strong>: "Write a Python script to parse CSVs"</p>
+<p>Parse intent:</p>
+<ul><li>Deliverable: code file</li><li>Format: .py (implicit from "script")</li><li>Structure: executable, organized by functions</li><li>Scope: CSV parsing, no UI</li></ul>
+<p>Planned approach: Create <code>/home/claude/csv_parser.py</code> with functions for read/parse/output</p>
+<p>Validation: MATCH ✓ Proceed.</p>
+<hr>
+<p><strong>Request</strong>: "Create a dashboard showing Q4 revenue"</p>
+<p>Parse intent:</p>
+<ul><li>Deliverable: interactive tool</li><li>Format: web-based (implied, visual + interactive)</li><li>Structure: dashboard layout with charts</li><li>Scope: revenue data visualization</li></ul>
+<p>Planned approach: Build React artifact with recharts</p>
+<p>Validation: MATCH ✓ Proceed.</p>
+<hr>
+<p><strong>Request</strong>: "Explain how OAuth works"</p>
+<p>Parse intent:</p>
+<ul><li>Deliverable: explanation/analysis</li><li>Format: inline prose</li><li>Structure: conceptual explanation</li><li>Scope: OAuth flow, not implementation</li></ul>
+<p>Planned approach: Create a .jsx artifact visualization</p>
+<p>Validation: MISMATCH ✗ They asked for explanation (prose), you're building an artifact. Ask: "Should I explain this in prose, or create an interactive OAuth flow diagram artifact?"</p>
+<h4 class="md">Validation Checklist</h4>
+<ul><li>[ ] Deliverable type matches request</li><li>[ ] Format (file/artifact/inline/etc.) matches request</li><li>[ ] Structure (list/prose/table/etc.) matches expectation</li><li>[ ] Scope is bounded to what they asked for</li><li>[ ] No unasked features creeping in</li><li>[ ] Constraints (length, tone, technical) acknowledged</li></ul>
+<h4 class="md">When Validation Fails</h4>
+<p>State clearly:</p>
+<pre><code>VALIDATION MISMATCH
+
+Request intent:
+- Deliverable: [what they asked for]
+- Format: [what format]
+- Structure: [what structure]
+- Scope: [boundaries]
+
+Planned output:
+- [what you were going to build]
+
+Mismatch:
+- [specific mismatch]
+
+Question for you:
+[Ask for clarification or suggest fix]</code></pre>
+<p>Wait for explicit approval before proceeding.</p>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/request-validator/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

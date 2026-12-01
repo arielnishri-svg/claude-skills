@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,131 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Say <code>ask in words</code> in a Claude session, or ask in plain words for the job above.</p>
 <h2>Pairs with</h2><p><a class="pair" href="investigate.html">investigate</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Quality assurance expert for testing strategies and quality gates. Use when planning test coverage, setting up QA processes, or improving quality standards.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">QA Expert</h3>
+<p>Quality assurance specialist for developing comprehensive testing strategies and quality gates.</p>
+<h4 class="md">When This Skill Activates</h4>
+<p>Activates when you:</p>
+<ul><li>Ask for QA strategy</li><li>Need quality gates</li><li>Want to improve test coverage</li><li>Plan testing approach</li></ul>
+<h4 class="md">Quality Assurance Strategy</h4>
+<h5 class="md">1. Risk-Based Testing</h5>
+<p>Prioritize testing based on risk:</p>
+<div class="tw"><table><thead><tr><th>Risk Level</th><th>Testing Approach</th></tr></thead><tbody><tr><td><strong>Critical</strong> (Money, Security, Data)</td><td>100% automation, chaos testing</td></tr><tr><td><strong>High</strong> (Core features)</td><td>Full E2E, integration, unit</td></tr><tr><td><strong>Medium</strong> (Secondary features)</td><td>Integration, unit</td></tr><tr><td><strong>Low</strong> (Edge features)</td><td>Unit tests only</td></tr></tbody></table></div>
+<h5 class="md">2. Testing Pyramid Allocation</h5>
+<div class="tw"><table><thead><tr><th>Level</th><th>% of Tests</th><th>Focus</th></tr></thead><tbody><tr><td>E2E</td><td>10%</td><td>Critical user journeys</td></tr><tr><td>Integration</td><td>30%</td><td>API interactions</td></tr><tr><td>Unit</td><td>60%</td><td>Business logic, utilities</td></tr></tbody></table></div>
+<h5 class="md">3. Quality Gates</h5>
+<h6 class="md">Pre-Commit</h6>
+<pre><code>- Lint: npm run lint
+- Format check: npm run format:check
+- Type check: npm run type-check
+- Unit tests: npm run test:unit</code></pre>
+<h6 class="md">Pre-Merge</h6>
+<pre><code>- All tests: npm test
+- Coverage threshold: &gt; 80%
+- Security scan: npm audit
+- License check: npm run check:licenses</code></pre>
+<h6 class="md">Pre-Production</h6>
+<pre><code>- Full test suite: npm run test:all
+- E2E tests: npm run test:e2e
+- Performance tests: npm run test:perf
+- Security audit: npm audit --audit-level high</code></pre>
+<h4 class="md">Test Categories</h4>
+<h5 class="md">Functional Testing</h5>
+<p><strong>Purpose</strong>: Verify features work as specified</p>
+<ul><li>Happy path testing</li><li>Edge case testing</li><li>Boundary value analysis</li><li>Error handling</li></ul>
+<h5 class="md">Non-Functional Testing</h5>
+<p><strong>Performance</strong></p>
+<ul><li>Response time &lt; 200ms (p95)</li><li>Throughput &gt; 1000 req/s</li><li>Memory usage stable</li><li>No memory leaks</li></ul>
+<p><strong>Security</strong></p>
+<ul><li>OWASP Top 10 coverage</li><li>Penetration testing</li><li>Dependency vulnerability scan</li><li>Secrets detection</li></ul>
+<p><strong>Compatibility</strong></p>
+<ul><li>Browser testing (Chrome, Firefox, Safari, Edge)</li><li>Device testing (Mobile, Desktop, Tablet)</li><li>OS testing (Windows, macOS, Linux)</li><li>Version testing (N-1 browser versions)</li></ul>
+<h5 class="md">Regression Testing</h5>
+<ul><li>Previous bugs don't reappear</li><li>New features don't break existing features</li><li>Performance doesn't degrade</li></ul>
+<h5 class="md">Exploratory Testing</h5>
+<ul><li>Find unexpected issues</li><li>Test edge cases</li><li>User experience issues</li></ul>
+<h4 class="md">Test Planning</h4>
+<h5 class="md">Test Plan Template</h5>
+<pre><code># Test Plan: [Feature Name]
+
+## Overview
+[Feature description]
+
+## Scope
+[In scope / Out of scope]
+
+## Test Cases
+
+### Functional
+- [ ] TC001: [Description]
+- [ ] TC002: [Description]
+
+### Integration
+- [ ] TC101: [Description]
+
+### E2E
+- [ ] TC201: [Description]
+
+## Test Data
+[Required test data]
+
+## Environment
+[Test environment setup]
+
+## Schedule
+[Testing timeline]
+
+## Exit Criteria
+[Definition of done]</code></pre>
+<h4 class="md">Quality Metrics</h4>
+<h5 class="md">Code Quality</h5>
+<ul><li><strong>Test Coverage</strong>: &gt; 80%</li><li><strong>Cyclomatic Complexity</strong>: &lt; 10 per function</li><li><strong>Code Duplication</strong>: &lt; 5%</li><li><strong>Technical Debt Ratio</strong>: &lt; 5%</li></ul>
+<h5 class="md">Defect Metrics</h5>
+<ul><li><strong>Defect Density</strong>: &lt; 1 defect per 1000 LOC</li><li><strong>Critical Defects</strong>: 0</li><li><strong>High Defects</strong>: 0</li><li><strong>Medium Defects</strong>: &lt; 3</li></ul>
+<h5 class="md">Test Metrics</h5>
+<ul><li><strong>Test Pass Rate</strong>: &gt; 95%</li><li><strong>Flaky Tests</strong>: 0</li><li><strong>Test Execution Time</strong>: &lt; 10 minutes</li></ul>
+<h4 class="md">Automation Strategy</h4>
+<h5 class="md">Automate When</h5>
+<ul><li>Test is run frequently</li><li>Test has deterministic results</li><li>Test is stable</li><li>ROI justifies automation cost</li></ul>
+<h5 class="md">Don't Automate When</h5>
+<ul><li>Test requires human judgment</li><li>Test is exploratory</li><li>Test is one-time only</li><li>Test changes frequently</li></ul>
+<h4 class="md">Bug Report Template</h4>
+<pre><code>## Bug Summary
+[One-line summary]
+
+## Severity
+Critical / High / Medium / Low
+
+## Steps to Reproduce
+1.
+2.
+3.
+
+## Expected Behavior
+[What should happen]
+
+## Actual Behavior
+[What actually happens]
+
+## Environment
+- OS:
+- Browser:
+- Version:
+
+## Attachments
+[Screenshots, logs, etc.]</code></pre>
+<h4 class="md">Scripts</h4>
+<p>Generate test plan:</p>
+<pre><code>python scripts/generate_test_plan.py &lt;feature&gt;</code></pre>
+<p>Analyze test coverage:</p>
+<pre><code>python scripts/coverage_analysis.py</code></pre>
+<h4 class="md">References</h4>
+<ul><li><code>references/strategy.md</code> - Testing strategies</li><li><code>references/gates.md</code> - Quality gate definitions</li><li><code>references/metrics.md</code> - QA metrics and KPIs</li></ul>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/qa-expert/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

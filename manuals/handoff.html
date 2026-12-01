@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,105 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/handoff</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="context-audit.html">context-audit</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>&gt;-</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Handoff Skill (Enhanced Compact Conversation)</h3>
+<p>Create a transfer-ready handoff document that enables a fresh AI agent to seamlessly continue work with <strong>zero ambiguity</strong>. Solves context exhaustion by preserving signal without filler.</p>
+<h4 class="md">When to Use</h4>
+<ul><li>Ongoing work must continue in a new conversation/session/agent with no shared history</li><li>Context window approaches capacity</li><li>Major task milestone completed</li><li>Work session ending</li><li>User explicitly requests compression/handoff</li></ul>
+<p><strong>Triggers:</strong> "handoff", "prepare context for next chat", "summarize for next chat", "continue this in another conversation", "compress this", "save context", "new chat summary", "I need this condensed", "save state", "context is getting full", "I want to continue this in a fresh chat"</p>
+<h4 class="md">Output Format</h4>
+<p>Markdown with these sections <strong>in order</strong> (skip empty ones):</p>
+<h5 class="md">Project Identity</h5>
+<ul><li><strong>High-level Goal:</strong> The ultimate aim of the project (1 sentence)</li><li><strong>Session Objective:</strong> What we specifically tried to achieve today (1 sentence)</li><li><strong>Hard Constraints:</strong> Non-negotiable limits (budget, tech stack, timeline, etc.)</li></ul>
+<h5 class="md">Current State</h5>
+<p><strong>✅ Completed:</strong></p>
+<ul><li>Specific finished tasks with file changes/configurations applied</li><li>Example: "Fixed <code>NullReference</code> in <code>auth.ts</code> by initializing user object"</li></ul>
+<p><strong>⚠️ In Progress / Partially Complete:</strong></p>
+<ul><li>Tasks started but not finished, with exactly where we got stuck</li><li>Example: "OCSP Service defined in Ansible but not yet deployed to port 8080"</li></ul>
+<p><strong>❌ Blocking Issues / Errors:</strong></p>
+<ul><li><strong>Issue:</strong> Name of error/bug</li><li><strong>Status:</strong> Diagnosed? Root cause found? Unknown?</li><li><strong>Details:</strong> Error logs, weird behaviors, hypothesis</li></ul>
+<h5 class="md">Decisions Made (With Reasoning)</h5>
+<ul><li>Choice and <strong>why</strong> it was made</li><li>Trade-offs explicitly stated: "Chose X over Y because..."</li><li>Include reasoning behind architectural/technical choices</li><li>Be specific about trade-offs</li></ul>
+<h5 class="md">Code/Config/Data Settled (Verbatim)</h5>
+<p>All actual code, config files, database schemas, API responses, file paths, exact values. Use code blocks. Include only what was <strong>finalized</strong>, not exploratory attempts.</p>
+<pre><code>// Example: Final code settled on
+const categories = [
+  { name: "Financials", weight: 1 },
+  { name: "Valuation", weight: 1 }
+];
+const verdict = (score) =&gt; score &gt; 7 ? "BUY" : score &gt;= 5 ? "HOLD" : "SELL";</code></pre>
+<p><strong>First test run on SNDK:</strong> Hold verdict.</p>
+<h5 class="md">Traps to Avoid ⚠️</h5>
+<ul><li>Mistakes or failed approaches, and <strong>why they failed</strong></li><li>Things the next agent will be tempted to do wrong</li><li>"Gotchas" or specific learnings (e.g., "OpenSSL requires flag X or it crashes")</li><li>Known bugs, edge cases, technical debt, assumptions that could be wrong</li></ul>
+<h5 class="md">Relevant Files</h5>
+<ul><li><code>path/to/file:L10-L45</code> - what changed and why</li><li><code>path/to/other:L3</code> - specific function/block that matters</li><li>Include line ranges when possible</li></ul>
+<h5 class="md">Open Questions / Open Work</h5>
+<ul><li>Unresolved items, blocked decisions, pending research</li><li>Things awaiting user clarification</li><li>Describe status only: "X is not yet implemented" (not "Implement X next")</li><li>Note dependencies: "Y depends on X being finished first"</li></ul>
+<h5 class="md">Next Steps (Prioritized)</h5>
+<ol><li><strong>Immediate first step</strong> for the next session (include exact command if known)</li><li>Second step...</li><li>Low priority / cleanup items</li><li>Actions must be <strong>executable tasks</strong></li></ol>
+<h5 class="md">Confidence Flags</h5>
+<p>Tag each section with confidence level:</p>
+<ul><li>✅ <strong>High confidence</strong> - verified, working, no doubts</li><li>⚠️ <strong>Medium confidence</strong> - mostly solid, minor uncertainties</li><li>❓ <strong>Low confidence</strong> - unverified, needs double-checking</li></ul>
+<h5 class="md">Restoration Procedure (if applicable)</h5>
+<p>How to get the environment running again:</p>
+<ul><li>Example: "Run <code>make up</code>, then SSH into <code>web-1</code> and run <code>npm start</code>"</li></ul>
+<h5 class="md">Working Agreements</h5>
+<ul><li>How the user prefers to interact (e.g., "review before committing")</li><li>Quality gates or approval steps observed during the session</li></ul>
+<hr>
+<h4 class="md">Writing Rules (Critical)</h4>
+<ol><li><strong>Be Specific:</strong> Never say "fixed the bug." Say "Fixed <code>NullReference</code> in <code>auth.ts</code> by initializing user object."</li></ol>
+<ol><li><strong>Include Artifacts:</strong> Specific file paths, command-line arguments, key variable names</li></ol>
+<ol><li><strong>Preserve Knowledge:</strong> Capture "Gotchas" and specific learnings</li></ol>
+<ol><li><strong>Action Oriented:</strong> Next Steps must be executable tasks</li></ol>
+<ol><li><strong>No Filler:</strong> No "great work so far," "really interesting problem," exploratory tangents</li></ol>
+<ol><li><strong>Short Declarative Sentences:</strong> Avoid "as we discussed" or "remember when"</li></ol>
+<ol><li><strong>Use Original Capitalization:</strong> Exact names (e.g., SNDK, Botika, Aspera)</li></ol>
+<ol><li><strong>Code Blocks Are Verbatim:</strong> Formatted correctly. If long (&gt;50 lines), add brief comment at top noting purpose</li></ol>
+<ol><li><strong>List Trade-offs Explicitly:</strong> "Chose X over Y because..."</li></ol>
+<ol><li><strong>Ruthlessly Cut:</strong> Anything the user can easily re-derive or look up</li></ol>
+<ol><li><strong>Recency Weighting:</strong> What was done in the last 30 minutes matters more than 3 hours ago</li></ol>
+<ol><li><strong>Frame as Context, Not Commands:</strong> In "Open Work," use declarative statements ("X is complete") not imperative ("Continue with Y")</li></ol>
+<hr>
+<h4 class="md">Example</h4>
+<h5 class="md">Stock Analyzer Summary</h5>
+<p><strong>Project Identity:</strong></p>
+<ul><li><strong>High-level Goal:</strong> Build React artifact with 30-point due diligence checklist for stock analysis</li><li><strong>Session Objective:</strong> Implement scoring logic and verdict calculation</li><li><strong>Hard Constraints:</strong> Must work in browser, no backend required, max 200 lines of JSX</li></ul>
+<p><strong>Current State:</strong> <strong>✅ Completed:</strong></p>
+<ul><li>Implemented 6-category scorecard (0-10 per category)</li><li>Created verdict calculation function (BUY/HOLD/SELL)</li><li>First test run on SNDK returned "Hold"</li></ul>
+<p><strong>⚠️ In Progress / Partially Complete:</strong></p>
+<ul><li>Analyst ratings panel designed but not yet integrated with checklist</li></ul>
+<p><strong>❌ Blocking Issues / Errors:</strong></p>
+<ul><li><strong>Issue:</strong> None currently</li></ul>
+<p><strong>Decisions Made:</strong></p>
+<ul><li>Scorecard approach (0-10 per category) over weighted model to keep UI simple</li><li>Six categories: Financials, Valuation, Balance Sheet, Competitive Position, Risk Factors, Technical (grouped by signal strength)</li><li>BUY/HOLD/SELL verdict calculated from average score: &gt;7 = BUY, 5-7 = HOLD, &lt;5 = SELL</li><li>Analyst ratings panel separate from checklist to avoid data overload</li></ul>
+<p><strong>Code/Config/Data Settled:</strong></p>
+<pre><code>const categories = [
+  { name: "Financials", weight: 1 },
+  { name: "Valuation", weight: 1 },
+  { name: "Balance Sheet", weight: 1 },
+  { name: "Competitive Position", weight: 1 },
+  { name: "Risk Factors", weight: 1 },
+  { name: "Technical", weight: 1 }
+];
+const verdict = (score) =&gt; score &gt; 7 ? "BUY" : score &gt;= 5 ? "HOLD" : "SELL";</code></pre>
+<p>First test run on SNDK: Hold verdict.</p>
+<p><strong>Traps to Avoid:</strong></p>
+<ul><li>Don't use weighted model (UI gets too complex)</li><li>Don't combine analyst ratings with checklist (data overload)</li></ul>
+<p><strong>Relevant Files:</strong></p>
+<ul><li><code>src/StockAnalyzer.jsx:L15-L89</code> - scorecard implementation</li><li><code>src/verdict.js:L1-L8</code> - verdict calculation logic</li></ul>
+<p><strong>Open Questions:</strong></p>
+<ul><li>Should analyst consensus override score-based verdict?</li><li>API source for real-time earnings/fundamentals?</li></ul>
+<p><strong>Next Steps:</strong></p>
+<ol><li>Run analysis on 3 more stocks to validate scoring logic</li><li>Research earnings API (yfinance, Alpha Vantage)</li><li>Add manual override toggle for edge cases</li></ol>
+<p><strong>Confidence Flags:</strong></p>
+<ul><li>Scoring logic: ✅ High confidence</li><li>Verdict thresholds: ⚠️ Medium confidence (may need adjustment after more testing)</li><li>API choice: ❓ Low confidence (not yet researched)</li></ul>
+<p><strong>Keep total length under 1000 words if possible.</strong></p>
+<hr>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/handoff/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

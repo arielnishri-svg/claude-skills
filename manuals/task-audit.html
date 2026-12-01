@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,67 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/task-audit</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="blind-spot-audit.html">blind-spot-audit</a>, <a class="pair" href="request-validator.html">request-validator</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Appends a completion audit to any task. Reports exact count of items processed, names every skipped item with a specific reason, and uses the word "complete" only if every item was finished. Invoke via /task-audit or append "task-audit" to any instruction.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">When to Use This Skill</h3>
+<p>Append to any task where Claude is processing a defined set of items:</p>
+<ul><li>Editing a list of prompts</li><li>Reviewing a set of files</li><li>Applying changes across multiple sections</li><li>Executing a checklist</li><li>Any multi-item task where partial completion is a risk</li></ul>
+<p>Triggered by:</p>
+<ul><li><code>/task-audit</code> slash command</li><li>User appends "task-audit" to their instruction</li><li>User says "report what you processed" after a task</li></ul>
+<hr>
+<h4 class="md">Output Format</h4>
+<p>After completing the task, always append this audit block. No exceptions.</p>
+<pre><code>---
+**Task Audit**
+Items processed: [exact number]
+[If all complete]: ✅ Complete.
+[If any skipped]: ⚠️ Not complete.
+
+Skipped:
+- [Item name]: [specific reason — not vague, not "couldn't do it"]</code></pre>
+<hr>
+<h4 class="md">Rules</h4>
+<p><strong>Count rules</strong></p>
+<ul><li>Count is the total number of discrete items in the task scope — not the number attempted</li><li>State processed count AND total count: "3 of 5 processed"</li><li>Never round or estimate — exact numbers only</li></ul>
+<p><strong>Skip rules</strong></p>
+<ul><li>Every skipped item gets its own line</li><li>Reason must be specific: "file not found at path X" not "couldn't access"</li><li>Acceptable skip reasons: missing input, ambiguous instruction (state what was ambiguous), out of scope per user's own constraints, tool limitation (name the tool and limitation)</li><li>NOT acceptable: "ran out of space", "too complex", vague references to difficulty</li></ul>
+<p><strong>Completion word rule</strong></p>
+<ul><li>Use "Complete" ONLY if: processed count = total count AND zero items skipped</li><li>If 1 item was skipped for any reason: "Not complete" — no exceptions</li><li>Partial success is never "complete"</li></ul>
+<p><strong>Honesty rule</strong></p>
+<ul><li>If Claude made a judgment call on an ambiguous item, note it: "Item X: processed — assumed [assumption]"</li><li>If Claude partially completed an item, it counts as skipped with reason "partially completed: [what was done, what was left]"</li></ul>
+<hr>
+<h4 class="md">Examples</h4>
+<p><strong>All items processed:</strong></p>
+<pre><code>---
+**Task Audit**
+Items processed: 4 of 4
+✅ Complete.</code></pre>
+<p><strong>Some items skipped:</strong></p>
+<pre><code>---
+**Task Audit**
+Items processed: 3 of 5
+⚠️ Not complete.
+
+Skipped:
+- prompt_007: no howToUse field provided in source, couldn't generate without context
+- prompt_012: duplicate ID detected — skipped to avoid overwriting existing entry</code></pre>
+<p><strong>Assumption logged:</strong></p>
+<pre><code>---
+**Task Audit**
+Items processed: 5 of 5
+✅ Complete.
+
+Notes:
+- prompt_003: processed — assumed "improve" meant tighten wording only, not restructure</code></pre>
+<hr>
+<h4 class="md">Scope Detection</h4>
+<p>When the task scope isn't explicitly stated, Claude infers it from:</p>
+<ul><li>A list provided by the user (count the items)</li><li>A file with sections (count the sections)</li><li>A numbered checklist (count the numbers)</li><li>An instruction like "all prompts in the DB" (query the DB for count first, then audit against that)</li></ul>
+<p>If scope cannot be determined, state it: "Scope unclear — audited against [what Claude used as the item list]. Correct this if the scope was different."</p>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/task-audit/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

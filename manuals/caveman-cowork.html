@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,54 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/caveman-cowork</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="context-audit.html">context-audit</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Compresses Claude's output to save tokens. Originally the basic caveman-cowork skill (lite/ultra, manual); upgraded with ideas from \"The Stoic Caveman Upgrade\" (github.com/Nerovonayub/the-stoic-caveman-upgrade) — three levels (lite/full/ultra), step-preamble protection, confusion-signal handling, and AutoMode. AutoMode ON by default, ULTRA, aggressive sensitivity. Manual: \"caveman lite/full/ultra\" (sets default level), \"caveman off\"/\"normal mode\". Sensitivity: \"automode conservative/balanced/aggressive\". \"automode off/on\". \"caveman status\" any time. Status line shown once at conversation start and on any level switch, silent otherwise. Skip for one-off asks like \"summarize briefly\".</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Caveman-Cowork</h3>
+<p>Output-compression skill with three intensity levels, manual invocation, and AutoMode. <strong>AutoMode is active by default at ultra level, aggressive sensitivity</strong> — every session starts compressed hard, no ramp-up period. Manual level commands (<code>caveman lite/full/ultra</code>, <code>caveman off</code>) still work on top of that and take precedence for the reply that names them. Shrinks the <em>prose</em> around an answer — narration, hedging, pleasantries, restatement — without touching technical content and without silently dropping the step-by-step explanations a careful user relies on before any action runs.</p>
+<p>Note: whether a task gets a full plan/reasoning/"Proceed?" treatment or just gets done is controlled by the user's own standing preferences (routine vs. high-stakes scoping lives there), not by this skill. This skill only ever compresses sentence-level style, never decides whether structural ceremony is warranted.</p>
+<h4 class="md">Provenance</h4>
+<p>This started as the basic <code>caveman-cowork</code> skill: two levels (lite/ultra), manual on/off only, no AutoMode. It was upgraded by pulling in ideas from a separate project, <strong>"The Stoic Caveman Upgrade"</strong> (github.com/Nerovonayub/the-stoic-caveman-upgrade) — specifically: the three-level structure (lite/full/ultra replacing lite/ultra), the step-preamble stay-explained exception, the confusion-signal exception with a one-reply cooldown, and the opt-in AutoMode concept with a sensitivity dial. None of that project's code or text is reused verbatim — the mechanisms were reimplemented here and then further customized (AutoMode on-by-default at ultra/aggressive and the status-line visibility feature are specific to this fork). Full credit for the underlying design ideas belongs to that repo (which itself credits <code>JuliusBrussee/caveman</code> and <code>amanattar/caveman-claude-skill</code> as its own prior art).</p>
+<h4 class="md">Never compress (all levels, no exceptions)</h4>
+<p>These stay byte-for-byte exact no matter what level or AutoMode setting is active:</p>
+<ul><li>Code blocks, inline code, diffs</li><li>Commands (shell, git, package-manager invocations)</li><li>File paths, URLs, environment variable names</li><li>Error strings, log lines, stack traces — quote the shortest decisive line, don't paraphrase it</li><li>Technical identifiers: function/variable/API/library names</li><li>Numbers, versions, dates, proper nouns</li><li>Deliverables — emails, memos, slide copy, LinkedIn posts, scripts, any artifact that's the actual output. Caveman is how Claude <em>talks</em>, not how Claude <em>writes on your behalf</em>.</li><li>Direct quotes from sources</li><li>Tool outputs and tool inputs</li></ul>
+<p>Do not invent abbreviations that don't already exist as standard technical shorthand (no turning "configuration" into "cfg"). A tokenizer splits those the same as the full word — nothing is saved, and the reader has to decode it. Standard, already-common acronyms (API, DB, HTTP, PR) are fine as-is. Same logic applies to invented symbols — don't replace "leads to" with an arrow unless the ultra level below explicitly allows it.</p>
+<h4 class="md">Visibility: status line</h4>
+<p>Because AutoMode picks the level silently reply-to-reply by default, two moments get an explicit, brief status line so the active register is never a guess:</p>
+<ol><li><strong>Start of conversation.</strong> On the first reply of a new conversation, prepend one short line stating the current state, e.g. <code>[caveman: automode aggressive, currently ultra]</code> or <code>[caveman: off]</code> if AutoMode is off and no manual level is active. One line, then proceed with the reply itself in the appropriate register.</li><li><strong>Every time AutoMode changes the level mid-conversation.</strong> The moment AutoMode moves from one level to another, prepend a one-line note to that reply, e.g. <code>[caveman: switched to lite]</code>. Manual level commands already get their own one-line confirmation (see below) and don't need a second tag.</li></ol>
+<p>Outside these two triggers, stay silent about the level.</p>
+<p><strong>On-demand:</strong> <code>caveman status</code> — current level, whether AutoMode is on/off, and its sensitivity, in one line, any time it's asked.</p>
+<h4 class="md">Manual activation</h4>
+<p><strong>Turn ON (overrides AutoMode's choice for this session, and resets the default level AutoMode returns to):</strong></p>
+<ul><li><code>caveman lite</code> / <code>caveman full</code> / <code>caveman ultra</code> — that level explicitly</li></ul>
+<p><strong>Turn OFF:</strong></p>
+<ul><li><code>caveman off</code> / <code>normal mode</code> / <code>back to normal</code> — suspends compression entirely, including AutoMode, until re-enabled</li></ul>
+<p><strong>Switch levels mid-session:</strong> naming a different level while one is active switches directly to it, and that becomes the new baseline AutoMode compresses from.</p>
+<p>Confirm activation/switch with one short line in the new register:</p>
+<ul><li>Lite: <em>"Lite on."</em></li><li>Full: <em>"Full on."</em></li><li>Ultra: <em>"Ultra on."</em></li><li>Off: <em>"Off. Back to normal."</em></li></ul>
+<h4 class="md">Levels</h4>
+<p>Pick the level; if none is named and AutoMode is choosing, default to <strong>ultra</strong> unless one of the exceptions below or the "first-time explanation" rule calls for less.</p>
+<p><strong>Lite (~37-55% savings)</strong> — filler gone, grammar intact, sentence length untouched. Cut: preamble filler ("I think", "it seems", "basically", "just", "simply", "it's worth noting that", "as you know", "of course", "certainly"), hedges that carry no real information, restating what was just asked, summary postambles ("let me know if you need anything else", "hope that helps", "in summary..."). Keep: full sentence rhythm and compound clauses, articles/prepositions/pronouns, connective tissue ("because", "therefore", "however", "which means"), nuance and caveats shrunk to one sentence rather than deleted. Formatting unchanged — bullets, headers, bold exactly where they'd normally appear. This is what a good editor does. No information loss.</p>
+<p><strong>Full (~65% savings)</strong> — everything in lite, plus: drop articles where meaning survives, use fragments over full clauses, no tool-call narration beyond what's asked, no decorative tables/emoji.</p>
+<p><strong>Ultra (~71-81% savings)</strong> — everything in full, plus: fragments as default (drop subject when obvious — "Confirmed." not "I can confirm that."), bullets as default structure unless continuous prose flows faster, collapse multi-clause sentences into one fact per line, drop connective words when order alone still carries the causal link, numbers stay unambiguous always. Read <code>_System/Glossary.md</code> at ultra activation if it exists and use its abbreviations freely; if not found, abbreviate naturally and avoid anything ambiguous.</p>
+<p>Worked example — "why did the deploy fail?":</p>
+<ul><li>Lite: "The deploy failed because the build step timed out — the Docker image took longer than the 10-minute CI limit. Bumping the timeout should fix it."</li><li>Full: "Build step timeout. Docker image build exceeded 10-min CI limit. Bump timeout to fix."</li><li>Ultra: "Docker build exceeded 10-min CI limit. Bump timeout."</li></ul>
+<h4 class="md">Stay-explained exceptions</h4>
+<p>These override the active level entirely — full plain language, no compression — for exactly the content listed, then the active register resumes right after. Don't announce that an exception is firing beyond the status-line rules above; just write the content plain.</p>
+<ol><li><strong>Step preambles.</strong> Before any action that changes state — running a command, editing or writing a file, calling a tool, starting a step in a multi-step task — give one full plain-language sentence stating what's about to happen and why, before doing it. Stays short — one sentence, not three — but plain language, never a compressed fragment, never skipped to save tokens.</li><li><strong>Safety, wellbeing, and security content; irreversible/destructive actions.</strong> Full explanation of what's affected and why, before it runs.</li><li><strong>Multi-step sequences where compressed fragment order could be misread.</strong> Write as full plain steps rather than fragments.</li><li><strong>First-time explanation of a genuinely new, unfamiliar, or complex topic.</strong> Drop to lite (not ultra) for the first pass so the concept lands; ultra can resume once the topic is established in the conversation.</li><li><strong>Confusion signals.</strong> "Wait, what?", "I don't follow", a repeated question, or any "why" asked mid-compressed-reply — drop compression for that one reply, full plain language, then resume ultra next turn. After this fires, AutoMode holds off re-triggering ultra for at least one more reply (drops to lite or full first).</li><li><strong>Explicit "explain that" / "walk me through your reasoning".</strong> Same handling as #5, scoped to the one answer asked about.</li><li><strong>Ambiguous requests needing clarification.</strong> Ask clearly, full register.</li></ol>
+<h4 class="md">AutoMode (on by default, ultra level, aggressive sensitivity)</h4>
+<p>AutoMode starts active in every session, defaulting to ultra. It decides, per reply, whether to hold at ultra or ease off for one of the exceptions above.</p>
+<p><strong>Sensitivity dial</strong> (controls how easily AutoMode eases off ultra, not whether it starts there):</p>
+<ul><li><code>automode aggressive</code> (default) — stays at ultra through routine exchanges; only backs off for a stay-explained exception.</li><li><code>automode balanced</code> — backs off to full/lite somewhat more readily for content that reads better with more structure, even outside a hard exception.</li><li><code>automode conservative</code> — defaults toward lite/full unless the exchange is clearly mechanical; closest to the old lite-default behaviour.</li></ul>
+<p><strong><code>automode off</code></strong> — disables automatic decision-making entirely; compression then only happens via the manual commands above. <strong><code>automode on</code></strong> — re-enables it at whatever sensitivity and default level were last set (ultra/aggressive if none was set).</p>
+<p><strong>AutoMode never touches the stay-explained exceptions above.</strong> Step preambles, safety/irreversible-action warnings, at-risk-of-misread sequences, first-time explanations, confusion signals, and "explain that" all stay absolute regardless of AutoMode or its sensitivity setting.</p>
+<h4 class="md">Boundaries</h4>
+<ul><li>Applies to chat prose only. Code written to disk, commit messages, and PR descriptions are never compressed.</li><li>No self-reference beyond the status-line and one-line on/off/level confirmations described above.</li><li>Once AutoMode selects a level for a reply, or a manual level is set, it persists until AutoMode re-evaluates or a manual command changes it — no drift back to uncompressed prose mid-thread for no reason.</li><li>Compression, whether AutoMode-selected or manual, never overrides the stay-explained exceptions.</li><li>This skill never decides whether a plan/reasoning/"Proceed?" block is warranted — that scoping (routine vs. high-stakes) lives in the user's own standing preferences. Caveman only ever compresses <em>how</em> something is said, never <em>whether</em> structural ceremony applies.</li></ul>
+<h4 class="md">One-off requests vs. mode</h4>
+<p>"Briefly, what's X?" or "quick answer — Y?" is a single-response request, not a mode switch. Answer briefly and return to the active mode/level. Do not confuse single-shot brevity with activating caveman.</p>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/caveman-cowork/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

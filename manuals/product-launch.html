@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,41 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/product-launch</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="office-hours.html">office-hours</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Turn any product or skill into a complete go-to-market plan in one guided pass. Chains a 12-step workflow (idea generation, validation, outline, pricing, platform selection, sales page, 30-day content plan) into a single sequence with a hard validation gate before build. Use when the user wants to take a product, skill, or expertise to market — triggers include "launch", "go to market", "how do I sell this", "product plan", "pricing and platform", "/product-launch". Skips ideation steps automatically when the product already exists. Outputs a sales page and content plan ready for style/humanizer/fact-check polish.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Product Launch: Skill-to-Market Engine</h3>
+<p>Turn a product, skill, or body of expertise into a complete, sellable go-to-market plan in one pass. Adapted from a 12-prompt sequence; upgraded with a validation gate, real-data checks, and artifact output.</p>
+<h4 class="md">Trigger</h4>
+<p><code>/product-launch</code>, or any request to take a product/skill to market.</p>
+<h4 class="md">Step 0: Establish Inputs (required before anything else)</h4>
+<p>Do not run the chain on blanks. Generic inputs produce generic slop. Collect:</p>
+<ul><li><strong>Product / skill:</strong> what it is</li><li><strong>Stage:</strong> idea-only | building | live-but-not-selling | selling</li><li><strong>Audience:</strong> who buys it (specific, not "everyone")</li><li><strong>Goal:</strong> first sales | testimonials | recurring revenue | scale</li><li><strong>Time available:</strong> before wanting first revenue</li></ul>
+<p>If any are missing and stakes are high, ask once (load <code>clarifying-questions</code> if deeply ambiguous). Otherwise state the assumption and proceed.</p>
+<h4 class="md">Stage-Based Routing (critical)</h4>
+<p>Do not run all 12 steps blindly. Route by stage:</p>
+<ul><li><strong>idea-only</strong> → run Steps 1–12</li><li><strong>building</strong> → skip 1–3, run 4–12</li><li><strong>live-but-not-selling</strong> → skip 1–7, run 8–12 (outline, price, platform, sales page, content)</li><li><strong>selling</strong> → run 9–12 only (price audit, platform, sales page, content), unless user wants a full re-think</li></ul>
+<p>State which steps you're running and why before starting.</p>
+<h4 class="md">The Chain</h4>
+<p>Run sequentially. Each step's output feeds the next. After every step, give a one-line summary and continue — do not stop for approval unless the user asked to review between steps.</p>
+<ol><li><strong>Idea generation</strong> — Acting as a digital product strategist: 15 product ideas from the skill. For each: what it is, who buys, problem solved, difficulty, launch speed, best platform. Rank easiest-money → highest long-term potential.</li><li><strong>Beginner-friendly variants</strong> — 10 products buildable with simple tools (Docs, Canva, Notion, sheets). Name, format, price range, creation steps, purchase reason.</li><li><strong>Fastest launch</strong> — 7 ideas launchable in the stated time budget. Day-by-day plan, tools, price, difficulty. Flag best for speed + first sales.</li><li><strong>Product ladder</strong> — 4 levels: low-ticket, mid, premium digital, recurring. Each: what to sell, price, format, buyer type, how it leads to the next.</li><li><strong>Trend match</strong> — Top 15 real problems the audience is actively solving. Convert each to a product idea: problem, idea, transformation promised, buyer intent.</li><li><strong>Validation scoring</strong> — 10 ideas scored 1–10 on demand, urgency, ease, uniqueness, purchase-likelihood. Name top 3 fastest-to-revenue + why.</li><li><strong>Knowledge extraction</strong> — What the user repeats, explains, shortcuts, helps people avoid, frameworks they use. Convert to 10 products with format, titles, ideal customer.</li><li><strong>Full outline</strong> — Winning product: title, promise, modules, section contents, bonuses, quick-wins, deliverable structure. Practical, not academic.</li></ol>
+<h5 class="md">⚠️ VALIDATION GATE — between Step 8 and Step 9</h5>
+<p>Do not proceed to pricing/launch until the chosen product clears a demand threshold. A product can be perfectly outlined and still have no buyers. Before continuing, confirm:</p>
+<ul><li>Does Step 6 scoring put this idea in the top tier?</li><li>Is there <em>evidence</em> of demand beyond model opinion? (search-validated, competitor existence, user's own signal)</li></ul>
+<p>State plainly: <strong>search shows what is marketed, not what sells.</strong> Real validation is a landing page + payment button + traffic. Flag this to the user. If the idea hasn't cleared, say so and recommend a cheap validation test before building further. Do not silently pass the gate.</p>
+<ol><li><strong>Pricing</strong> — 3 tiers (low/mid/premium): inclusions, buyer type, conversion logic, pros/cons. Recommend a starting price for the stated goal. <strong>Web-search current competitor pricing</strong> rather than guessing.</li><li><strong>Platform</strong> — Compare Gumroad, Etsy, Payhip, Shopify, Notion marketplaces, own site for this product/audience/goal. Best pick + why: fees, setup ease, traffic, beginner-friendliness. <strong>Web-search current fees</strong> — they change.</li><li><strong>Sales page</strong> — Headline, hook, problem, solution, benefits, what's included, who it's for / not for, FAQ, CTA. Helpful, not pushy.</li><li><strong>30-day content plan</strong> — Short posts, teaching hooks, pain-point posts, story posts, authority posts, CTAs. Simple, trust-building, not spammy. Map to the chosen platform.</li></ol>
+<h4 class="md">Output (artifacts, not chat dumps)</h4>
+<p>Final deliverable is files, not a wall of text:</p>
+<ul><li><strong>Product spec</strong> (validated outline + pricing + platform pick) → MD or DOCX</li><li><strong>Sales page draft</strong> → MD</li><li><strong>30-day content calendar</strong> → MD or table</li></ul>
+<p>Run the sales page and content through the user's polish pipeline before presenting:</p>
+<ol><li><code>style-enforcer-pipeline</code> (or <code>humanizer</code>) — strip AI tells</li><li><code>fact-checker</code> — verify any pricing/fee/market claims</li></ol>
+<h4 class="md">Chained Skills</h4>
+<ul><li><code>clarifying-questions</code> — if Step 0 inputs are too vague</li><li><code>fact-checker</code> — validation gate + pricing/fee claims</li><li><code>style-enforcer-pipeline</code>, <code>humanizer</code> — final output polish</li><li><code>sparring-partner</code> — optional: stress-test the chosen product before building</li></ul>
+<h4 class="md">What NOT to Do</h4>
+<ul><li>Don't run on blank <code>[skill]</code>/<code>[audience]</code>. Get real inputs first.</li><li>Don't run all 12 steps when the product already exists. Route by stage.</li><li>Don't pass the validation gate silently. A nice outline is not demand.</li><li>Don't present raw chat output. Produce artifacts, polished.</li><li>Don't treat model-scored "demand" as proof. It's a guess.</li></ul>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/product-launch/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

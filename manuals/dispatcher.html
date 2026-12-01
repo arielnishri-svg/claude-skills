@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,61 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/dispatch</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="find-skills.html">find-skills</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Auto-detect task mode (ANALYZE, REVIEW, CREATE) from user input and route to the correct skill chain automatically. Use when invoked via /dispatch or when a complex request is ambiguous about what kind of help is needed. Eliminates manual skill invocation on multi-step tasks.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Dispatcher: Task Mode Router</h3>
+<p>Classify the request, announce the mode and planned skill chain, confirm if ambiguous, then execute.</p>
+<h4 class="md">The Three Modes</h4>
+<h5 class="md">ANALYZE</h5>
+<p>User is exploring a problem, decision, or idea. No artifact exists yet or it's still forming.</p>
+<p><strong>Signals:</strong> "help me think through", "I'm trying to decide", "what should I do about", "explore", "what are my options", "I'm considering"</p>
+<p><strong>Default chain:</strong> clarifying-questions → decision-toolkit → sparring-partner</p>
+<p><strong>When to compress:</strong> If scope is already clear, skip clarifying-questions and go straight to decision-toolkit + sparring-partner.</p>
+<hr>
+<h5 class="md">REVIEW</h5>
+<p>User has an artifact (doc, plan, deck, strategy, code, pitch) that needs adversarial critique.</p>
+<p><strong>Signals:</strong> "review this", "what's wrong with", "tear this apart", "stress-test", "find the flaws", "feedback on", user pastes a document/plan without further instruction</p>
+<p><strong>Default chain:</strong> sparring-partner → handover-review</p>
+<p><strong>Optional extensions:</strong> + fact-checker (if factual claims are central) + humanizer (if it's written content going public)</p>
+<hr>
+<h5 class="md">CREATE</h5>
+<p>User wants output produced from scratch or near-scratch.</p>
+<p><strong>Signals:</strong> "write", "build", "create", "make me", "draft", "generate", requests naming a deliverable (doc, slides, tool, email, report)</p>
+<p><strong>Default chain:</strong> clarifying-questions (if scope unclear) → [relevant creation skill] → style-enforcer-pipeline</p>
+<p><strong>Creation skill selection:</strong></p>
+<ul><li>Document/report → docx skill</li><li>Slides/presentation → frontend-slides or pptx skill</li><li>UI/component/web → frontend-design skill</li><li>Spreadsheet → xlsx skill</li><li>Written content for publishing → humanizer → fact-checker</li><li>Decision tool/dashboard → decision-toolkit</li></ul>
+<hr>
+<h4 class="md">Routing Logic</h4>
+<pre><code>1. Read request
+2. Check for explicit skill invocation (/sparring-partner, /handover-review, etc.)
+   → If found: bypass dispatcher, run that skill directly
+3. Classify mode: ANALYZE / REVIEW / CREATE
+4. Confidence in classification:
+   - High (&gt;80%): announce mode + chain, proceed
+   - Low (&lt;80%): ask ONE question to resolve ambiguity, then route
+5. Execute chain in order
+6. After each skill step, confirm before proceeding to next if output is substantial</code></pre>
+<h4 class="md">Ambiguity Resolution</h4>
+<p>When a request could be REVIEW or CREATE (e.g., "help me with my pitch deck"):</p>
+<blockquote>"Treating this as REVIEW — you have a draft and want critique. Correct, or are you building from scratch?"</blockquote>
+<p>When a request could be ANALYZE or CREATE (e.g., "help me figure out my pricing"):</p>
+<blockquote>"Treating this as ANALYZE — you're still deciding. Correct, or do you want me to produce a pricing framework document?"</blockquote>
+<p>One question only. Don't loop.</p>
+<h4 class="md">Bypass Conditions</h4>
+<p>Skip dispatcher entirely when:</p>
+<ul><li>Request is simple and unambiguous ("fix this typo", "translate this")</li><li>User already invoked a specific skill by name or slash command</li><li>User says "just [do X]" — treat as direct instruction, no routing overhead</li><li>Task is conversational, not a deliverable</li></ul>
+<h4 class="md">Output Format</h4>
+<p>When routing, state:</p>
+<pre><code>MODE: [ANALYZE / REVIEW / CREATE]
+CHAIN: [skill1] → [skill2] → [skill3]</code></pre>
+<p>Then proceed immediately unless ambiguous.</p>
+<p>Do not explain the dispatcher. Do not narrate the routing in detail. One line, then execute.</p>
+<h4 class="md">Example Routing Announcements</h4>
+<ul><li>"MODE: REVIEW — running sparring-partner then handover-review."</li><li>"MODE: CREATE — scope unclear. What's the primary audience for this?"</li><li>"MODE: ANALYZE — starting with clarifying questions, then decision-toolkit."</li></ul>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/dispatcher/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,50 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Say <code>ask in words</code> in a Claude session, or ask in plain words for the job above.</p>
 <h2>Pairs with</h2><p><a class="pair" href="impeccable.html">impeccable</a>, <a class="pair" href="emil-design-eng.html">emil-design-eng</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Run a staged creative-direction and build sequence for premium websites, from visual identity through launch audit. Use when the user wants to design, build, or overhaul a website's look, feel, UX flow, or motion system - not for isolated component tweaks. Triggers include "design a website for X", "creative direction for my site", "make my site feel premium/agency-built", "audit my website before launch". Chains 6 stages - creative direction, UX/UI experience map, hero + motion system, build sequence, agency-polish audit, final launch audit. Each stage needs explicit go-ahead before the next starts. Delegates to specialist skills at each stage rather than duplicating their rules - taste-skill for direction, emil-design-eng for motion, impeccable and frontend-design for build/audit, ui-ux-pro-max for pattern lookup. Falls back to inline guidance if a specialist skill isn't installed.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Website Creative Direction</h3>
+<p>Staged workflow for taking a website from concept to launch-ready. Six stages, run sequentially, one go/no-go confirmation between each. Do not batch stages - each stage's output feeds the next.</p>
+<h4 class="md">Specialist skills this depends on</h4>
+<p>This skill is a director, not a design encyclopedia - each stage below delegates the actual judgment to a specialist skill where one is installed:</p>
+<ul><li><strong>taste-skill</strong> (<code>design-taste-frontend</code>) - direction, layout variance, motion intensity, visual density dials. Leads stage 1.</li><li><strong>emil-design-eng</strong> - motion and interaction craft, easing, duration, restraint. Leads the motion half of stage 3.</li><li><strong>impeccable</strong> - anti-slop code-level enforcement, 23-command vocabulary (polish, audit, critique, distill, animate). Leads stages 4 and 5.</li><li><strong>frontend-design</strong> (Anthropic) - fallback code-level aesthetic guidance when impeccable isn't installed. Also the baseline stage 4 already used before this version.</li><li><strong>ui-ux-pro-max</strong> - searchable database of styles/palettes/font pairings/UX patterns. Consulted in stage 2 or 4 when a concrete reference is needed rather than an invented one.</li></ul>
+<p><strong>Conflict rule:</strong> taste-skill and impeccable both hold opinions on anti-slop aesthetics. Never run both unprompted on the same pass - one leads per stage per the assignments above. If their outputs disagree when both get invoked across stages, surface the disagreement to the user rather than silently picking one.</p>
+<p><strong>Missing skill fallback:</strong> if a specialist skill listed above isn't installed, don't block - do that stage's work using this skill's own inline instructions (below) and tell the user which skill would have sharpened the result.</p>
+<h4 class="md">Setup</h4>
+<p>Before stage 1, confirm two variables with the user if not already given:</p>
+<ul><li><code>[BRAND]</code> - brand/company name and one-line description of what they do</li><li><code>[WEBSITE]</code> - existing site URL or "new build" if none exists yet</li></ul>
+<p>If the user has already given enough context to infer these, state the assumption in one line and proceed rather than asking.</p>
+<h4 class="md">Stage 1 - Creative Direction</h4>
+<p>Invoke <strong>taste-skill</strong> to set direction, layout variance, motion intensity, and visual density for [BRAND]. If not installed, use this prompt directly:</p>
+<p>Act as an award-winning digital creative director. Transform [BRAND] into an ultra-smooth, premium website that feels crafted by a world-class digital studio. Define the visual identity, mood, typography, color palette, layout system, imagery, signature interactions, and motion language. Make every detail feel distinctive, modern, and intentional, while keeping the experience conversion-focused, memorable, and completely original.</p>
+<p><strong>Output:</strong> a creative direction document - identity, palette, type pairing, layout system, motion language.</p>
+<h4 class="md">Stage 2 - Complete Experience Map</h4>
+<p>Act as a world-class UX/UI designer. Design the complete website experience for [BRAND]. Map out the navigation, hero section, content flow, storytelling, product/service presentation, social proof, CTAs, forms, footer, and mobile experience. For every section, define its purpose, visual hierarchy, composition, interactions, and transition to the next. Make the entire journey feel seamless, premium, intuitive, and effortless to navigate.</p>
+<p>If <strong>ui-ux-pro-max</strong> is installed and a section needs a concrete pattern reference (a specific layout family, a named UX pattern) rather than an invented one, query it instead of guessing.</p>
+<p><strong>Output:</strong> section-by-section experience map, using stage 1's direction as the visual constraint.</p>
+<h4 class="md">Stage 3 - Signature Hero + Motion System</h4>
+<p>Design the hero directly. For the motion system half, invoke <strong>emil-design-eng</strong> if installed - its rules on easing, duration (aim under 300ms for UI motion), restraint, and what not to animate are more reliable than reinventing motion judgment inline.</p>
+<p>Hero: composition, typography, imagery or 3D elements, lighting, depth, entrance animation, hover states, cursor interactions, first-scroll transition. Make it instantly captivating while clearly communicating the brand's core value within seconds.</p>
+<p>Motion system (via emil-design-eng, or inline if not installed): page-load choreography, scroll reveals, easing curves, parallax, text animations, image transitions, hover states, page transitions, and micro-interactions - all extending the hero's motion language rather than introducing a new one. Prioritise performance, consistency, and storytelling over decoration.</p>
+<p><strong>Output:</strong> hero spec + motion system spec, consistent with each other and with stage 1's motion-intensity dial.</p>
+<h4 class="md">Stage 4 - Build Sequence</h4>
+<p>Act as a senior AI web engineer. Produce a step-by-step sequence of Claude prompts to build [WEBSITE] without writing code manually, based on stages 1-3's outputs. Cover architecture, components, responsive design, styling, animations, interactions, smooth scrolling, forms, SEO, accessibility, and performance. Stage the build. Each build prompt should instruct Claude to inspect existing work before changing it, test every update, fix errors, and preserve working features.</p>
+<p>When actually executing the build (not just producing the prompt sequence): invoke <strong>impeccable</strong> as the primary code-level quality layer if installed - its detector rules catch AI-slop tells (purple gradients, nested cards, bounce easing) that generic instructions miss. Fall back to <strong>frontend-design</strong> if impeccable isn't installed. If a section needs a specific style/palette/font reference, consult <strong>ui-ux-pro-max</strong>.</p>
+<p><strong>Output:</strong> ordered list of build-stage prompts, ready to run one at a time.</p>
+<h4 class="md">Stage 5 - Agency-Polish Audit</h4>
+<p>Invoke <strong>impeccable</strong>'s <code>/impeccable audit</code> or <code>/impeccable critique</code> commands against [WEBSITE] if installed - purpose-built for this exact pass. If not installed, use this prompt directly:</p>
+<p>Act as a premium digital-agency creative director. Audit [WEBSITE] (or screenshots) and identify everything that reads as generic, cheap, or obviously AI-generated. Cover typography, spacing, composition, hierarchy, imagery, motion, transitions, interactions, responsive behaviour, and micro-details. Give specific, actionable changes that add polish and the feel of a custom-built site.</p>
+<p><strong>Output:</strong> ranked punch-list of polish fixes.</p>
+<h4 class="md">Stage 6 - Final Launch Audit</h4>
+<p>Act as senior web engineer and creative QA director. Perform a final audit of [WEBSITE] covering animation smoothness, responsiveness, performance, accessibility, navigation, forms, SEO, browser compatibility, visual consistency, and conversion. Rank every issue by impact and priority, then give exact fixes. Finish with a concise launch checklist.</p>
+<p>This stage stays inline (technical/QA scope, not aesthetic) - no specialist skill delegation needed here.</p>
+<p><strong>Output:</strong> prioritised issue list + launch checklist.</p>
+<h4 class="md">Execution notes</h4>
+<ul><li>Confirm go-ahead between every stage - don't chain silently.</li><li>If the user only wants one stage (e.g. "just audit my site"), skip straight to stage 5 or 6 rather than running the full sequence.</li><li>Stages 1-3 are direction/spec work - no code. Stage 4 is where code starts.</li><li>Keep outputs specific to [BRAND]/[WEBSITE] - no generic placeholder filler in the actual output.</li><li>Before invoking any specialist skill, confirm it's actually installed (check available skills) rather than assuming - silently fall back to inline instructions if not.</li></ul>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/website-creative-direction/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

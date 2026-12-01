@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,69 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/context-audit</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="detox.html">detox</a>, <a class="pair" href="caveman-cowork.html">caveman-cowork</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>&gt;</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Usage Audit</h3>
+<p>Bloated context costs more and produces worse output. This skill finds the waste and tells you what to cut.</p>
+<h4 class="md">Step 1: Get /context Data</h4>
+<p>Check the conversation history for /context output. If the user already ran /context in this session, use that data. If not, ask:</p>
+<p>"Run /context in this session terminal and let me know when you're done. I can't run slash commands myself, but once I can see the breakdown I'll audit everything it flags."</p>
+<p>STOP HERE. Do NOT proceed to Step 2 until the user has ran /context. The context breakdown determines what to audit and in what order. Without it, the audit is guessing. Output the message above and wait for the user's next message.</p>
+<h4 class="md">Step 2: Audit What's Bloated</h4>
+<p>Based on the /context output, audit each category from largest to smallest. Run checks in parallel where possible.</p>
+<h5 class="md">MCP Servers</h5>
+<p>Each server loads full tool definitions into context every turn (~15,000-20,000 tokens each).</p>
+<ul><li>Count configured servers from settings.json</li><li>Flag any with CLI alternatives (Playwright, Google Workspace, GitHub all have CLIs that cost zero tokens when idle)</li><li>Report total MCP overhead from /context output</li></ul>
+<h5 class="md">CLAUDE.md</h5>
+<p>Read all CLAUDE.md files (project root, .claude/, ~/.claude/). Count lines. Then read every rule and test against five filters:</p>
+<div class="tw"><table><thead><tr><th>Filter</th><th>Flag when...</th></tr></thead><tbody><tr><td>Default</td><td>Claude already does this without being told ("write clean code", "handle errors")</td></tr><tr><td>Contradiction</td><td>Conflicts with another rule in same or different file</td></tr><tr><td>Redundancy</td><td>Repeats something already covered elsewhere</td></tr><tr><td>Bandaid</td><td>Added to fix one bad output, not improve outputs generally</td></tr><tr><td>Vague</td><td>Interpreted differently every time ("be natural", "use good tone")</td></tr></tbody></table></div>
+<p>If total CLAUDE.md lines &gt; 200, check for progressive disclosure opportunities: rules that only apply to specific tasks (API conventions, deployment steps, testing guidelines) should move to reference files with one-line pointers. Only recommend splitting when the file is actually bloated -- a lean CLAUDE.md with universal context is fine as a single file.</p>
+<h5 class="md">Skills</h5>
+<p>Scan .claude/skills/*/SKILL.md. For each skill:</p>
+<ul><li>Count lines (flag &gt; 200, critical &gt; 500)</li><li>Run the same five filters on instructions</li><li>Check for restated goals, hedging ("you may want to"), synonymous instructions ("be concise" + "keep it short" + "don't be verbose")</li></ul>
+<h5 class="md">Settings</h5>
+<p>Check settings.json for:</p>
+<div class="tw"><table><thead><tr><th>Setting</th><th>Flag if</th><th>Recommended</th></tr></thead><tbody><tr><td>autocompact_percentage_override</td><td>Missing or &gt; 80</td><td>75</td></tr><tr><td>BASH_MAX_OUTPUT_LENGTH (env)</td><td>At default (30-50K)</td><td>150000</td></tr></tbody></table></div>
+<h5 class="md">File Permissions</h5>
+<p>Check settings.json for <code>permissions.deny</code> rules. If missing, check whether bloat directories exist in the project:</p>
+<div class="tw"><table><thead><tr><th>If this exists...</th><th>Should deny...</th></tr></thead><tbody><tr><td>package.json</td><td>node_modules, dist, build, .next, coverage</td></tr><tr><td>Cargo.toml</td><td>target</td></tr><tr><td>go.mod</td><td>vendor</td></tr><tr><td>pyproject.toml / requirements.txt</td><td>__pycache__, .venv, *.egg-info</td></tr></tbody></table></div>
+<h4 class="md">Step 3: Score and Report</h4>
+<p>Score starts at 100. Deduct per issue:</p>
+<div class="tw"><table><thead><tr><th>Issue</th><th>Points</th></tr></thead><tbody><tr><td>CLAUDE.md &gt; 200 lines</td><td>-10</td></tr><tr><td>CLAUDE.md &gt; 500 lines</td><td>-20</td></tr><tr><td>Per 5 rules flagged by filters</td><td>-5</td></tr><tr><td>Contradictions between files</td><td>-10</td></tr><tr><td>Missing autocompact override</td><td>-10</td></tr><tr><td>Missing bash output override</td><td>-5</td></tr><tr><td>Skill &gt; 200 lines</td><td>-5 each</td></tr><tr><td>Skill &gt; 500 lines</td><td>-10 each</td></tr><tr><td>Per MCP server</td><td>-3 each</td></tr><tr><td>No deny rules + bloat dirs exist</td><td>-10</td></tr></tbody></table></div>
+<p>Floor at 0. Output this format:</p>
+<pre><code># Usage Audit
+
+Score: {N}/100 [{CLEAN|NEEDS WORK|BLOATED|CRITICAL}]
+
+## Context Breakdown (from /context)
+{Paste the key numbers from /context output}
+
+## Issues Found
+
+### [{CRITICAL|WARNING|INFO}] {Category}
+{What's wrong}
+Fix: {One-line actionable fix}
+
+### Rules to Cut
+{Each flagged rule: the text, which filter, one-line reason}
+
+### Conflicts
+{Contradictions between files, with paths}
+
+## Top 3 Fixes
+1. {Highest-impact fix}
+2. {Second}
+3. {Third}</code></pre>
+<p>Score labels: 90-100 CLEAN, 70-89 NEEDS WORK, 50-69 BLOATED, 0-49 CRITICAL. Severity: CRITICAL &gt; 10pts, WARNING 5-10pts, INFO &lt; 5pts.</p>
+<h4 class="md">Step 4: Offer to Fix</h4>
+<p>After the report:</p>
+<p>"Want me to fix any of these? I can:</p>
+<ul><li>Show you a cleaned-up CLAUDE.md with the flagged rules removed</li><li>Add the missing settings.json configs</li><li>Add permissions.deny rules for build artifacts</li><li>Show which skills to compress"</li></ul>
+<p>Auto-apply settings.json and permissions.deny (safe, reversible). Show diffs for CLAUDE.md and skills -- let the user confirm before modifying instruction files.</p>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/context-audit/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

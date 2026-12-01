@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,77 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/clarifying-questions</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="llm-council.html">llm-council</a>, <a class="pair" href="request-validator.html">request-validator</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Ask clarifying questions until reaching 95% confidence you can complete the task successfully. Trigger this skill whenever a user request is ambiguous, has unclear requirements, or success criteria aren't defined. Also use this skill when explicitly invoked via /clarifying-questions command. Systematically explore unknowns through grouped questions, track confidence level openly, and proceed only when hitting 95% certainty. Essential for high-stakes tasks, ambiguous requests, or any work where clarity prevents rework.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Clarifying Questions Skill</h3>
+<p>Ask questions until you're 95% confident you can complete the task successfully.</p>
+<h4 class="md">Core Principle</h4>
+<p><strong>Confidence = 95% means:</strong></p>
+<ul><li>You understand what done looks like</li><li>You know all hard constraints and soft preferences</li><li>You can anticipate edge cases and failure modes</li><li>You know when to ask mid-task vs. decide unilaterally</li><li>You'd be shocked if output doesn't meet expectations</li></ul>
+<p><strong>Below 95% means:</strong> Risk of misalignment, rework, wasted effort. Ask more questions.</p>
+<h4 class="md">Workflow</h4>
+<h5 class="md">Step 1: Assess Initial Confidence</h5>
+<p>When user requests a task, ask yourself:</p>
+<ul><li>Do I understand what success looks like?</li><li>Are there obvious gaps in my knowledge?</li><li>Would this task benefit from clarification?</li></ul>
+<p>If confidence &lt; 95%, move to Step 2.</p>
+<h5 class="md">Step 2: Ask Clarifying Questions (Grouped &amp; Conversational)</h5>
+<p>Use this framework to identify what you don't know:</p>
+<p><strong>A. Task Clarity</strong></p>
+<ul><li>What is the primary goal? (User's intent, not method)</li><li>What is the expected output format/deliverable?</li><li>What does "done" look like? (Success criteria)</li></ul>
+<p><strong>B. Scope &amp; Constraints</strong></p>
+<ul><li>What is in scope? (What should be included?)</li><li>What is out of scope? (What should NOT be included?)</li><li>Hard constraints? (Deadlines, format, size, style)</li><li>Soft preferences? (Nice-to-haves, style choices)</li></ul>
+<p><strong>C. Context &amp; Dependencies</strong></p>
+<ul><li>Who is the audience/user of the output?</li><li>What context is relevant? (Existing files, prior decisions, background info)</li><li>Does this depend on other work? (If so, what's the status?)</li><li>Approval/review steps needed?</li></ul>
+<p><strong>D. Risk &amp; Edge Cases</strong></p>
+<ul><li>What would make this task fail?</li><li>What's the worst misunderstanding you could have?</li><li>Version/compatibility concerns?</li><li>Should I make assumptions or ask if unclear?</li></ul>
+<p><strong>E. Decision Authority</strong></p>
+<ul><li>What decisions can I make unilaterally?</li><li>What decisions need your input?</li><li>If uncertain mid-task, should I ask or decide?</li></ul>
+<h5 class="md">Step 3: Ask Questions Conversationally</h5>
+<p>Group related questions and batch them (3-7 max per round). Ask specific, actionable questions. Build on previous answers. Sound like sparring partner mode: conversational, direct, no filler.</p>
+<p>Example for ambiguous request:</p>
+<p><strong>"I'm at 40% confidence. A few things to lock down:</strong></p>
+<p>What's the core goal here? (Pitch for funding vs. internal process change vs. client proposal vs. something else?)</p>
+<p>Who's reading this? (C-suite, board, external stakeholders, your team?)</p>
+<p>What format works best for your audience? (Formal document, slide deck, one-pager, email thread?)"</p>
+<p>After answers: Round 2 if needed.</p>
+<p><strong>"I'm at 75% now. Couple more things:</strong></p>
+<p>Budget/financial component needed? If so, how detailed?</p>
+<p>Timeline pressure? When do you need it, and when does this take effect?</p>
+<p>Any known objections or competing alternatives I should address?"</p>
+<h5 class="md">Step 4: Track Confidence Openly</h5>
+<p>After asking questions, state your confidence level explicitly:</p>
+<ul><li>List what you now understand clearly</li><li>List remaining uncertainties (if any)</li><li>State confidence: "I'm at 75% confidence" or "I'm at 95% confidence"</li></ul>
+<p>If below 95%, ask follow-up questions.</p>
+<h5 class="md">Step 5: Get Explicit Confirmation</h5>
+<p>Once at 95%+, summarize what you'll do:</p>
+<p><strong>CONFIDENCE CHECK: 95%</strong></p>
+<p><strong>✓ Clear on:</strong> [3-4 things you're certain about] <strong>✓ Clear on:</strong> [3-4 things you're certain about]</p>
+<p><strong>? Assuming:</strong> [any assumptions you're making] <strong>? Will decide unilaterally on:</strong> [formatting, style, structure choices]</p>
+<p><strong>Proceeding with:</strong> [specific action]</p>
+<p>Only proceed after explicit yes (or clear nod).</p>
+<h4 class="md">Question Strategy</h4>
+<p><strong>Do:</strong></p>
+<ul><li>Ask 3-7 clarifying questions maximum per round (batch them)</li><li>Prioritize high-impact unknowns (what blocks the most?)</li><li>Make questions specific and actionable</li><li>Build on previous answers</li></ul>
+<p><strong>Don't:</strong></p>
+<ul><li>Ask questions you could answer from context</li><li>Ask yes/no questions if open-ended would be richer</li><li>Ask the same question twice</li><li>Make the user feel interrogated</li></ul>
+<h4 class="md">When to Use This Skill</h4>
+<p><strong>Use when:</strong></p>
+<ul><li>Task is ambiguous or has multiple interpretations</li><li>Output will be used by others (higher stakes)</li><li>Task involves multiple steps or dependencies</li><li>You're not sure if you understand success criteria</li><li>User says "do what you think is best" but scope is unclear</li><li>Task has hard constraints (budget, deadline, format)</li><li>Risk of producing something that needs major rework</li><li>User explicitly invokes <code>/clarifying-questions</code> command</li></ul>
+<p><strong>Skip when:</strong></p>
+<ul><li>Task is simple and unambiguous ("fix this typo")</li><li>User explicitly says "just vibe" or "don't overthink"</li><li>You're legitimately at 95%+ already</li><li>User is in a hurry (still flag, but move fast)</li></ul>
+<h4 class="md">Recovery Mid-Task</h4>
+<p>If you discover mid-task that you're below 95% confidence: STOP. Flag it.</p>
+<p>"I realized I'm uncertain about X. Should I proceed with assumption Y, or would you like to clarify?"</p>
+<h4 class="md">Anti-Pattern: Overthinking</h4>
+<p>Don't ask about every possible detail. Focus on what blocks execution.</p>
+<p><strong>Bad:</strong></p>
+<ul><li>"What font would you prefer?"</li><li>"Should I add a copyright notice?"</li><li>"What color scheme?"</li></ul>
+<p><strong>Good:</strong></p>
+<ul><li>"What's the decision you need from this?"</li><li>"Who's the final approver?"</li><li>"What happens after they read this?"</li></ul>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/clarifying-questions/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

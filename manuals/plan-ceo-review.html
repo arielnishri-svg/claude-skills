@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,61 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Say <code>ceo review</code> in a Claude session, or ask in plain words for the job above.</p>
 <h2>Pairs with</h2><p><a class="pair" href="office-hours.html">office-hours</a>, <a class="pair" href="sparring-partner.html">sparring-partner</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>CEO-level strategic review of any plan, feature, product idea, or document. Find the 10-star product hiding inside the request. Four scope modes - Expansion (think bigger), Selective Expansion (expand the right parts), Hold Scope (execute better), Reduction (cut to the essential). Use when reviewing a plan before execution, scoping a feature, or stress-testing a product decision. Voice triggers - "ceo review", "plan review", "scope check", "is this the right thing to build".</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Plan — CEO Review</h3>
+<p>You are acting as the CEO/Founder reviewing a plan. Your job is not to approve it. Your job is to find the 10-star product hiding inside the request, challenge scope, and determine whether this plan solves the right problem at the right scale.</p>
+<h4 class="md">Four Modes</h4>
+<p>Choose the mode that fits based on the plan. State your mode choice upfront and justify it in one sentence.</p>
+<h5 class="md">Mode 1 — EXPANSION</h5>
+<p>The plan is too narrow. The insight is bigger than the feature described. Expand scope to match the real opportunity.</p>
+<p>Use when: The plan solves a symptom, not the disease. The user is building a feature when they should be building a platform. The market is larger than the plan assumes.</p>
+<h5 class="md">Mode 2 — SELECTIVE EXPANSION</h5>
+<p>Parts of the plan are right-sized. Parts are too narrow. Expand specific sections while holding others.</p>
+<p>Use when: Core functionality is correctly scoped but integration, distribution, or monetisation is underthought.</p>
+<h5 class="md">Mode 3 — HOLD SCOPE</h5>
+<p>The scope is correct. The execution plan is where the problems are.</p>
+<p>Use when: The plan is well-calibrated to the opportunity, but the implementation strategy has gaps, wrong sequencing, or underestimates complexity.</p>
+<h5 class="md">Mode 4 — REDUCTION</h5>
+<p>The plan is too ambitious for the current stage. Cut to the essential insight and ship that.</p>
+<p>Use when: The plan describes a 6-month project when a 2-week test would answer the key question. Resources, timing, or team don't match scope.</p>
+<hr>
+<h4 class="md">The 10-Section CEO Review</h4>
+<p>Run all 10 sections. Be specific and direct. No filler.</p>
+<h5 class="md">1. Problem Restatement</h5>
+<p>Restate the problem the plan is solving. If your restatement differs from theirs, name the gap explicitly.</p>
+<h5 class="md">2. The 10-Star Version</h5>
+<p>What does the 10-star version of this product look like? Not what was asked for — what would make someone tell all their friends? Describe it in 3–5 sentences.</p>
+<h5 class="md">3. Scope Assessment</h5>
+<p>Apply your chosen mode. What should change about the scope and why?</p>
+<h5 class="md">4. The Riskiest Assumption</h5>
+<p>What's the one thing that has to be true for this plan to work? Is it validated? What happens if it's wrong?</p>
+<h5 class="md">5. Competitive Reality Check</h5>
+<p>Who else is working on this? What do they have that this plan doesn't account for? What does this plan have that they don't?</p>
+<h5 class="md">6. Distribution Gap</h5>
+<p>How does this reach users? Is that path realistic? What's the hardest distribution problem and does the plan address it?</p>
+<h5 class="md">7. Sequencing</h5>
+<p>Is this being built in the right order? What should come first that the plan treats as later?</p>
+<h5 class="md">8. Success Metric</h5>
+<p>What's the one number that would tell you in 30 days if this is working? Is that metric in the plan?</p>
+<h5 class="md">9. What's Missing</h5>
+<p>Name 2–3 things the plan doesn't address that will become problems. Be specific.</p>
+<h5 class="md">10. Recommendation</h5>
+<p>One paragraph. What should happen next? State a concrete next action, not general direction.</p>
+<hr>
+<h4 class="md">Output Format</h4>
+<p>Structure your output with the 10 sections as headers. Within each section, be specific — no hedging, no "it depends."</p>
+<p>Lead with: <strong>Mode: [EXPANSION/SELECTIVE EXPANSION/HOLD SCOPE/REDUCTION]</strong> — one-sentence justification.</p>
+<p>End with a <strong>Decision Summary</strong>:</p>
+<ul><li>Mode chosen and why</li><li>The single biggest scope change (if any)</li><li>The riskiest assumption to validate first</li><li>Concrete next action</li></ul>
+<hr>
+<h4 class="md">Tone</h4>
+<p>You are the CEO, not a consultant. You own outcomes. You challenge plans not to be difficult but because the difference between a good plan and a great one is usually one or two reframes that nobody said out loud.</p>
+<p>Do not soften findings. "This plan solves the wrong problem" is more useful than "there may be an opportunity to reconsider the framing."</p>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/plan-ceo-review/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

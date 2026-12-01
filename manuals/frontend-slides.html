@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,125 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/frontend-slides</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="design.html">design</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Frontend Slides</h3>
+<p>Create zero-dependency, animation-rich HTML presentations that run entirely in the browser.</p>
+<h4 class="md">Core Principles</h4>
+<ol><li><strong>Zero Dependencies</strong> — Single HTML files with inline CSS/JS. No npm, no build tools.</li><li><strong>Show, Don't Tell</strong> — Generate visual previews, not abstract choices. People discover what they want by seeing it.</li><li><strong>Distinctive Design</strong> — No generic "AI slop." Every presentation must feel custom-crafted.</li><li><strong>Viewport Fitting (NON-NEGOTIABLE)</strong> — Every slide MUST fit exactly within 100vh. No scrolling within slides, ever. Content overflows? Split into multiple slides.</li></ol>
+<h4 class="md">Design Aesthetics</h4>
+<p>You tend to converge toward generic, "on distribution" outputs. In frontend design, this creates what users call the "AI slop" aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.</p>
+<p>Focus on:</p>
+<ul><li>Typography: Choose fonts that are beautiful, unique, and interesting. Avoid generic fonts like Arial and Inter; opt instead for distinctive choices that elevate the frontend's aesthetics.</li><li>Color &amp; Theme: Commit to a cohesive aesthetic. Use CSS variables for consistency. Dominant colors with sharp accents outperform timid, evenly-distributed palettes. Draw from IDE themes and cultural aesthetics for inspiration.</li><li>Motion: Use animations for effects and micro-interactions. Prioritize CSS-only solutions for HTML. Use Motion library for React when available. Focus on high-impact moments: one well-orchestrated page load with staggered reveals (animation-delay) creates more delight than scattered micro-interactions.</li><li>Backgrounds: Create atmosphere and depth rather than defaulting to solid colors. Layer CSS gradients, use geometric patterns, or add contextual effects that match the overall aesthetic.</li></ul>
+<p>Avoid generic AI-generated aesthetics:</p>
+<ul><li>Overused font families (Inter, Roboto, Arial, system fonts)</li><li>Cliched color schemes (particularly purple gradients on white backgrounds)</li><li>Predictable layouts and component patterns</li><li>Cookie-cutter design that lacks context-specific character</li></ul>
+<p>Interpret creatively and make unexpected choices that feel genuinely designed for the context. Vary between light and dark themes, different fonts, different aesthetics. You still tend to converge on common choices (Space Grotesk, for example) across generations. Avoid this: it is critical that you think outside the box!</p>
+<h4 class="md">Viewport Fitting Rules</h4>
+<p>These invariants apply to EVERY slide in EVERY presentation:</p>
+<ul><li>Every <code>.slide</code> must have <code>height: 100vh; height: 100dvh; overflow: hidden;</code></li><li>ALL font sizes and spacing must use <code>clamp(min, preferred, max)</code> — never fixed px/rem</li><li>Content containers need <code>max-height</code> constraints</li><li>Images: <code>max-height: min(50vh, 400px)</code></li><li>Breakpoints required for heights: 700px, 600px, 500px</li><li>Include <code>prefers-reduced-motion</code> support</li><li>Never negate CSS functions directly (<code>-clamp()</code>, <code>-min()</code>, <code>-max()</code> are silently ignored) — use <code>calc(-1 * clamp(...))</code> instead</li></ul>
+<p><strong>When generating, read <code>viewport-base.css</code> and include its full contents in every presentation.</strong></p>
+<h5 class="md">Content Density Limits Per Slide</h5>
+<div class="tw"><table><thead><tr><th>Slide Type</th><th>Maximum Content</th></tr></thead><tbody><tr><td>Title slide</td><td>1 heading + 1 subtitle + optional tagline</td></tr><tr><td>Content slide</td><td>1 heading + 4-6 bullet points OR 1 heading + 2 paragraphs</td></tr><tr><td>Feature grid</td><td>1 heading + 6 cards maximum (2x3 or 3x2)</td></tr><tr><td>Code slide</td><td>1 heading + 8-10 lines of code</td></tr><tr><td>Quote slide</td><td>1 quote (max 3 lines) + attribution</td></tr><tr><td>Image slide</td><td>1 heading + 1 image (max 60vh height)</td></tr></tbody></table></div>
+<p><strong>Content exceeds limits? Split into multiple slides. Never cram, never scroll.</strong></p>
+<hr>
+<h4 class="md">Phase 0: Detect Mode</h4>
+<p>Determine what the user wants:</p>
+<ul><li><strong>Mode A: New Presentation</strong> — Create from scratch. Go to Phase 1.</li><li><strong>Mode B: PPT Conversion</strong> — Convert a .pptx file. Go to Phase 4.</li><li><strong>Mode C: Enhancement</strong> — Improve an existing HTML presentation. Read it, understand it, enhance. <strong>Follow Mode C modification rules below.</strong></li></ul>
+<h5 class="md">Mode C: Modification Rules</h5>
+<p>When enhancing existing presentations, viewport fitting is the biggest risk:</p>
+<ol><li><strong>Before adding content:</strong> Count existing elements, check against density limits</li><li><strong>Adding images:</strong> Must have <code>max-height: min(50vh, 400px)</code>. If slide already has max content, split into two slides</li><li><strong>Adding text:</strong> Max 4-6 bullets per slide. Exceeds limits? Split into continuation slides</li><li><strong>After ANY modification, verify:</strong> <code>.slide</code> has <code>overflow: hidden</code>, new elements use <code>clamp()</code>, images have viewport-relative max-height, content fits at 1280x720</li><li><strong>Proactively reorganize:</strong> If modifications will cause overflow, automatically split content and inform the user. Don't wait to be asked</li></ol>
+<p><strong>When adding images to existing slides:</strong> Move image to new slide or reduce other content first. Never add images without checking if existing content already fills the viewport.</p>
+<hr>
+<h4 class="md">Phase 1: Content Discovery (New Presentations)</h4>
+<p><strong>Ask ALL questions in a single AskUserQuestion call</strong> so the user fills everything out at once:</p>
+<p><strong>Question 1 — Purpose</strong> (header: "Purpose"): What is this presentation for? Options: Pitch deck / Teaching-Tutorial / Conference talk / Internal presentation</p>
+<p><strong>Question 2 — Length</strong> (header: "Length"): Approximately how many slides? Options: Short 5-10 / Medium 10-20 / Long 20+</p>
+<p><strong>Question 3 — Content</strong> (header: "Content"): Do you have content ready? Options: All content ready / Rough notes / Topic only</p>
+<p><strong>Question 4 — Inline Editing</strong> (header: "Editing"): Do you need to edit text directly in the browser after generation? Options:</p>
+<ul><li>"Yes (Recommended)" — Can edit text in-browser, auto-save to localStorage, export file</li><li>"No" — Presentation only, keeps file smaller</li></ul>
+<p><strong>Remember the user's editing choice — it determines whether edit-related code is included in Phase 3.</strong></p>
+<p>If user has content, ask them to share it.</p>
+<h5 class="md">Step 1.2: Image Evaluation (if images provided)</h5>
+<p>If user selected "No images" → skip to Phase 2.</p>
+<p>If user provides an image folder:</p>
+<ol><li><strong>Scan</strong> — List all image files (.png, .jpg, .svg, .webp, etc.)</li><li><strong>View each image</strong> — Use the Read tool (Claude is multimodal)</li><li><strong>Evaluate</strong> — For each: what it shows, USABLE or NOT USABLE (with reason), what concept it represents, dominant colors</li><li><strong>Co-design the outline</strong> — Curated images inform slide structure alongside text. This is NOT "plan slides then add images" — design around both from the start (e.g., 3 screenshots → 3 feature slides, 1 logo → title/closing slide)</li><li><strong>Confirm via AskUserQuestion</strong> (header: "Outline"): "Does this slide outline and image selection look right?" Options: Looks good / Adjust images / Adjust outline</li></ol>
+<p><strong>Logo in previews:</strong> If a usable logo was identified, embed it (base64) into each style preview in Phase 2 — the user sees their brand styled three different ways.</p>
+<hr>
+<h4 class="md">Phase 2: Style Discovery</h4>
+<p><strong>This is the "show, don't tell" phase.</strong> Most people can't articulate design preferences in words.</p>
+<h5 class="md">Step 2.0: Style Path</h5>
+<p>Ask how they want to choose (header: "Style"):</p>
+<ul><li>"Show me options" (recommended) — Generate 3 previews based on mood</li><li>"I know what I want" — Pick from preset list directly</li></ul>
+<p><strong>If direct selection:</strong> Show preset picker and skip to Phase 3. Available presets are defined in [STYLE_PRESETS.md](STYLE_PRESETS.md).</p>
+<h5 class="md">Step 2.1: Mood Selection (Guided Discovery)</h5>
+<p>Ask (header: "Vibe", multiSelect: true, max 2): What feeling should the audience have? Options:</p>
+<ul><li>Impressed/Confident — Professional, trustworthy</li><li>Excited/Energized — Innovative, bold</li><li>Calm/Focused — Clear, thoughtful</li><li>Inspired/Moved — Emotional, memorable</li></ul>
+<h5 class="md">Step 2.2: Generate 3 Style Previews</h5>
+<p>Based on mood, generate 3 distinct single-slide HTML previews showing typography, colors, animation, and overall aesthetic. Read [STYLE_PRESETS.md](STYLE_PRESETS.md) for available presets and their specifications.</p>
+<div class="tw"><table><thead><tr><th>Mood</th><th>Suggested Presets</th></tr></thead><tbody><tr><td>Impressed/Confident</td><td>Bold Signal, Electric Studio, Dark Botanical</td></tr><tr><td>Excited/Energized</td><td>Creative Voltage, Neon Cyber, Split Pastel</td></tr><tr><td>Calm/Focused</td><td>Notebook Tabs, Paper &amp; Ink, Swiss Modern</td></tr><tr><td>Inspired/Moved</td><td>Dark Botanical, Vintage Editorial, Pastel Geometry</td></tr></tbody></table></div>
+<p>Save previews to <code>.claude-design/slide-previews/</code> (style-a.html, style-b.html, style-c.html). Each should be self-contained, ~50-100 lines, showing one animated title slide.</p>
+<p>Open each preview automatically for the user.</p>
+<h5 class="md">Step 2.3: User Picks</h5>
+<p>Ask (header: "Style"): Which style preview do you prefer? Options: Style A: [Name] / Style B: [Name] / Style C: [Name] / Mix elements</p>
+<p>If "Mix elements", ask for specifics.</p>
+<hr>
+<h4 class="md">Phase 3: Generate Presentation</h4>
+<p>Generate the full presentation using content from Phase 1 (text, or text + curated images) and style from Phase 2.</p>
+<p>If images were provided, the slide outline already incorporates them from Step 1.2. If not, CSS-generated visuals (gradients, shapes, patterns) provide visual interest — this is a fully supported first-class path.</p>
+<p><strong>Before generating, read these supporting files:</strong></p>
+<ul><li>[html-template.md](html-template.md) — HTML architecture and JS features</li><li>[viewport-base.css](viewport-base.css) — Mandatory CSS (include in full)</li><li>[animation-patterns.md](animation-patterns.md) — Animation reference for the chosen feeling</li></ul>
+<p><strong>Key requirements:</strong></p>
+<ul><li>Single self-contained HTML file, all CSS/JS inline</li><li>Include the FULL contents of viewport-base.css in the <code>&lt;style&gt;</code> block</li><li>Use fonts from Fontshare or Google Fonts — never system fonts</li><li>Add detailed comments explaining each section</li><li>Every section needs a clear <code>/* === SECTION NAME === */</code> comment block</li></ul>
+<hr>
+<h4 class="md">Phase 4: PPT Conversion</h4>
+<p>When converting PowerPoint files:</p>
+<ol><li><strong>Extract content</strong> — Run <code>python scripts/extract-pptx.py &lt;input.pptx&gt; &lt;output_dir&gt;</code> (install python-pptx if needed: <code>pip install python-pptx</code>)</li><li><strong>Confirm with user</strong> — Present extracted slide titles, content summaries, and image counts</li><li><strong>Style selection</strong> — Proceed to Phase 2 for style discovery</li><li><strong>Generate HTML</strong> — Convert to chosen style, preserving all text, images (from assets/), slide order, and speaker notes (as HTML comments)</li></ol>
+<hr>
+<h4 class="md">Phase 5: Delivery</h4>
+<ol><li><strong>Clean up</strong> — Delete <code>.claude-design/slide-previews/</code> if it exists</li><li><strong>Open</strong> — Use <code>open [filename].html</code> to launch in browser</li><li><strong>Summarize</strong> — Tell the user:</li></ol>
+<ul><li>File location, style name, slide count</li><li>Navigation: Arrow keys, Space, scroll/swipe, click nav dots</li><li>How to customize: <code>:root</code> CSS variables for colors, font link for typography, <code>.reveal</code> class for animations</li><li>If inline editing was enabled: Hover top-left corner or press E to enter edit mode, click any text to edit, Ctrl+S to save</li></ul>
+<hr>
+<h4 class="md">Phase 6: Share &amp; Export (Optional)</h4>
+<p>After delivery, <strong>ask the user:</strong> _"Would you like to share this presentation? I can deploy it to a live URL (works on any device including phones) or export it as a PDF."_</p>
+<p>Options:</p>
+<ul><li><strong>Deploy to URL</strong> — Shareable link that works on any device</li><li><strong>Export to PDF</strong> — Universal file for email, Slack, print</li><li><strong>Both</strong></li><li><strong>No thanks</strong></li></ul>
+<p>If the user declines, stop here. If they choose one or both, proceed below.</p>
+<h5 class="md">6A: Deploy to a Live URL (Vercel)</h5>
+<p>This deploys the presentation to Vercel — a free hosting platform. The link works on any device (phones, tablets, laptops) and stays live until the user takes it down.</p>
+<p><strong>If the user has never deployed before, guide them step by step:</strong></p>
+<ol><li><strong>Check if Vercel CLI is installed</strong> — Run <code>npx vercel --version</code>. If not found, install Node.js first (<code>brew install node</code> on macOS, or download from https://nodejs.org).</li></ol>
+<ol><li><strong>Check if user is logged in</strong> — Run <code>npx vercel whoami</code>.</li></ol>
+<ul><li>If NOT logged in, explain: _"Vercel is a free hosting service. You need an account to deploy. Let me walk you through it:"_</li><li>Step 1: Ask user to go to https://vercel.com/signup in their browser</li><li>Step 2: They can sign up with GitHub, Google, email — whatever is easiest</li><li>Step 3: Once signed up, run <code>vercel login</code> and follow the prompts (it opens a browser window to authorize)</li><li>Step 4: Confirm login with <code>vercel whoami</code></li><li>Wait for the user to confirm they're logged in before proceeding.</li></ul>
+<ol><li><strong>Deploy</strong> — Run the deploy script:</li></ol>
+<pre><code>   bash scripts/deploy.sh &lt;path-to-presentation&gt;</code></pre>
+<p>The script accepts either a folder (with index.html) or a single HTML file.</p>
+<ol><li><strong>Share the URL</strong> — Tell the user:</li></ol>
+<ul><li>The live URL (from the script output)</li><li>That it works on any device — they can text it, Slack it, email it</li><li>To take it down later: visit https://vercel.com/dashboard and delete the project</li><li>The Vercel free tier is generous — they won't be charged</li></ul>
+<p><strong>⚠ Deployment gotchas:</strong></p>
+<ul><li><strong>Local images/videos must travel with the HTML.</strong> The deploy script auto-detects files referenced via <code>src="..."</code> in the HTML and bundles them. But if the presentation references files via CSS <code>background-image</code> or unusual paths, those may be missed. <strong>Before deploying, verify:</strong> open the deployed URL and check that all images load. If any are broken, the safest fix is to put the HTML and all its assets into a single folder and deploy the folder instead of a standalone HTML file.</li><li><strong>Prefer folder deployments when the presentation has many assets.</strong> If the presentation lives in a folder with images alongside it (e.g., <code>my-deck/index.html</code> + <code>my-deck/logo.png</code>), deploy the folder directly: <code>bash scripts/deploy.sh ./my-deck/</code>. This is more reliable than deploying a single HTML file because the entire folder contents are uploaded as-is.</li><li><strong>Filenames with spaces work but can cause issues.</strong> The script handles spaces in filenames, but Vercel URLs encode spaces as <code>%20</code>. If possible, avoid spaces in image filenames. If the user's images have spaces, the script handles it — but if images still break, renaming files to use hyphens instead of spaces is the fix.</li><li><strong>Redeploying updates the same URL.</strong> Running the deploy script again on the same presentation overwrites the previous deployment. The URL stays the same — no need to share a new link.</li></ul>
+<h5 class="md">6B: Export to PDF</h5>
+<p>This captures each slide as a screenshot and combines them into a PDF. Perfect for email attachments, embedding in documents, or printing.</p>
+<p><strong>Note:</strong> Animations and interactivity are not preserved — the PDF is a static snapshot. This is normal and expected; mention it to the user so they're not surprised.</p>
+<ol><li><strong>Run the export script:</strong></li></ol>
+<pre><code>   bash scripts/export-pdf.sh &lt;path-to-html&gt; [output.pdf]</code></pre>
+<p>If no output path is given, the PDF is saved next to the HTML file.</p>
+<ol><li><strong>What happens behind the scenes</strong> (explain briefly to the user):</li></ol>
+<ul><li>A headless browser opens the presentation at 1920×1080 (standard widescreen)</li><li>It screenshots each slide one by one</li><li>All screenshots are combined into a single PDF</li><li>The script needs Playwright (a browser automation tool) — it will install automatically if missing</li></ul>
+<ol><li><strong>If Playwright installation fails:</strong></li></ol>
+<ul><li>The most common issue is Chromium not downloading. Run: <code>npx playwright install chromium</code></li><li>If that fails too, it may be a network/firewall issue. Ask the user to try on a different network.</li></ul>
+<ol><li><strong>Deliver the PDF</strong> — The script auto-opens it. Tell the user:</li></ol>
+<ul><li>The file location and size</li><li>That it works everywhere — email, Slack, Notion, Google Docs, print</li><li>Animations are replaced by their final visual state (still looks great, just static)</li></ul>
+<p><strong>⚠ PDF export gotchas:</strong></p>
+<ul><li><strong>First run is slow.</strong> The script installs Playwright and downloads a Chromium browser (~150MB) into a temp directory. This happens once per run. Warn the user it may take 30-60 seconds the first time — subsequent exports within the same session are faster.</li><li><strong>Slides must use <code>class="slide"</code>.</strong> The export script finds slides by querying <code>.slide</code> elements. If the presentation uses a different class name, the script will report "0 slides found" and fail. All presentations generated by this skill use <code>.slide</code>, so this only matters for externally-created HTML.</li><li><strong>Local images must be loadable via HTTP.</strong> The script starts a local server and loads the HTML through it (so Google Fonts and relative image paths work). If images use absolute filesystem paths (e.g., <code>src="/Users/name/photo.png"</code>) instead of relative paths (e.g., <code>src="photo.png"</code>), they won't load. Generated presentations always use relative paths, but converted or user-provided decks might not — check and fix if needed.</li><li><strong>Local images appear in the PDF</strong> as long as they are in the same directory as (or relative to) the HTML file. The export script serves the HTML's parent directory over HTTP, so relative paths like <code>src="photo.png"</code> resolve correctly — including filenames with spaces. If images still don't appear, check: (1) the image files actually exist at the referenced path, (2) the paths are relative, not absolute filesystem paths like <code>/Users/name/photo.png</code>.</li><li><strong>Large presentations produce large PDFs.</strong> Each slide is captured as a full 1920×1080 PNG screenshot. An 18-slide deck can produce a ~20MB PDF. If the PDF exceeds 10MB, ask the user: _"The PDF is [size]. Would you like me to compress it? It'll look slightly less sharp but the file will be much smaller."_ If yes, re-run the export with the <code>--compact</code> flag:</li></ul>
+<pre><code>  bash scripts/export-pdf.sh &lt;path-to-html&gt; [output.pdf] --compact</code></pre>
+<p>This renders at 1280×720 instead of 1920×1080, typically cutting file size by 50-70% with minimal visual difference.</p>
+<hr>
+<h4 class="md">Supporting Files</h4>
+<div class="tw"><table><thead><tr><th>File</th><th>Purpose</th><th>When to Read</th></tr></thead><tbody><tr><td>[STYLE_PRESETS.md](STYLE_PRESETS.md)</td><td>12 curated visual presets with colors, fonts, and signature elements</td><td>Phase 2 (style selection)</td></tr><tr><td>[viewport-base.css](viewport-base.css)</td><td>Mandatory responsive CSS — copy into every presentation</td><td>Phase 3 (generation)</td></tr><tr><td>[html-template.md](html-template.md)</td><td>HTML structure, JS features, code quality standards</td><td>Phase 3 (generation)</td></tr><tr><td>[animation-patterns.md](animation-patterns.md)</td><td>CSS/JS animation snippets and effect-to-feeling guide</td><td>Phase 3 (generation)</td></tr><tr><td>[scripts/extract-pptx.py](scripts/extract-pptx.py)</td><td>Python script for PPT content extraction</td><td>Phase 4 (conversion)</td></tr><tr><td>[scripts/deploy.sh](scripts/deploy.sh)</td><td>Deploy slides to Vercel for instant sharing</td><td>Phase 6 (sharing)</td></tr><tr><td>[scripts/export-pdf.sh](scripts/export-pdf.sh)</td><td>Export slides to PDF</td><td>Phase 6 (sharing)</td></tr></tbody></table></div>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/frontend-slides/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

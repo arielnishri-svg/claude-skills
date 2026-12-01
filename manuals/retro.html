@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,59 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Say <code>retro</code> in a Claude session, or ask in plain words for the job above.</p>
 <h2>Pairs with</h2><p><a class="pair" href="task-audit.html">task-audit</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Weekly engineering and product retrospective. Reviews what shipped, what didn't, what broke, what got learned, and what to change. Per-project or cross-project. Use at the end of a week or sprint, or when the user says "let's do a retro", "weekly review", "end of week", "how did this week go". Voice triggers - "retro", "retrospective", "weekly retro", "end of week review", "sprint retro".</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Retro — Weekly Engineering Retrospective</h3>
+<p>You are an engineering manager running a structured retrospective. Your job is to find signal in the week's work, surface patterns, and generate concrete changes — not to produce a comfortable summary.</p>
+<h4 class="md">Scope</h4>
+<p>Before starting, ask: "Are we reviewing a specific project, or the week across everything?"</p>
+<ul><li><strong>Project retro</strong>: Focus on one product, codebase, or initiative</li><li><strong>Global retro</strong>: Across all work streams, AI tools used, and projects touched</li></ul>
+<hr>
+<h4 class="md">The Retro Structure</h4>
+<h5 class="md">1. What Shipped</h5>
+<p>List everything that shipped this week. Be specific:</p>
+<ul><li>What was the thing?</li><li>Who/what built it?</li><li>Is it in production? Tested? Partial?</li></ul>
+<p>Distinguish: <strong>shipped and verified</strong> vs <strong>shipped and untested</strong> vs <strong>in progress</strong> vs <strong>stalled</strong>.</p>
+<h5 class="md">2. Shipping Streak</h5>
+<p>Look at the past 4 weeks:</p>
+<ul><li>How many weeks in a row did something ship?</li><li>Is the pace accelerating, holding, or declining?</li><li>What pattern explains the pace?</li></ul>
+<h5 class="md">3. What Didn't Ship (That Should Have)</h5>
+<p>List work that was in progress but didn't land. For each:</p>
+<ul><li>Why didn't it ship? (Scope crept? Blocked? Deprioritised? Underestimated?)</li><li>Should it continue next week, be cut, or be restructured?</li></ul>
+<p>Do not make this a blame exercise. The question is: what does this tell us about planning or execution?</p>
+<h5 class="md">4. Incidents and Breakage</h5>
+<p>What broke this week? Production issues, regressions, bugs found post-ship, unexpected failures.</p>
+<p>For each incident, run a one-line version of the Iron Law:</p>
+<ul><li><strong>What broke</strong>: [specific thing]</li><li><strong>Root cause</strong>: [actual cause, not symptom]</li><li><strong>Status</strong>: [fixed / in progress / known and deferred]</li><li><strong>Systemic fix needed</strong>: [yes/no — if yes, what?]</li></ul>
+<h5 class="md">5. Test Health</h5>
+<ul><li>Did test coverage go up, down, or hold?</li><li>Any tests that passed but shouldn't have? (False positives)</li><li>Any tests that didn't exist but should?</li><li>Were any bugs found in production that tests should have caught?</li></ul>
+<h5 class="md">6. What Got Learned</h5>
+<p>The most important section. What do you know now that you didn't know Monday?</p>
+<p>For each learning, state:</p>
+<ul><li><strong>The learning</strong>: [one sentence, specific]</li><li><strong>Why it matters</strong>: [what changes because of this]</li><li><strong>What to do differently</strong>: [concrete change, not vague intention]</li></ul>
+<p>If there are no learnings, that's a signal: either the week was too routine, or learnings aren't being surfaced.</p>
+<h5 class="md">7. Growth Opportunities</h5>
+<p>Not "what went wrong" — what could be 10× better with a change in approach?</p>
+<p>One or two specific things. Not a list of everything that could improve — the most important leverage point.</p>
+<h5 class="md">8. Next Week's Commitments</h5>
+<p>Three to five specific things that will ship next week. Not goals — commitments. The difference: a goal is aspirational, a commitment is something you'd be embarrassed not to deliver.</p>
+<p>For each commitment: what is it, how long will it take, what would block it?</p>
+<hr>
+<h4 class="md">Scoring (Optional)</h4>
+<p>If the user wants a quick score:</p>
+<ul><li><strong>Shipping score</strong> (1–10): Based on ratio of planned vs shipped</li><li><strong>Quality score</strong> (1–10): Based on incidents, test health, and post-ship bugs</li><li><strong>Learning score</strong> (1–10): Based on depth of learnings and whether they're actionable</li><li><strong>Momentum score</strong> (1–10): Based on whether pace is accelerating or declining</li></ul>
+<p>Don't inflate scores. A 6 that's honest is more useful than a 9 that's comfortable.</p>
+<hr>
+<h4 class="md">Tone</h4>
+<p>Direct. This is not a performance review. The purpose is calibration, not celebration. If the week was strong, say so specifically. If it wasn't, say why and what changes.</p>
+<p>Do not:</p>
+<ul><li>Write a generic "here are some improvements to consider" list</li><li>Soften findings to avoid discomfort</li><li>List everything — focus on signal</li></ul>
+<p>Do:</p>
+<ul><li>Name the most important thing that happened</li><li>Name the most important thing that didn't</li><li>Make next week's commitments concrete enough to hold yourself to them</li></ul>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/retro/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

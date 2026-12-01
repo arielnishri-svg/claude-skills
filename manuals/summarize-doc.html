@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,27 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/summarize-doc</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="fact-checker.html">fact-checker</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Compress heavy documents to 20-30% original length. Trigger on /summarize-doc slash command or when user has PDF, Word doc, or other lengthy document they want condensed for quick review. Preserves all facts, names, dates, claims, instructions without losing substance.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Document Compression Skill</h3>
+<p>Condense large documents (especially image-heavy or scanned PDFs) while preserving all critical information.</p>
+<h4 class="md">When to Use</h4>
+<ul><li>User uploads PDF, docx, or other long document</li><li>Context window is tight and document is eating tokens</li><li>Need quick reference version of lengthy material</li><li>Document has filler, repeated sections, marketing language</li></ul>
+<h4 class="md">Process</h4>
+<p>Read document end to end. Output condensed plain-text version preserving:</p>
+<ol><li>All factual claims, numbers, dates, names</li><li>Every actionable instruction or recommendation</li><li>Document structure as short headings</li></ol>
+<p>Drop: filler phrases, repeated context, marketing language, formatting artifacts, page headers/footers.</p>
+<p>Target: 20-30% original length. Output only condensed text, no commentary.</p>
+<h4 class="md">Input</h4>
+<p>Any document (PDF, Word, image, text file).</p>
+<h4 class="md">Output</h4>
+<p>Plain text. Headings. Bullet points for lists. No markdown extras. No preamble.</p>
+<h4 class="md">Notes</h4>
+<p>Works best on text-searchable PDFs. For scanned/image-heavy PDFs, may need OCR preprocessing first.</p>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/summarize-doc/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

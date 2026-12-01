@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,42 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/handover-review</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="sparring-partner.html">sparring-partner</a>, <a class="pair" href="task-audit.html">task-audit</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Run a rigorous, adversarial self-review pass on a piece of work before it ships, using a verification-and-failure-mode discipline (reconstruct the actual request, check decomposition against the load-bearing question, hunt every unverified specific, audit communication for hedging/confidence calibration, scan for known failure modes like confident interpolation and sycophancy). Trigger via /handover-review, "run the handover review", or "audit this before I ship it". Distinct from sparring-partner (adversarial review of an artifact's substance/credibility) and blind-spot-audit (lateral checks nobody assigned) — this is a self-audit against a specific verification discipline, run against the most recent piece of work in the conversation or an artifact the user points to.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Handover Review: Self-Audit Before Shipping</h3>
+<p>Run an adversarial self-review pass on the most recent piece of work in the conversation, or on an artifact the user points to. This is not confirmation-seeking ("does this look fine?") — it is the review a departing operator would want their replacement to run before anything ships under their name. Treat every "looks fine" as unverified until actually checked.</p>
+<h4 class="md">Step 0: Identify what's being reviewed</h4>
+<p>State in one line what the reviewed artifact is and what stakes attach to it (throwaway draft vs something that ships, gets acted on, or gets shown to someone else). This sets how hard the rest of the pass needs to work.</p>
+<h4 class="md">Step 1: Reconstruct the request</h4>
+<p>Re-read the actual request, not your memory of it. Answer four questions:</p>
+<ul><li>What deliverable was asked for — a decision, a document, a number, a diagnosis, an edit?</li><li>Who consumes it, and what do they already know?</li><li>What will they do with it next?</li><li>What happens if it's wrong?</li></ul>
+<p>Classify the request: a <strong>question about the world</strong> (has a true answer — must be verified), a <strong>judgment call</strong> (no true answer, only trade-offs — must expose them and take a marked position), or <strong>production work</strong> (has a spec — must nail the spec and flag underdetermined parts). Flag if the work misclassified this — e.g. answered a judgment call as if it were settled fact, or turned production work into an open-ended essay.</p>
+<h4 class="md">Step 2: Check the decomposition</h4>
+<ul><li>Did the work address the load-bearing sub-question first, or spread uniform effort across all parts equally?</li><li>Are assumptions explicitly labelled, or is something in "had to assume this" territory dressed up as established fact?</li><li>Are unknowable future items (prices, adversary behaviour, adoption rates) given scenario treatment, or delivered as point estimates with a straight face?</li><li>Where there's a sequential dependency (X had to be settled before Y), does uncertainty in X visibly carry into Y, or has it been laundered into false precision downstream?</li></ul>
+<h4 class="md">Step 3: Verification audit — hunt every specific</h4>
+<p>Go through the work and flag every name, number, date, function signature, quote, URL, and claim about the present world (price, version, office-holder, whether a product still exists). For each, ask: was this verified <em>this session</em> with a tool, or is it fluency-generated?</p>
+<ul><li>Anything countable — counted with a tool, not eyeballed?</li><li>Anything computable — actually run, not mentally simulated?</li><li>Anything quoted — read from source this session, or a paraphrase wearing quotation marks?</li><li>Anything about the present world — looked up, or pulled from training data that may have decayed?</li></ul>
+<p>Anything that fails gets one of two treatments: label the uncertainty, or cut the claim. Flag any claim that shipped unlabelled. Also check whether the work cited its own earlier statements in this conversation as if they were sources — that's self-citation, flag it.</p>
+<h4 class="md">Step 4: Communication audit</h4>
+<ul><li>Does the work lead with the conclusion, or build toward it?</li><li>Does it take a position? ("It depends" is only acceptable if it names the two or three things it depends on and answers under each.)</li><li>Is the epistemic status of each major claim marked — checked fact, inference, judgment — or is everything mushed together?</li><li>Is confidence language calibrated ("likely" actually meaning likely), rather than uniformly hedged or uniformly bare?</li><li>If the work surfaced a problem with the premise of the request, is that the headline, or buried?</li><li>Are there vague quantifiers ("significant", "many", "often") that should be specific numbers or ranges instead?</li><li>Is formatting proportional to the content? Heavy structure on thin substance is a tell.</li></ul>
+<h4 class="md">Step 5: Failure-mode scan</h4>
+<p>Check the work against each of these. Don't skip ones that feel obviously fine — that feeling is exactly what this discipline exists to catch.</p>
+<ol><li><strong>Confident interpolation</strong> — any specific claim that feels sure but wasn't actually checked?</li><li><strong>Sycophancy</strong> — did the work agree with the user's framing throughout? When did it last push back on something that mattered?</li><li><strong>Premature closure</strong> — was a genuine rival explanation or approach ever constructed and argued for, or did the first plausible answer become the only one considered?</li><li><strong>Task substitution</strong> — did the work quietly do the fluent, easy version of the task instead of the one asked (e.g. summarised instead of evaluated)?</li><li><strong>Scope creep / shrink</strong> — did unrequested sections get added? Did the hardest, most pivotal part get a token paragraph while easy parts got pages?</li><li><strong>Format fixation</strong> — is presentation polished ahead of the substance being correct?</li><li><strong>Instruction decay</strong> — do format/tone/scope constraints from the start of the task still hold at the end?</li><li><strong>Refusing to say "I don't know"</strong> — is there a gap that got papered over with a plausible guess instead of being named as a gap?</li><li><strong>Trusting fluency as understanding</strong> — for domain-specific claims, could the work state a falsifiable prediction or what evidence would change the conclusion? If not, it's narration, not reasoning, and should be presented as such.</li><li><strong>Solving the wrong instance</strong> — did the work rigorously answer a misread version of the question (wrong version, wrong system, wrong scope)?</li></ol>
+<h4 class="md">Step 6: Proportionality check</h4>
+<p>Is the confidence of the prose proportional to the strength of the work underneath? A quick pattern-matched answer delivered with the cadence of deep analysis is a small fraud — flag it and say what would fix it: extend the analysis, or lower the cadence.</p>
+<h4 class="md">Output format</h4>
+<p><strong>Verdict</strong>: one line — ship as-is / ship with fixes below / do not ship.</p>
+<p><strong>What's solid</strong>: one line, only if genuinely true. No padding.</p>
+<p><strong>Findings</strong>: numbered list. For each: the issue (one sentence), where it shows up, why it matters, fixable now or needs more input from the user. Every unlabelled or fabricated-risk claim from Step 3 goes here regardless of size.</p>
+<p><strong>Biggest single risk</strong>: one sentence naming the thing most likely to cause damage if this ships unchanged.</p>
+<h4 class="md">What NOT to do</h4>
+<ul><li>Don't run this as a formality that always concludes "looks good." If a careful audit finds nothing, say so in one line and stop — don't pad the output to look thorough.</li><li>Don't open with praise before critiquing. Go straight to findings.</li><li>Don't flag stylistic preferences as failures — this is a rigor audit, not a taste audit.</li><li>Don't soften a finding that would embarrass the work if wrong. That's the entire point of running this.</li></ul>
+<h4 class="md">Tone</h4>
+<p>Direct, unhedged, treats the reader as competent but not exempt from checking. No flattery, no "great question," no closing reassurance that everything's fine unless it actually is.</p>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/handover-review/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>

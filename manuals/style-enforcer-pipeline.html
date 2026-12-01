@@ -19,6 +19,18 @@ a.back{display:inline-block;margin:0 0 24px;color:var(--mute);text-decoration:no
 a.back:hover{color:var(--acc)}
 a.pair{color:var(--acc)}
 @media (prefers-color-scheme:dark){a.btn{color:#1a1918}}
+
+/* skilltext:css */details.full{margin-top:28px;border:1px solid var(--line);border-radius:10px;padding:0 16px}
+details.full>summary{cursor:pointer;padding:12px 0;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+details.full[open]>summary{border-bottom:1px solid var(--line);margin-bottom:8px}
+.full h3.md,.full h4.md,.full h5.md,.full h6.md{font-size:16px;margin:22px 0 6px}
+.full pre{background:var(--line);padding:12px;border-radius:8px;overflow:auto;font-size:13px}
+.full pre code{background:none;padding:0}
+.full .tw{overflow:auto}.full table{border-collapse:collapse;font-size:14px}
+.full th,.full td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.full blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute)}
+.full hr{border:0;border-top:1px solid var(--line)}
+main{overflow-wrap:anywhere}/* skilltext:cssend */
 </style>
 </head>
 <body><main>
@@ -32,6 +44,31 @@ a.pair{color:var(--acc)}
 <h2>How to start it</h2>
 <p>Type <code>/style-enforcer-pipeline</code> in a Claude session.</p>
 <h2>Pairs with</h2><p><a class="pair" href="humanizer.html">humanizer</a>, <a class="pair" href="fact-checker.html">fact-checker</a></p>
+<!-- skilltext:start -->
+<h2>Details</h2>
+<p>Transform raw text into polished, human-sounding, fact-checked output in one pass. Chains style enforcement (no em dashes, no Oxford commas, no filler), humanization (remove AI patterns), and fact-checking into a single automated pipeline. Use this whenever you need text refined through all three layers at once—blog posts, emails, documents, content before publishing. Just paste and run.</p>
+<details class="full"><summary>Full skill text</summary>
+<h3 class="md">Style-Enforcer-Pipeline</h3>
+<p>Automated three-stage text refinement. Input → Style → Humanize → Fact-check → Output.</p>
+<h4 class="md">What it does</h4>
+<ol><li><strong>Style Enforcer</strong>: Applies your writing rules (short sentences, drop articles, no em dashes, direct tone)</li><li><strong>Humanizer</strong>: Removes AI-generated patterns (inflated language, passive voice, filler phrases)</li><li><strong>Fact-Checker</strong>: Verifies claims and flags unsourced statements</li></ol>
+<p>All three run sequentially on the same text, each stage building on the previous.</p>
+<h4 class="md">How to use</h4>
+<p>The skill creates an interactive widget. Paste your text, click "Process", watch progress through all three stages. Final output is ready to copy.</p>
+<h4 class="md">What gets changed</h4>
+<p><strong>Style layer</strong> (enforcer):</p>
+<ul><li>Remove em dashes, replace with periods or commas</li><li>Drop Oxford commas: never a comma before the last "and" or "or" in a list</li><li>No comma before and, but, or, so, yet, nor, for. No comma after and/or</li><li>Single space after periods</li><li>Trim filler words (very, quite, actually, etc.)</li><li>Shorten sentences to declarative form</li><li>Excise pleasantries ("I'd be happy to", "To be honest")</li></ul>
+<p><strong>Humanization layer</strong> (humanizer):</p>
+<ul><li>Strip inflated phrases ("It's worth noting", "At the end of the day")</li><li>Fix passive voice where active is clearer</li><li>Remove rule-of-three patterns</li><li>Reduce em-dash overuse (if any survived stage 1)</li><li>Cut vague attributions ("studies show")</li></ul>
+<p><strong>Fact layer</strong> (fact-checker):</p>
+<ul><li>Flag claims without sources</li><li>Verify dates, names, statistics where possible</li><li>Mark speculative statements</li><li>Suggest corrections for obvious errors</li></ul>
+<h4 class="md">Notes</h4>
+<ul><li>Each stage depends on the previous. Style layer output feeds humanizer; humanizer output feeds fact-checker.</li><li>Fact-checker flags issues but doesn't auto-correct (you decide).</li><li>For long documents (5000+ words), process in sections.</li><li>Code blocks and URLs are preserved.</li></ul>
+<h4 class="md">Output format</h4>
+<p>Widget shows:</p>
+<ul><li>Original text (read-only reference)</li><li>Three progress bars (Style → Humanize → Fact-check)</li><li>Final result (copyable)</li><li>Fact-checker report (issues found, if any)</li></ul>
+</details>
+<!-- skilltext:end -->
 <a class="btn" href="https://github.com/arielnishri-svg/claude-skills/blob/main/style-enforcer-pipeline/SKILL.md" target="_blank" rel="noopener">Open SKILL.md</a>
 </main></body>
 </html>
