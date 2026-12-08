@@ -31,10 +31,10 @@ git clone https://github.com/arielnishri-svg/claude-skills.git
 cd claude-skills
 
 # Claude Code
-cp -r */ ~/.claude/skills/
+for f in */SKILL.md; do cp -r "${f%/SKILL.md}" ~/.claude/skills/; done
 
 # claude.ai sandbox
-cp -r */ /mnt/skills/user/
+for f in */SKILL.md; do cp -r "${f%/SKILL.md}" /mnt/skills/user/; done
 ```
 
 ### Option C: npx (if registered on skills.sh)
@@ -134,6 +134,18 @@ Most skills also activate from natural language. For example, pasting a document
 - Paths are POSIX (`~/.claude/skills/...`, `/mnt/skills/user/...`); no Windows-style backslashes
 - Each skill is self-contained
 
+## Credits
+
+| Skill | Source |
+|---|---|
+| caveman-cowork, find-skills, frontend-slides, humanizer, prompt-master | see each skill's ORIGIN.md |
+| context-audit | [Vesely/skills](https://github.com/Vesely/skills) |
+| detox | [Ben AI](https://benai.kit.com/claude-detox-skill) |
+| fact-checker | [BenAIOS/benai-skills](https://github.com/BenAIOS/benai-skills) |
+| graphify | adapted from [Graphify](https://github.com/Graphify-Labs/graphify) |
+| llm-council | [tenfoldmarc](https://github.com/tenfoldmarc/llm-council-skill), method by Andrej Karpathy |
+| office-hours, plan-ceo-review, retro, investigate | likely inspired by [gstack](https://github.com/garrytan/gstack) |
+
 ## License
 
-Per-skill. `fact-checker` and `humanizer` are MIT. Others default to the repository licence.
+Per-skill. Borrowed skills stay under their authors' terms, noted in each ORIGIN.md. Some authors state no licence.

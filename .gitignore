@@ -1,8 +1,6 @@
 .DS_Store
 Archive/
 git-deploy-helper.md
-substack-post-standard/
-lexicon-entry-standard/
 _git-deploy-helper.md
 *.rtf
 .claude/
@@ -19,5 +17,5 @@ weekly-checkin/
 open-items/
 thinking-partner/
 
-# Local project instructions (mention private vault)
+# Local project instructions
 CLAUDE.md

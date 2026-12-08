@@ -1,6 +1,6 @@
 ---
 name: website-creative-direction
-version: 2.0.0
+version: 2.0.1
 description: Run a staged creative-direction and build sequence for premium websites, from visual identity through launch audit. Use when the user wants to design, build, or overhaul a website's look, feel, UX flow, or motion system - not for isolated component tweaks. Triggers include "design a website for X", "creative direction for my site", "make my site feel premium/agency-built", "audit my website before launch". Chains 6 stages - creative direction, UX/UI experience map, hero + motion system, build sequence, agency-polish audit, final launch audit. Each stage needs explicit go-ahead before the next starts. Delegates to specialist skills at each stage rather than duplicating their rules - taste-skill for direction, emil-design-eng for motion, impeccable and frontend-design for build/audit, ui-ux-pro-max for pattern lookup. Falls back to inline guidance if a specialist skill isn't installed.
 ---
 
@@ -15,7 +15,7 @@ This skill is a director, not a design encyclopedia - each stage below delegates
 - **taste-skill** (`design-taste-frontend`) - direction, layout variance, motion intensity, visual density dials. Leads stage 1.
 - **emil-design-eng** - motion and interaction craft, easing, duration, restraint. Leads the motion half of stage 3.
 - **impeccable** - anti-slop code-level enforcement, 23-command vocabulary (polish, audit, critique, distill, animate). Leads stages 4 and 5.
-- **frontend-design** (Anthropic) - fallback code-level aesthetic guidance when impeccable isn't installed. Also the baseline stage 4 already used before this version.
+- **frontend-design** (Anthropic) - fallback code-level aesthetic guidance when impeccable isn't installed.
 - **ui-ux-pro-max** - searchable database of styles/palettes/font pairings/UX patterns. Consulted in stage 2 or 4 when a concrete reference is needed rather than an invented one.
 
 **Conflict rule:** taste-skill and impeccable both hold opinions on anti-slop aesthetics. Never run both unprompted on the same pass - one leads per stage per the assignments above. If their outputs disagree when both get invoked across stages, surface the disagreement to the user rather than silently picking one.

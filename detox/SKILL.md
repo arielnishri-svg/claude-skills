@@ -1,6 +1,6 @@
 ---
 name: detox
-version: 1.0.0
+version: 1.0.1
 description: Audits and cleans up a Claude setup in five parts (interface, memory and context, skills, connectors, scheduled tasks), then shows one checklist page where the user ticks what to change. Use when the user says /detox, "clean up my Claude", "audit my setup", "my Claude is bloated", "too many skills", "too many connectors", "declutter my sidebar", or wants a setup review. Changes nothing without a tick.
 ---
 
@@ -68,7 +68,7 @@ Do not use `CronList`. It only shows this session's jobs. The model a scheduled 
 
 ### 3. Five sub-agents
 
-Start five sub-agents in one message, in the background, on Opus. One per part: interface, memory, skills, connectors, scheduled. Each gets:
+Start five sub-agents in one message, in the background, on Sonnet with medium effort (model: sonnet). One per part: interface, memory, skills, connectors, scheduled. Each gets:
 
 - the run folder path,
 - `references/checks.md` (its own section only),
