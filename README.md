@@ -111,6 +111,8 @@ The routing map in [ROUTING.md](./ROUTING.md) also lists a few external skills t
 | [dispatcher](./dispatcher/SKILL.md) | `/dispatch` | Detects the task mode (analyse, review, create) and routes to the right skill chain |
 | [find-skills](./find-skills/SKILL.md) | `/find-skills` | Discovers and installs skills from the open agent skills ecosystem |
 
+External skill on the routing map: ffmpeg-skill (local video and audio editing). See its [manual](./manuals/ffmpeg-skill.html).
+
 ## Requirements
 
 - Claude Code (loads from `~/.claude/skills/`) or any Claude interface that loads skills from `/mnt/skills/user/`
