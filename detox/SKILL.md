@@ -1,5 +1,6 @@
 ---
 name: detox
+version: 1.0.0
 description: Audits and cleans up a Claude setup in five parts (interface, memory and context, skills, connectors, scheduled tasks), then shows one checklist page where the user ticks what to change. Use when the user says /detox, "clean up my Claude", "audit my setup", "my Claude is bloated", "too many skills", "too many connectors", "declutter my sidebar", or wants a setup review. Changes nothing without a tick.
 ---
 
