@@ -11,4 +11,4 @@ checked: 2026-12-08
 
 ## My changes
 
-None. Unchanged copy apart from a version line.
+- 2026-12-22 (1.6.0+ariel.1): Claude and Claude Code advice, Template M, Template E and pattern 36 updated from Opus 4.7 to Opus 5.6 and Sonnet 5.6.

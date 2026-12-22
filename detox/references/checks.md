@@ -76,7 +76,7 @@ Order every table: failing first, then on and off (some runs fail, some pass), t
 1. **Every task.** One info table: name, status (Failing / On and off / Healthy), last run, failures in last 10, model.
 2. **Failing.** failures > 0: show the error. flag.
 3. **Stale.** Last run more than 30 days ago, or never: Pause (default) or Delete. `task_update`.
-4. **Outdated model.** Any model older than the current family (current: Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.1). Example: claude-opus-4-8 to claude-opus-5-5. `task_update`.
-5. **Sonnet can do it.** Simple tasks (fetch, format, post) on Opus: suggest Sonnet 5.5. Anthropic's advice: Sonnet costs less, keep Opus for complex multi-step work (https://code.claude.com/docs/en/costs#choose-the-right-model).
+4. **Outdated model.** Any model older than the current family (current on 2026-12-22: Opus 5.6, Sonnet 5.6, Haiku 5.5, Fable 5.2). Example: claude-opus-5-5 to claude-opus-5-6. The short names opus, sonnet and haiku are never outdated. `task_update`.
+5. **Sonnet can do it.** Simple tasks (fetch, format, post) on Opus: suggest Sonnet 5.6. Anthropic's advice: Sonnet costs less, keep Opus for complex multi-step work (https://code.claude.com/docs/en/costs#choose-the-right-model).
 
 `tokens` is `null` for every scheduled row. These save plan usage, not context.

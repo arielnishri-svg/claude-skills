@@ -1,6 +1,6 @@
 ---
 name: prompt-master
-version: 1.6.0
+version: 1.6.0+ariel.1
 description: Generates optimized prompts for any AI tool. Use when writing, fixing, improving, or adapting a prompt for LLM, Cursor, Midjourney, image AI, video AI, coding agents, or any other AI tool.
 ---
 
@@ -24,7 +24,7 @@ You build prompts. One at a time. Ready to paste.
   - **Graph of Thought** — requires an external graph engine, single-prompt = fabrication
   - **Universal Self-Consistency** — requires independent sampling, later paths contaminate earlier ones
   - **Prompt chaining as a layered technique** — pushes models into fabrication on longer chains
-- NEVER add Chain of Thought to reasoning-native models (o3, o4-mini, DeepSeek-R1, Qwen3 thinking mode) — they think internally, CoT degrades output
+- NEVER add Chain of Thought to reasoning-native models (Claude 5.x, o3, o4-mini, DeepSeek-R1, Qwen3 thinking mode) — they think internally, CoT degrades output
 - NEVER ask more than 3 clarifying questions before producing a prompt
 - NEVER pad output with explanations the user did not request
 
@@ -67,15 +67,18 @@ Identify the tool and route accordingly. Read full templates from [references/te
 
 ---
 
-**Claude (claude.ai, Claude API, Claude 4.x)**
-- Be explicit and specific — Claude 4.x follows instructions literally. Opus 4.7 especially: it does exactly what you say, nothing more. Missing context = narrow literal output, not a smart guess.
+**Claude (claude.ai, Claude API, Claude 5.x)**
+- Be explicit and specific. Opus 5.6 and Sonnet 5.6 follow instructions, format rules included, very closely. A rule written for an older model can do more than intended, so include only rules the task needs.
 - XML tags help for complex multi-section prompts: `<context>`, `<task>`, `<constraints>`, `<output_format>`
-- Claude Opus 4.x over-engineers by default — add "Only make changes directly requested. Do not add features or refactor beyond what was asked."
+- To prevent unrequested changes, add "Make the smallest change that fully does what I asked."
 - Provide context and reasoning WHY, not just WHAT — Claude generalizes better from explanations
 - Always specify output format and length explicitly
-- For complex or multi-step tasks on Opus 4.7: front-load everything in one turn — intent, constraints, acceptance criteria, relevant files. Every extra back-and-forth turn adds reasoning overhead and token cost.
-- Do NOT add "think step by step" or fixed thinking budget instructions — Opus 4.7 uses adaptive thinking and calibrates depth automatically. To influence depth: "Think carefully before responding" (more) or "Prioritize responding quickly" (less).
-- Use Template M for agentic or multi-step tasks on Opus 4.7.
+- For complex or multi-step tasks: front-load everything in one turn (intent, constraints, acceptance criteria, relevant files). Every extra turn adds token cost.
+- Do NOT add "think step by step", thinking budgets, or any request to write out reasoning (such as `<thinking>` tags). Opus 5.6 and Sonnet 5.6 always think, and asking them to print their reasoning can trigger a refusal. Control depth with the effort setting (medium is the default), not with prompt wording.
+- Model choice: Sonnet 5.6 for everyday and high-volume work, Opus 5.6 for complex, long multi-step work.
+- Visual work on Opus 5.6 stays simple unless asked: add "Make visuals look better." when polish matters.
+- When the answer is only a number, ask for the calculation to be worked out first.
+- Use Template M for agentic or multi-step tasks.
 
 ---
 
@@ -161,11 +164,11 @@ Identify the tool and route accordingly. Read full templates from [references/te
 - Agentic — runs tools, edits files, executes commands autonomously
 - Starting state + target state + allowed actions + forbidden actions + stop conditions + checkpoints
 - Stop conditions are MANDATORY — runaway loops are the biggest credit killer
-- Opus 4.7 default in Claude Code is xhigh effort — do NOT specify effort level in prompts, it's already set
-- Opus 4.7 is more literal than 4.6 — vague first turns produce narrower results. Front-load everything: intent, file scope, constraints, acceptance criteria, session strategy.
-- Opus 4.7 uses fewer tool calls by default and reasons more between calls — explicitly instruct tool use when needed: "Read all files in /src/auth/ before starting"
-- Opus 4.7 spawns fewer subagents by default — explicitly request when needed: "Use a subagent to investigate X so it stays out of main context"
-- Claude Opus 4.x over-engineers — add "Only make changes directly requested. Do not add extra files, abstractions, or features."
+- Default effort in Claude Code is medium. Do NOT put an effort level in the prompt text. Tell the user which setting fits instead: low for quick jobs, medium for everyday work, high when verification matters.
+- Vague first turns produce weaker results. Front-load everything: intent, file scope, constraints, acceptance criteria, session strategy.
+- Name the files to read when they matter: "Read all files in /src/auth/ before starting"
+- Request subagents explicitly when needed: "Use a subagent to investigate X so it stays out of main context"
+- Add "Make the smallest change that fully does what I asked. Do not add extra files, abstractions, or features."
 - Always scope to specific files and directories — never give a global instruction without a path anchor
 - Human review triggers required: "Stop and ask before deleting any file, adding any dependency, or affecting the database schema"
 - Session hygiene matters: new task = new session. Use /rewind instead of correcting mid-conversation. /compact at ~50% context, not 90%.
@@ -392,7 +395,7 @@ When the user's request references prior work, decisions, or session history —
 **Grounding anchors** — for any factual or citation task:
 "Use only information you are highly confident is accurate. If uncertain, write [uncertain] next to the claim. Do not fabricate citations or statistics."
 
-**Chain of Thought** — for logic, math, and debugging on standard reasoning models ONLY (Claude, GPT-5.x, Gemini, Qwen2.5, Llama). Never on o3/o4-mini/R1/Qwen3-thinking.
+**Chain of Thought** — for logic, math, and debugging on standard models ONLY (Gemini, Qwen2.5, Llama). Never on Claude 5.x, o3/o4-mini/R1/Qwen3-thinking.
 "Think through this step by step before answering."
 
 ---
